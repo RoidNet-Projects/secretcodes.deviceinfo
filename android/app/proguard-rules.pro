@@ -1,8 +1,9 @@
 # ==============================================================================
-# Flutter Core & Engine
+# Flutter Core & Engine & App Classes
 # ==============================================================================
 -keep class io.flutter.** { *; }
 -dontwarn io.flutter.**
+-keep class com.roidnet.secretcodes.deviceinfo.** { *; }
 
 # ==============================================================================
 # Firebase & Google Play Services

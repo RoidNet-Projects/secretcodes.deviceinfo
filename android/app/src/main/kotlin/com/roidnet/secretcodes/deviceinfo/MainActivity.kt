@@ -1,4 +1,4 @@
-package com.roidnet.secret_codes_device_info
+package com.roidnet.secretcodes.deviceinfo
 
 import android.content.Context
 import io.flutter.embedding.android.FlutterActivity

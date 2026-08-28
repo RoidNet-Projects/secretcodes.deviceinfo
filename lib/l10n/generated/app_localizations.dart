@@ -1,0 +1,793 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_ar.dart';
+import 'app_localizations_en.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'generated/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations? of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations);
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('ar'),
+    Locale('en')
+  ];
+
+  /// No description provided for @appName.
+  ///
+  /// In en, this message translates to:
+  /// **'Secret Codes & Mobile Hacks'**
+  String get appName;
+
+  /// No description provided for @appTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Interactive Diagnostics & Engineering Codes Encyclopedia'**
+  String get appTagline;
+
+  /// No description provided for @home.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get home;
+
+  /// No description provided for @codes.
+  ///
+  /// In en, this message translates to:
+  /// **'Secret Codes'**
+  String get codes;
+
+  /// No description provided for @dialer.
+  ///
+  /// In en, this message translates to:
+  /// **'Dialer Simulator'**
+  String get dialer;
+
+  /// No description provided for @deviceInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Device Specs'**
+  String get deviceInfo;
+
+  /// No description provided for @diagnostics.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnostics Hub'**
+  String get diagnostics;
+
+  /// No description provided for @settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings;
+
+  /// No description provided for @generalSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'General Settings'**
+  String get generalSettings;
+
+  /// No description provided for @appLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'App Language'**
+  String get appLanguage;
+
+  /// No description provided for @supportAndInteraction.
+  ///
+  /// In en, this message translates to:
+  /// **'Support & Interaction'**
+  String get supportAndInteraction;
+
+  /// No description provided for @rateApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate App on Store'**
+  String get rateApp;
+
+  /// No description provided for @feedbackOrComplaint.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Feedback or Suggestion'**
+  String get feedbackOrComplaint;
+
+  /// No description provided for @shareAppWithFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'Share App with Friends'**
+  String get shareAppWithFriends;
+
+  /// No description provided for @otherRecommendedApps.
+  ///
+  /// In en, this message translates to:
+  /// **'Our Other Apps'**
+  String get otherRecommendedApps;
+
+  /// No description provided for @ourAppsChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Official WhatsApp Channel'**
+  String get ourAppsChannel;
+
+  /// No description provided for @legal.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal & Terms'**
+  String get legal;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @termsOfUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Service'**
+  String get termsOfUse;
+
+  /// No description provided for @privacySettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy & Consent Settings'**
+  String get privacySettings;
+
+  /// No description provided for @developedByRoidNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Developed by RoidNet'**
+  String get developedByRoidNet;
+
+  /// No description provided for @requestCustomAppDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Order custom mobile apps, AI tools, or utility software tailored to your business needs.'**
+  String get requestCustomAppDescription;
+
+  /// No description provided for @contactUsOnWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Us on WhatsApp'**
+  String get contactUsOnWhatsApp;
+
+  /// No description provided for @versionInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String versionInfo(String version);
+
+  /// No description provided for @adInspectorOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening Ad Inspector...'**
+  String get adInspectorOpening;
+
+  /// No description provided for @didYouLikeApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you like the app?'**
+  String get didYouLikeApp;
+
+  /// No description provided for @ratingDialogSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your feedback helps us continuously improve and add more secret codes!'**
+  String get ratingDialogSubtitle;
+
+  /// No description provided for @yesILikeIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, I like it! ⭐'**
+  String get yesILikeIt;
+
+  /// No description provided for @noIDidNotLikeIt.
+  ///
+  /// In en, this message translates to:
+  /// **'I have suggestions / feedback'**
+  String get noIDidNotLikeIt;
+
+  /// No description provided for @shareMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore secret codes, diagnostic tools, and live hardware details for Android, iPhone, and Huawei: {appName}\n{storeLink}'**
+  String shareMessage(String appName, String storeLink);
+
+  /// No description provided for @submitFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Feedback'**
+  String get submitFeedback;
+
+  /// No description provided for @feedbackHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your comments, suggestions, or report missing codes...'**
+  String get feedbackHint;
+
+  /// No description provided for @feedbackSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you! Your feedback has been sent.'**
+  String get feedbackSubmitted;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get send;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by code (*#0*#), brand, or feature...'**
+  String get searchHint;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAll;
+
+  /// No description provided for @exploreBrandCodes.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore {brand} Secret Codes'**
+  String exploreBrandCodes(String brand);
+
+  /// No description provided for @detectedDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Detected Device'**
+  String get detectedDevice;
+
+  /// No description provided for @hardwareModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Model & OS'**
+  String get hardwareModel;
+
+  /// No description provided for @battery.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery'**
+  String get battery;
+
+  /// No description provided for @batteryHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get batteryHealth;
+
+  /// No description provided for @ramUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'RAM Memory'**
+  String get ramUsage;
+
+  /// No description provided for @cpuCores.
+  ///
+  /// In en, this message translates to:
+  /// **'CPU Cores'**
+  String get cpuCores;
+
+  /// No description provided for @network.
+  ///
+  /// In en, this message translates to:
+  /// **'Network'**
+  String get network;
+
+  /// No description provided for @display.
+  ///
+  /// In en, this message translates to:
+  /// **'Display'**
+  String get display;
+
+  /// No description provided for @storage.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage'**
+  String get storage;
+
+  /// No description provided for @system.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get system;
+
+  /// No description provided for @brandUniversal.
+  ///
+  /// In en, this message translates to:
+  /// **'Universal (All Android)'**
+  String get brandUniversal;
+
+  /// No description provided for @brandSamsung.
+  ///
+  /// In en, this message translates to:
+  /// **'Samsung'**
+  String get brandSamsung;
+
+  /// No description provided for @brandXiaomi.
+  ///
+  /// In en, this message translates to:
+  /// **'Xiaomi / Redmi'**
+  String get brandXiaomi;
+
+  /// No description provided for @brandHuawei.
+  ///
+  /// In en, this message translates to:
+  /// **'Huawei / Honor'**
+  String get brandHuawei;
+
+  /// No description provided for @brandBbk.
+  ///
+  /// In en, this message translates to:
+  /// **'Oppo / Realme / Vivo'**
+  String get brandBbk;
+
+  /// No description provided for @brandApple.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple iPhone (iOS)'**
+  String get brandApple;
+
+  /// No description provided for @brandSony.
+  ///
+  /// In en, this message translates to:
+  /// **'Sony Xperia'**
+  String get brandSony;
+
+  /// No description provided for @brandAsus.
+  ///
+  /// In en, this message translates to:
+  /// **'ASUS (Calculator)'**
+  String get brandAsus;
+
+  /// No description provided for @brandGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Pixel'**
+  String get brandGoogle;
+
+  /// No description provided for @brandMotorola.
+  ///
+  /// In en, this message translates to:
+  /// **'Motorola'**
+  String get brandMotorola;
+
+  /// No description provided for @brandNokia.
+  ///
+  /// In en, this message translates to:
+  /// **'Nokia'**
+  String get brandNokia;
+
+  /// No description provided for @catHardware.
+  ///
+  /// In en, this message translates to:
+  /// **'Hardware & Testing'**
+  String get catHardware;
+
+  /// No description provided for @catBattery.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery & Power'**
+  String get catBattery;
+
+  /// No description provided for @catNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Network & RF Telemetry'**
+  String get catNetwork;
+
+  /// No description provided for @catCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'Call Diverting & SIM'**
+  String get catCalls;
+
+  /// No description provided for @catSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System & Firmware'**
+  String get catSystem;
+
+  /// No description provided for @catPerformance.
+  ///
+  /// In en, this message translates to:
+  /// **'Performance & Cache'**
+  String get catPerformance;
+
+  /// No description provided for @catDestructive.
+  ///
+  /// In en, this message translates to:
+  /// **'Danger Zone (Reset/Wipe)'**
+  String get catDestructive;
+
+  /// No description provided for @riskSafe.
+  ///
+  /// In en, this message translates to:
+  /// **'Safe (Read-only)'**
+  String get riskSafe;
+
+  /// No description provided for @riskMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium (Settings/Diagnostics)'**
+  String get riskMedium;
+
+  /// No description provided for @riskCritical.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical (Data Wipe/Firmware)'**
+  String get riskCritical;
+
+  /// No description provided for @callCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Dial Code'**
+  String get callCode;
+
+  /// No description provided for @copyCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy Code'**
+  String get copyCode;
+
+  /// No description provided for @codeCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Code copied to clipboard: {code}'**
+  String codeCopied(String code);
+
+  /// No description provided for @favoriteAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to bookmarks'**
+  String get favoriteAdded;
+
+  /// No description provided for @favoriteRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from bookmarks'**
+  String get favoriteRemoved;
+
+  /// No description provided for @onlyFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmarks Only'**
+  String get onlyFavorites;
+
+  /// No description provided for @showingCodesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing {count} secret codes'**
+  String showingCodesCount(int count);
+
+  /// No description provided for @noCodesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching secret codes found'**
+  String get noCodesFound;
+
+  /// No description provided for @dangerWarningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'High-Risk Code Warning ⚠️'**
+  String get dangerWarningTitle;
+
+  /// No description provided for @dangerWarningMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This code may execute sensitive actions or erase data on your device. Do you want to proceed with copying or dialing this code?'**
+  String get dangerWarningMessage;
+
+  /// No description provided for @proceedAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Proceed Anyway'**
+  String get proceedAnyway;
+
+  /// No description provided for @ok.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get ok;
+
+  /// No description provided for @disclaimerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety & Usage Disclaimer'**
+  String get disclaimerTitle;
+
+  /// No description provided for @disclaimerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Secret codes (MMI/USSD/Broadcast) access internal device engineering menus. Some codes are manufacturer-specific and may behave differently across Android versions. Use caution with diagnostic and destructive commands. The developer is not responsible for any accidental changes or data loss.'**
+  String get disclaimerBody;
+
+  /// No description provided for @agreeAndContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'I Understand & Agree'**
+  String get agreeAndContinue;
+
+  /// No description provided for @batteryCalculatorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery Health (SoH) Calculator'**
+  String get batteryCalculatorTitle;
+
+  /// No description provided for @batteryCalculatorDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculate battery chemistry State of Health using telemetry values (MF_05 & MF_06) extracted from diagnostic codes.'**
+  String get batteryCalculatorDesc;
+
+  /// No description provided for @currentCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Actual Current Capacity (MF_05 in mAh)'**
+  String get currentCapacity;
+
+  /// No description provided for @designCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Original Design Capacity (MF_06 in mAh)'**
+  String get designCapacity;
+
+  /// No description provided for @cycleCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Charge Cycles (MF_02)'**
+  String get cycleCount;
+
+  /// No description provided for @calculatedSoH.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculated State of Health (SoH)'**
+  String get calculatedSoH;
+
+  /// No description provided for @sohExcellent.
+  ///
+  /// In en, this message translates to:
+  /// **'Excellent Condition'**
+  String get sohExcellent;
+
+  /// No description provided for @sohGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good Condition'**
+  String get sohGood;
+
+  /// No description provided for @sohDegraded.
+  ///
+  /// In en, this message translates to:
+  /// **'Service Recommended'**
+  String get sohDegraded;
+
+  /// No description provided for @screenTestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Display & Dead Pixel Tester'**
+  String get screenTestTitle;
+
+  /// No description provided for @screenTestDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Fullscreen multi-color inspection to detect stuck pixels, OLED burn-in, and color tinting.'**
+  String get screenTestDesc;
+
+  /// No description provided for @tapToCycleColors.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap anywhere to cycle colors. Long press to exit.'**
+  String get tapToCycleColors;
+
+  /// No description provided for @hardwareTestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sensors & Hardware Test'**
+  String get hardwareTestTitle;
+
+  /// No description provided for @hardwareTestDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Test vibration motors, audio playback frequencies, and touch response.'**
+  String get hardwareTestDesc;
+
+  /// No description provided for @testVibration.
+  ///
+  /// In en, this message translates to:
+  /// **'Test Vibration Motor'**
+  String get testVibration;
+
+  /// No description provided for @testAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Test Audio Speaker Tone'**
+  String get testAudio;
+
+  /// No description provided for @testTouch.
+  ///
+  /// In en, this message translates to:
+  /// **'Test Touchscreen Multi-Touch'**
+  String get testTouch;
+
+  /// No description provided for @protocolsGuideTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Protocol Architecture Guide'**
+  String get protocolsGuideTitle;
+
+  /// No description provided for @protoMmiDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Man-Machine Interface codes executed locally by modem firmware without network data.'**
+  String get protoMmiDesc;
+
+  /// No description provided for @protoUssdDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplementary service requests routed to carrier servers (HLR/HSS) via signaling channels.'**
+  String get protoUssdDesc;
+
+  /// No description provided for @protoBroadcastDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Android system broadcast intents that trigger internal hidden engineering diagnostic activities.'**
+  String get protoBroadcastDesc;
+
+  /// No description provided for @protoCalcDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Codes typed into official OEM calculator apps to unlock hidden test modes.'**
+  String get protoCalcDesc;
+
+  /// No description provided for @pressBackAgainToExit.
+  ///
+  /// In en, this message translates to:
+  /// **'Press back again to exit'**
+  String get pressBackAgainToExit;
+
+  /// No description provided for @shareSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Secret Codes & Phone Diagnostics App'**
+  String get shareSubject;
+
+  /// No description provided for @shareText.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore secret codes, diagnostic tools, and live hardware details for Android, iPhone, and Huawei phones: https://play.google.com/store/apps/details?id=com.roidnet.secretcodes.deviceinfo'**
+  String get shareText;
+
+  /// No description provided for @iqraAcademy.
+  ///
+  /// In en, this message translates to:
+  /// **'Iqra Academy'**
+  String get iqraAcademy;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['ar', 'en'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'ar':
+      return AppLocalizationsAr();
+    case 'en':
+      return AppLocalizationsEn();
+  }
+
+  throw FlutterError(
+      'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+      'an issue with the localizations generation tool. Please file an issue '
+      'on GitHub with a reproducible sample app and the gen-l10n configuration '
+      'that was used.');
+}

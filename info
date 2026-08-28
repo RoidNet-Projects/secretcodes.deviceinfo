@@ -1,0 +1,97 @@
+# 📱 معلومات التطبيق
+- المنصات: فلاتر (Android + iOS+ hawawi)
+- اللغات: عربي + إنجليزي
+- اللغة الافتراضية: إنجليزي (يتبع لغة الجهاز)
+
+
+
+# 📦 الباكج
+com.roidnet.secretcodes.deviceinfo
+
+# 📂 الملفات والمجلدات
+- Firebase: ملفات Android + iOS + hms for hawawi
+- GitHub: ملفات الـ Workflow
+- التوقيع: ملف التوقيع موجود
+- الإعلانات: معلومات الإعلانات ضمن المجلد
+- الأيقونة والخط: موجودة ضمن مساحة العمل 
+
+
+
+
+App Name:
+
+Arabic: اكواد الهواتف و معلومات الجهاز
+
+English: Secret Codes & Mobile Hacks
+
+Core Concept:
+A utility Android application built for high performance and clean UX, enabling users to explore secret device codes (USSD/dial codes), automatically detect device hardware details, and monitor system performance in real-time.
+
+Key Features & Functional Requirements
+1. Dynamic Home & Auto-Detection Engine
+
+Auto Device Detection: On launch, read system properties to identify the phone's brand, model, and OS version (e.g., "Samsung Galaxy S23 - Android 14").
+
+Personalized Hero Card: Display a primary action button tailored to the user's detected device: "Explore [Device Brand] Secret Codes".
+
+Quick Health Bar: Show lightweight real-time widgets for:
+
+Battery Level & Temperature
+
+RAM Usage (%)
+
+CPU Load (%)
+
+2. Secret Codes & Action Engine
+
+Categorized Code Repository: Organize codes logically into:
+
+🚀 Performance & Acceleration (تسريع الهاتف وصيانة البطارية)
+
+🔍 Device & Screen Testing (فحص الاندرويد والأجهزة)
+
+🔒 Network, SIM & Security (معلومات IMEI ورموز PUK)
+
+🏷️ Brand-Specific Codes (Samsung, Xiaomi, Oppo, Huawei, LG, etc.)
+
+Action Buttons per Code Item: Every code card must feature:
+
+Direct Call Button: Launches the device dialer with the code pre-filled.
+
+Copy Button: Copies the code to the clipboard with a Toast confirmation.
+
+Favorite Toggle: Bookmark codes for offline quick access.
+
+Smart Search: Search bar filtering both code string (e.g., *#0*#) and descriptive tags (e.g., "battery", "camera test").
+
+3. Live Device Info Dashboard
+
+Battery: Health status, voltage, temperature, charging technology, and level.
+
+Hardware & System: Processor architecture, active core counts, board, total/available RAM, display resolution, refresh rate.
+
+Network: Wi-Fi SSID, signal strength, IP address, SIM operator, mobile network type.
+
+4. Safety, Legal & User Experience (UX)
+
+Risk Categorization: Highlight sensitive codes (e.g., factory reset or modem settings) in Red/Warning Colors with a pop-up confirmation before copying or dialing.
+
+First-Launch Disclaimer: Mandatory modal requiring user agreement before accessing advanced codes.
+
+Technical Architecture & Stack Suggestions
+Platform: Native Android (Kotlin) or Cross-Platform (Flutter / React Native).
+
+UI Style: Modern Material Design 3, Dark Mode auto-support, high-contrast typography for small screen clarity.
+
+Performance Targets: Offline-first architecture (local JSON/SQLite for code database), zero latency on search and filtering.
+
+Common Pitfalls to Avoid During Build
+Dialer Permissions: Do not execute USSD calls directly without explicit runtime permission; prefer launching the system Intent (Intent.ACTION_DIAL) pre-loaded with the URI string to avoid Play Store policy rejections.
+
+Outdated Codes: Ensure the database categorizes codes by Android API version where applicable, as some legacy USSD codes do not function on Android 10+.
+
+هااااام جدا جدا جدا 
+
+اذا كان هناك جزء صغير جدا غير واضح لك حتى لو كان 10% اسالني ساجيبك فوراَ
+
+

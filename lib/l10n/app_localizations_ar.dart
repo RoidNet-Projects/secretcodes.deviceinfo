@@ -1,0 +1,366 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Arabic (`ar`).
+class AppLocalizationsAr extends AppLocalizations {
+  AppLocalizationsAr([String locale = 'ar']) : super(locale);
+
+  @override
+  String get appName => 'اكواد الهواتف و معلومات الجهاز';
+
+  @override
+  String get appTagline =>
+      'الموسوعة التفاعلية للأكواد السرية وتشخيص الهواتف الذكية';
+
+  @override
+  String get home => 'الرئيسية';
+
+  @override
+  String get codes => 'دليل الأكواد';
+
+  @override
+  String get dialer => 'محاكي الاتصال';
+
+  @override
+  String get deviceInfo => 'مواصفات الجهاز';
+
+  @override
+  String get diagnostics => 'مركز التشخيص';
+
+  @override
+  String get settings => 'الإعدادات';
+
+  @override
+  String get generalSettings => 'الإعدادات العامة';
+
+  @override
+  String get appLanguage => 'لغة التطبيق';
+
+  @override
+  String get supportAndInteraction => 'الدعم والتفاعل';
+
+  @override
+  String get rateApp => 'تقييم التطبيق في المتجر';
+
+  @override
+  String get feedbackOrComplaint => 'إرسال اقتراح أو ملاحظة';
+
+  @override
+  String get shareAppWithFriends => 'مشاركة التطبيق مع الأصدقاء';
+
+  @override
+  String get otherRecommendedApps => 'تطبيقات أخرى مميزة';
+
+  @override
+  String get ourAppsChannel => 'قناة الواتساب الرسمية';
+
+  @override
+  String get legal => 'الخصوصية والبنود';
+
+  @override
+  String get privacyPolicy => 'سياسة الخصوصية';
+
+  @override
+  String get termsOfUse => 'شروط الاستخدام';
+
+  @override
+  String get privacySettings => 'إعدادات الخصوصية والإعلانات';
+
+  @override
+  String get developedByRoidNet => 'تطوير RoidNet';
+
+  @override
+  String get requestCustomAppDescription =>
+      'اطلب تطبيقك المخصص أو برمجيات الذكاء الاصطناعي والأدوات المتطورة لعملك أو شركتك.';
+
+  @override
+  String get contactUsOnWhatsApp => 'تواصل معنا عبر واتساب';
+
+  @override
+  String versionInfo(String version) {
+    return 'الإصدار $version';
+  }
+
+  @override
+  String get adInspectorOpening => 'جاري فتح فاحص الإعلانات...';
+
+  @override
+  String get didYouLikeApp => 'هل أعجبك التطبيق؟';
+
+  @override
+  String get ratingDialogSubtitle =>
+      'تقييمك الإيجابي يساعدنا في تحديث الأكواد وإضافة ميزات جديدة باستمرار!';
+
+  @override
+  String get yesILikeIt => 'نعم، أعجبني جداً! ⭐';
+
+  @override
+  String get noIDidNotLikeIt => 'لدي اقتراحات / ملاحظات';
+
+  @override
+  String shareMessage(String appName, String storeLink) {
+    return 'اكتشف الأكواد السرية وأدوات فحص الهواتف الذكية ومواصفات العتاد: $appName\n$storeLink';
+  }
+
+  @override
+  String get submitFeedback => 'إرسال ملاحظة';
+
+  @override
+  String get feedbackHint => 'اكتب ملاحظتك أو اقتراحك أو بلغ عن كود مفقود...';
+
+  @override
+  String get feedbackSubmitted => 'شكراً لك! تم إرسال ملاحظتك بنجاح.';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get send => 'إرسال';
+
+  @override
+  String get searchHint => 'ابحث برقم الكود (*#0*#)، نوع الهاتف، أو الوظيفة...';
+
+  @override
+  String get filterAll => 'الكل';
+
+  @override
+  String exploreBrandCodes(String brand) {
+    return 'استكشف أكواد $brand';
+  }
+
+  @override
+  String get detectedDevice => 'الجهاز المكتشف';
+
+  @override
+  String get hardwareModel => 'الموديل والنظام';
+
+  @override
+  String get battery => 'البطارية';
+
+  @override
+  String get batteryHealth => 'الحالة';
+
+  @override
+  String get ramUsage => 'الذاكرة العشوائية';
+
+  @override
+  String get cpuCores => 'أنوية المعالج';
+
+  @override
+  String get network => 'الشبكة';
+
+  @override
+  String get display => 'الشاشة';
+
+  @override
+  String get storage => 'التخزين';
+
+  @override
+  String get system => 'النظام';
+
+  @override
+  String get brandUniversal => 'عام (لكل هواتف أندرويد)';
+
+  @override
+  String get brandSamsung => 'سامسونج (Samsung)';
+
+  @override
+  String get brandXiaomi => 'شاومي / ريدمي (Xiaomi)';
+
+  @override
+  String get brandHuawei => 'هواوي / أونور (Huawei)';
+
+  @override
+  String get brandBbk => 'أوبو / ريلمي / فيفو (BBK)';
+
+  @override
+  String get brandApple => 'آبل آيفون (Apple iOS)';
+
+  @override
+  String get brandSony => 'سوني إكسبيريا (Sony)';
+
+  @override
+  String get brandAsus => 'آسوس (عبر الآلة الحاسبة)';
+
+  @override
+  String get brandGoogle => 'جوجل بكسل (Google Pixel)';
+
+  @override
+  String get brandMotorola => 'موتورولا (Motorola)';
+
+  @override
+  String get brandNokia => 'نوكيا (Nokia)';
+
+  @override
+  String get catHardware => 'فحص العتاد والقياسات';
+
+  @override
+  String get catBattery => 'البطارية وإدارة الطاقة';
+
+  @override
+  String get catNetwork => 'الشبكة والترددات (RF)';
+
+  @override
+  String get catCalls => 'تحويل المكالمات والشريحة';
+
+  @override
+  String get catSystem => 'سجلات النظام والبرمجيات';
+
+  @override
+  String get catPerformance => 'تسريع الهاتف والذاكرة';
+
+  @override
+  String get catDestructive => 'منطقة الخطر (مسح/فرمتة)';
+
+  @override
+  String get riskSafe => 'آمن جداً (قراءة واستعلام)';
+
+  @override
+  String get riskMedium => 'متوسط (إعدادات تشخيصية)';
+
+  @override
+  String get riskCritical => 'حرج (خطر مسح أو إعادة ضبط)';
+
+  @override
+  String get callCode => 'طلب الكود';
+
+  @override
+  String get copyCode => 'نسخ الكود';
+
+  @override
+  String codeCopied(String code) {
+    return 'تم نسخ الكود بنجاح: $code';
+  }
+
+  @override
+  String get favoriteAdded => 'تمت الإضافة إلى المفضلة';
+
+  @override
+  String get favoriteRemoved => 'تمت الإزالة من المفضلة';
+
+  @override
+  String get onlyFavorites => 'المفضلة فقط';
+
+  @override
+  String showingCodesCount(int count) {
+    return 'يعرض $count كود سري';
+  }
+
+  @override
+  String get noCodesFound => 'لم يتم العثور على أكواد مطابقة لبحثك';
+
+  @override
+  String get dangerWarningTitle => 'تحذير: كود ذو خطورة عالية ⚠️';
+
+  @override
+  String get dangerWarningMessage =>
+      'هذا الكود قد يقوم بتنفيذ إجراءات حساسة أو حذف بيانات من جهازك. هل ترغب في المتابعة ونسخ أو طلب هذا الكود؟';
+
+  @override
+  String get proceedAnyway => 'متابعة على أي حال';
+
+  @override
+  String get ok => 'موافق';
+
+  @override
+  String get disclaimerTitle => 'إخلاء المسؤولية وإرشادات الاستخدام';
+
+  @override
+  String get disclaimerBody =>
+      'تتيح الأكواد السرية (MMI/USSD/Broadcast) الوصول إلى القوائم الهندسية الداخلية للهاتف. بعض الأكواد مخصصة لموديلات معينة وقد تختلف استجابتها حسب إصدار نظام أندرويد. يُرجى توخي الحذر الشديد عند استخدام الأوامر التشخيصية والتهيئة. المطور غير مسؤول عن أي استخدام خاطئ أو فقدان بيانات.';
+
+  @override
+  String get agreeAndContinue => 'قرأت وموافق على المتابعة';
+
+  @override
+  String get batteryCalculatorTitle => 'حاسبة صحة البطارية (SoH)';
+
+  @override
+  String get batteryCalculatorDesc =>
+      'حساب كفاءة وحالة الخلية الكيميائية للبطارية باستخدام قيم سجلات النظام (MF_05 و MF_06) المستخرجة من أكواد التشخيص.';
+
+  @override
+  String get currentCapacity =>
+      'السعة التخزينية الحالية الفعلية (MF_05 بالميلي أمبير)';
+
+  @override
+  String get designCapacity =>
+      'السعة التصميمية الأصلية للمصنع (MF_06 بالميلي أمبير)';
+
+  @override
+  String get cycleCount => 'عدد دورات الشحن الكاملة (MF_02)';
+
+  @override
+  String get calculatedSoH => 'صحة البطارية المحسوبة (State of Health)';
+
+  @override
+  String get sohExcellent => 'حالة ممتازة جداً';
+
+  @override
+  String get sohGood => 'حالة جيدة';
+
+  @override
+  String get sohDegraded => 'يوصى بصيانة الخلية';
+
+  @override
+  String get screenTestTitle => 'فحص الشاشة والبكسلات المعطوبة';
+
+  @override
+  String get screenTestDesc =>
+      'اختبار ملء الشاشة بألوان نقية لاكتشاف البكسلات المحروقة وتطبيع شاشات OLED.';
+
+  @override
+  String get tapToCycleColors =>
+      'المس الشاشة للتبديل بين الألوان. اضغط مطولاً للخروج.';
+
+  @override
+  String get hardwareTestTitle => 'اختبار حساسات وعتاد الهاتف';
+
+  @override
+  String get hardwareTestDesc =>
+      'فحص عمل محرك الاهتزاز، مكبرات الصوت، واستجابة اللمس التفاعلية.';
+
+  @override
+  String get testVibration => 'فحص محرك الاهتزاز (Vibration)';
+
+  @override
+  String get testAudio => 'فحص تردد ونقاء مكبر الصوت';
+
+  @override
+  String get testTouch => 'فحص استجابة اللمس المتعدد';
+
+  @override
+  String get protocolsGuideTitle => 'دليل المعمارية والبروتوكولات';
+
+  @override
+  String get protoMmiDesc =>
+      'أوامر واجهة الآلة (MMI) تُعالج محلياً داخل معالج المودم بدون الحاجة لبيانات الشبكة.';
+
+  @override
+  String get protoUssdDesc =>
+      'حزم بيانات تفاعلية ترسل عبر قنوات الإشارة إلى خوادم المشغل (HLR) للتحكم بالخدمات.';
+
+  @override
+  String get protoBroadcastDesc =>
+      'إشارات بث داخلية لنظام أندرويد تستدعي الأنشطة الهندسية والتطبيقات التشخيصية المدمجة.';
+
+  @override
+  String get protoCalcDesc =>
+      'أكواد تُكتب في تطبيق الآلة الحاسبة الرسمي لفتح قوائم الفحص المصنعية.';
+
+  @override
+  String get pressBackAgainToExit => 'اضغط مرة أخرى للخروج من التطبيق';
+
+  @override
+  String get shareSubject => 'تطبيق أكواد الهواتف ومعلومات الجهاز';
+
+  @override
+  String get shareText =>
+      'اكتشف الأكواد السرية، أدوات التشخيص الذكية، ومواصفات العتاد الحية لهواتف أندرويد وآيفون وهواوي: https://play.google.com/store/apps/details?id=com.roidnet.secretcodes.deviceinfo';
+
+  @override
+  String get iqraAcademy => 'أكاديمية اقرأ';
+}

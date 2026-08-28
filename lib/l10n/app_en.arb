@@ -1,0 +1,151 @@
+{
+  "@@locale": "en",
+  "appName": "Secret Codes & Mobile Hacks",
+  "appTagline": "Interactive Diagnostics & Engineering Codes Encyclopedia",
+  "home": "Home",
+  "codes": "Secret Codes",
+  "dialer": "Dialer Simulator",
+  "deviceInfo": "Device Specs",
+  "diagnostics": "Diagnostics Hub",
+  "settings": "Settings",
+  "generalSettings": "General Settings",
+  "appLanguage": "App Language",
+  "supportAndInteraction": "Support & Interaction",
+  "rateApp": "Rate App on Store",
+  "feedbackOrComplaint": "Send Feedback or Suggestion",
+  "shareAppWithFriends": "Share App with Friends",
+  "otherRecommendedApps": "Our Other Apps",
+  "ourAppsChannel": "Official WhatsApp Channel",
+  "legal": "Legal & Terms",
+  "privacyPolicy": "Privacy Policy",
+  "termsOfUse": "Terms of Service",
+  "privacySettings": "Privacy & Consent Settings",
+  "developedByRoidNet": "Developed by RoidNet",
+  "requestCustomAppDescription": "Order custom mobile apps, AI tools, or utility software tailored to your business needs.",
+  "contactUsOnWhatsApp": "Contact Us on WhatsApp",
+  "versionInfo": "Version {version}",
+  "@versionInfo": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "adInspectorOpening": "Opening Ad Inspector...",
+  "didYouLikeApp": "Do you like the app?",
+  "ratingDialogSubtitle": "Your feedback helps us continuously improve and add more secret codes!",
+  "yesILikeIt": "Yes, I like it! ⭐",
+  "noIDidNotLikeIt": "I have suggestions / feedback",
+  "shareMessage": "Explore secret codes, diagnostic tools, and live hardware details for Android, iPhone, and Huawei: {appName}\n{storeLink}",
+  "@shareMessage": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      },
+      "storeLink": {
+        "type": "String"
+      }
+    }
+  },
+  "submitFeedback": "Send Feedback",
+  "feedbackHint": "Write your comments, suggestions, or report missing codes...",
+  "feedbackSubmitted": "Thank you! Your feedback has been sent.",
+  "cancel": "Cancel",
+  "send": "Send",
+  "searchHint": "Search by code (*#0*#), brand, or feature...",
+  "filterAll": "All",
+  "exploreBrandCodes": "Explore {brand} Secret Codes",
+  "@exploreBrandCodes": {
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "detectedDevice": "Detected Device",
+  "hardwareModel": "Model & OS",
+  "battery": "Battery",
+  "batteryHealth": "Health",
+  "ramUsage": "RAM Memory",
+  "cpuCores": "CPU Cores",
+  "network": "Network",
+  "display": "Display",
+  "storage": "Storage",
+  "system": "System",
+  "brandUniversal": "Universal (All Android)",
+  "brandSamsung": "Samsung",
+  "brandXiaomi": "Xiaomi / Redmi",
+  "brandHuawei": "Huawei / Honor",
+  "brandBbk": "Oppo / Realme / Vivo",
+  "brandApple": "Apple iPhone (iOS)",
+  "brandSony": "Sony Xperia",
+  "brandAsus": "ASUS (Calculator)",
+  "brandGoogle": "Google Pixel",
+  "brandMotorola": "Motorola",
+  "brandNokia": "Nokia",
+  "catHardware": "Hardware & Testing",
+  "catBattery": "Battery & Power",
+  "catNetwork": "Network & RF Telemetry",
+  "catCalls": "Call Diverting & SIM",
+  "catSystem": "System & Firmware",
+  "catPerformance": "Performance & Cache",
+  "catDestructive": "Danger Zone (Reset/Wipe)",
+  "riskSafe": "Safe (Read-only)",
+  "riskMedium": "Medium (Settings/Diagnostics)",
+  "riskCritical": "Critical (Data Wipe/Firmware)",
+  "callCode": "Dial Code",
+  "copyCode": "Copy Code",
+  "codeCopied": "Code copied to clipboard: {code}",
+  "@codeCopied": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "favoriteAdded": "Added to bookmarks",
+  "favoriteRemoved": "Removed from bookmarks",
+  "onlyFavorites": "Bookmarks Only",
+  "showingCodesCount": "Showing {count} secret codes",
+  "@showingCodesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noCodesFound": "No matching secret codes found",
+  "dangerWarningTitle": "High-Risk Code Warning ⚠️",
+  "dangerWarningMessage": "This code may execute sensitive actions or erase data on your device. Do you want to proceed with copying or dialing this code?",
+  "proceedAnyway": "Proceed Anyway",
+  "ok": "OK",
+  "disclaimerTitle": "Safety & Usage Disclaimer",
+  "disclaimerBody": "Secret codes (MMI/USSD/Broadcast) access internal device engineering menus. Some codes are manufacturer-specific and may behave differently across Android versions. Use caution with diagnostic and destructive commands. The developer is not responsible for any accidental changes or data loss.",
+  "agreeAndContinue": "I Understand & Agree",
+  "batteryCalculatorTitle": "Battery Health (SoH) Calculator",
+  "batteryCalculatorDesc": "Calculate battery chemistry State of Health using telemetry values (MF_05 & MF_06) extracted from diagnostic codes.",
+  "currentCapacity": "Actual Current Capacity (MF_05 in mAh)",
+  "designCapacity": "Original Design Capacity (MF_06 in mAh)",
+  "cycleCount": "Full Charge Cycles (MF_02)",
+  "calculatedSoH": "Calculated State of Health (SoH)",
+  "sohExcellent": "Excellent Condition",
+  "sohGood": "Good Condition",
+  "sohDegraded": "Service Recommended",
+  "screenTestTitle": "Display & Dead Pixel Tester",
+  "screenTestDesc": "Fullscreen multi-color inspection to detect stuck pixels, OLED burn-in, and color tinting.",
+  "tapToCycleColors": "Tap anywhere to cycle colors. Long press to exit.",
+  "hardwareTestTitle": "Sensors & Hardware Test",
+  "hardwareTestDesc": "Test vibration motors, audio playback frequencies, and touch response.",
+  "testVibration": "Test Vibration Motor",
+  "testAudio": "Test Audio Speaker Tone",
+  "testTouch": "Test Touchscreen Multi-Touch",
+  "protocolsGuideTitle": "Protocol Architecture Guide",
+  "protoMmiDesc": "Man-Machine Interface codes executed locally by modem firmware without network data.",
+  "protoUssdDesc": "Supplementary service requests routed to carrier servers (HLR/HSS) via signaling channels.",
+  "protoBroadcastDesc": "Android system broadcast intents that trigger internal hidden engineering diagnostic activities.",
+  "protoCalcDesc": "Codes typed into official OEM calculator apps to unlock hidden test modes.",
+  "pressBackAgainToExit": "Press back again to exit",
+  "shareSubject": "Secret Codes & Phone Diagnostics App",
+  "shareText": "Explore secret codes, diagnostic tools, and live hardware details for Android, iPhone, and Huawei phones: https://play.google.com/store/apps/details?id=com.roidnet.secretcodes.deviceinfo",
+  "iqraAcademy": "Iqra Academy"
+}

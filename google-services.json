@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "586189855508",
+    "project_id": "secret-codes-mobile-hacks",
+    "storage_bucket": "secret-codes-mobile-hacks.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:586189855508:android:3b9ed6a3e54e89aaf80001",
+        "android_client_info": {
+          "package_name": "com.roidnet.secretcodes.deviceinfo"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCSJzjkOnB5z_7WjUD3e9NNDAR2QPUUyZs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

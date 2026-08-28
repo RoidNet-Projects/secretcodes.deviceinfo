@@ -1,0 +1,151 @@
+{
+  "@@locale": "ar",
+  "appName": "اكواد الهواتف و معلومات الجهاز",
+  "appTagline": "الموسوعة التفاعلية للأكواد السرية وتشخيص الهواتف الذكية",
+  "home": "الرئيسية",
+  "codes": "دليل الأكواد",
+  "dialer": "محاكي الاتصال",
+  "deviceInfo": "مواصفات الجهاز",
+  "diagnostics": "مركز التشخيص",
+  "settings": "الإعدادات",
+  "generalSettings": "الإعدادات العامة",
+  "appLanguage": "لغة التطبيق",
+  "supportAndInteraction": "الدعم والتفاعل",
+  "rateApp": "تقييم التطبيق في المتجر",
+  "feedbackOrComplaint": "إرسال اقتراح أو ملاحظة",
+  "shareAppWithFriends": "مشاركة التطبيق مع الأصدقاء",
+  "otherRecommendedApps": "تطبيقات أخرى مميزة",
+  "ourAppsChannel": "قناة الواتساب الرسمية",
+  "legal": "الخصوصية والبنود",
+  "privacyPolicy": "سياسة الخصوصية",
+  "termsOfUse": "شروط الاستخدام",
+  "privacySettings": "إعدادات الخصوصية والإعلانات",
+  "developedByRoidNet": "تطوير RoidNet",
+  "requestCustomAppDescription": "اطلب تطبيقك المخصص أو برمجيات الذكاء الاصطناعي والأدوات المتطورة لعملك أو شركتك.",
+  "contactUsOnWhatsApp": "تواصل معنا عبر واتساب",
+  "versionInfo": "الإصدار {version}",
+  "@versionInfo": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "adInspectorOpening": "جاري فتح فاحص الإعلانات...",
+  "didYouLikeApp": "هل أعجبك التطبيق؟",
+  "ratingDialogSubtitle": "تقييمك الإيجابي يساعدنا في تحديث الأكواد وإضافة ميزات جديدة باستمرار!",
+  "yesILikeIt": "نعم، أعجبني جداً! ⭐",
+  "noIDidNotLikeIt": "لدي اقتراحات / ملاحظات",
+  "shareMessage": "اكتشف الأكواد السرية وأدوات فحص الهواتف الذكية ومواصفات العتاد: {appName}\n{storeLink}",
+  "@shareMessage": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      },
+      "storeLink": {
+        "type": "String"
+      }
+    }
+  },
+  "submitFeedback": "إرسال ملاحظة",
+  "feedbackHint": "اكتب ملاحظتك أو اقتراحك أو بلغ عن كود مفقود...",
+  "feedbackSubmitted": "شكراً لك! تم إرسال ملاحظتك بنجاح.",
+  "cancel": "إلغاء",
+  "send": "إرسال",
+  "searchHint": "ابحث برقم الكود (*#0*#)، نوع الهاتف، أو الوظيفة...",
+  "filterAll": "الكل",
+  "exploreBrandCodes": "استكشف أكواد {brand}",
+  "@exploreBrandCodes": {
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "detectedDevice": "الجهاز المكتشف",
+  "hardwareModel": "الموديل والنظام",
+  "battery": "البطارية",
+  "batteryHealth": "الحالة",
+  "ramUsage": "الذاكرة العشوائية",
+  "cpuCores": "أنوية المعالج",
+  "network": "الشبكة",
+  "display": "الشاشة",
+  "storage": "التخزين",
+  "system": "النظام",
+  "brandUniversal": "عام (لكل هواتف أندرويد)",
+  "brandSamsung": "سامسونج (Samsung)",
+  "brandXiaomi": "شاومي / ريدمي (Xiaomi)",
+  "brandHuawei": "هواوي / أونور (Huawei)",
+  "brandBbk": "أوبو / ريلمي / فيفو (BBK)",
+  "brandApple": "آبل آيفون (Apple iOS)",
+  "brandSony": "سوني إكسبيريا (Sony)",
+  "brandAsus": "آسوس (عبر الآلة الحاسبة)",
+  "brandGoogle": "جوجل بكسل (Google Pixel)",
+  "brandMotorola": "موتورولا (Motorola)",
+  "brandNokia": "نوكيا (Nokia)",
+  "catHardware": "فحص العتاد والقياسات",
+  "catBattery": "البطارية وإدارة الطاقة",
+  "catNetwork": "الشبكة والترددات (RF)",
+  "catCalls": "تحويل المكالمات والشريحة",
+  "catSystem": "سجلات النظام والبرمجيات",
+  "catPerformance": "تسريع الهاتف والذاكرة",
+  "catDestructive": "منطقة الخطر (مسح/فرمتة)",
+  "riskSafe": "آمن جداً (قراءة واستعلام)",
+  "riskMedium": "متوسط (إعدادات تشخيصية)",
+  "riskCritical": "حرج (خطر مسح أو إعادة ضبط)",
+  "callCode": "طلب الكود",
+  "copyCode": "نسخ الكود",
+  "codeCopied": "تم نسخ الكود بنجاح: {code}",
+  "@codeCopied": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "favoriteAdded": "تمت الإضافة إلى المفضلة",
+  "favoriteRemoved": "تمت الإزالة من المفضلة",
+  "onlyFavorites": "المفضلة فقط",
+  "showingCodesCount": "يعرض {count} كود سري",
+  "@showingCodesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noCodesFound": "لم يتم العثور على أكواد مطابقة لبحثك",
+  "dangerWarningTitle": "تحذير: كود ذو خطورة عالية ⚠️",
+  "dangerWarningMessage": "هذا الكود قد يقوم بتنفيذ إجراءات حساسة أو حذف بيانات من جهازك. هل ترغب في المتابعة ونسخ أو طلب هذا الكود؟",
+  "proceedAnyway": "متابعة على أي حال",
+  "ok": "موافق",
+  "disclaimerTitle": "إخلاء المسؤولية وإرشادات الاستخدام",
+  "disclaimerBody": "تتيح الأكواد السرية (MMI/USSD/Broadcast) الوصول إلى القوائم الهندسية الداخلية للهاتف. بعض الأكواد مخصصة لموديلات معينة وقد تختلف استجابتها حسب إصدار نظام أندرويد. يُرجى توخي الحذر الشديد عند استخدام الأوامر التشخيصية والتهيئة. المطور غير مسؤول عن أي استخدام خاطئ أو فقدان بيانات.",
+  "agreeAndContinue": "قرأت وموافق على المتابعة",
+  "batteryCalculatorTitle": "حاسبة صحة البطارية (SoH)",
+  "batteryCalculatorDesc": "حساب كفاءة وحالة الخلية الكيميائية للبطارية باستخدام قيم سجلات النظام (MF_05 و MF_06) المستخرجة من أكواد التشخيص.",
+  "currentCapacity": "السعة التخزينية الحالية الفعلية (MF_05 بالميلي أمبير)",
+  "designCapacity": "السعة التصميمية الأصلية للمصنع (MF_06 بالميلي أمبير)",
+  "cycleCount": "عدد دورات الشحن الكاملة (MF_02)",
+  "calculatedSoH": "صحة البطارية المحسوبة (State of Health)",
+  "sohExcellent": "حالة ممتازة جداً",
+  "sohGood": "حالة جيدة",
+  "sohDegraded": "يوصى بصيانة الخلية",
+  "screenTestTitle": "فحص الشاشة والبكسلات المعطوبة",
+  "screenTestDesc": "اختبار ملء الشاشة بألوان نقية لاكتشاف البكسلات المحروقة وتطبيع شاشات OLED.",
+  "tapToCycleColors": "المس الشاشة للتبديل بين الألوان. اضغط مطولاً للخروج.",
+  "hardwareTestTitle": "اختبار حساسات وعتاد الهاتف",
+  "hardwareTestDesc": "فحص عمل محرك الاهتزاز، مكبرات الصوت، واستجابة اللمس التفاعلية.",
+  "testVibration": "فحص محرك الاهتزاز (Vibration)",
+  "testAudio": "فحص تردد ونقاء مكبر الصوت",
+  "testTouch": "فحص استجابة اللمس المتعدد",
+  "protocolsGuideTitle": "دليل المعمارية والبروتوكولات",
+  "protoMmiDesc": "أوامر واجهة الآلة (MMI) تُعالج محلياً داخل معالج المودم بدون الحاجة لبيانات الشبكة.",
+  "protoUssdDesc": "حزم بيانات تفاعلية ترسل عبر قنوات الإشارة إلى خوادم المشغل (HLR) للتحكم بالخدمات.",
+  "protoBroadcastDesc": "إشارات بث داخلية لنظام أندرويد تستدعي الأنشطة الهندسية والتطبيقات التشخيصية المدمجة.",
+  "protoCalcDesc": "أكواد تُكتب في تطبيق الآلة الحاسبة الرسمي لفتح قوائم الفحص المصنعية.",
+  "pressBackAgainToExit": "اضغط مرة أخرى للخروج من التطبيق",
+  "shareSubject": "تطبيق أكواد الهواتف ومعلومات الجهاز",
+  "shareText": "اكتشف الأكواد السرية، أدوات التشخيص الذكية، ومواصفات العتاد الحية لهواتف أندرويد وآيفون وهواوي: https://play.google.com/store/apps/details?id=com.roidnet.secretcodes.deviceinfo",
+  "iqraAcademy": "أكاديمية اقرأ"
+}

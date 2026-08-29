@@ -385,7 +385,24 @@ class AdService {
     }
   }
 
-  /// Show Interstitial Ad
+  static int _actionCounter = 0;
+
+  /// Increment action count and show Interstitial ad when threshold is reached
+  static void incrementActionAndShowInterstitial(
+    BuildContext context, {
+    int threshold = 3,
+    VoidCallback? onClosed,
+  }) {
+    _actionCounter++;
+    if (_actionCounter >= threshold) {
+      _actionCounter = 0;
+      showInterstitial(context, onClosed: onClosed);
+    } else {
+      if (onClosed != null) onClosed();
+    }
+  }
+
+  /// Show Interstitial Ad immediately
   static void showInterstitial(
     BuildContext context, {
     VoidCallback? onClosed,

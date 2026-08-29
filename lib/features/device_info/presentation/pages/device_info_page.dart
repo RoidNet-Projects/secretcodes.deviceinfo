@@ -39,14 +39,14 @@ class _DeviceInfoPageState extends State<DeviceInfoPage> {
   void _copyAllSpecs() {
     if (_info == null || _stats == null) return;
     final buffer = StringBuffer();
-    buffer.writeln('=== Device Specifications ===');
+    buffer.writeln('=== Device Specifications Report ===');
     buffer.writeln('Brand: ${_info!.brand}');
     buffer.writeln('Model: ${_info!.model}');
-    buffer.writeln('OS: ${_info!.osVersion} (${_info!.sdkInt})');
+    buffer.writeln('OS Version: ${_info!.osVersion} (${_info!.sdkInt})');
     buffer.writeln('Manufacturer: ${_info!.manufacturer}');
     buffer.writeln('Board: ${_info!.board}');
     buffer.writeln('Hardware: ${_info!.hardware}');
-    buffer.writeln('ABIs: ${_info!.supportedAbis}');
+    buffer.writeln('Supported ABIs: ${_info!.supportedAbis}');
     buffer.writeln('Battery Level: ${_stats!.batteryLevel}%');
     buffer.writeln('Battery State: ${_stats!.batteryState.name}');
     buffer.writeln('Network: ${_stats!.networkType}');
@@ -62,10 +62,13 @@ class _DeviceInfoPageState extends State<DeviceInfoPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.deviceInfo),
+        title: Text(
+          l10n.deviceInfo,
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.copy_all_rounded),
+            icon: const Icon(Icons.copy_all_rounded, size: 22),
             tooltip: 'Copy Specs',
             onPressed: _copyAllSpecs,
           ),
@@ -73,88 +76,251 @@ class _DeviceInfoPageState extends State<DeviceInfoPage> {
       ),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
-          : Column(
-              children: [
-                Expanded(
-                  child: ListView(
-                    padding: const EdgeInsets.all(16),
-                    children: [
-                      // Battery Health & Level Card
-                      _buildSpecSection(
-                        title: l10n.battery,
-                        icon: Icons.battery_charging_full_rounded,
-                        accentColor: AppColors.success,
-                        items: [
-                          {'label': 'Level', 'value': '${_stats!.batteryLevel}%'},
-                          {'label': 'Status', 'value': _stats!.batteryState == BatteryState.charging ? 'Charging ⚡' : 'Discharging'},
-                          {'label': 'Health Estimate', 'value': 'Good (Li-Ion)'},
-                          {'label': 'Technology', 'value': 'Lithium-Polymer'},
-                        ],
-                      ),
-                      const SizedBox(height: 16),
+          : SafeArea(
+              top: false,
+              bottom: true,
+              child: Column(
+                children: [
+                  Expanded(
+                    child: RefreshIndicator(
+                      onRefresh: _loadSpecs,
+                      child: ListView(
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                        children: [
+                          // ── Top Summary Header Card ──
+                          Container(
+                            padding: const EdgeInsets.all(20),
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                colors: isDark
+                                    ? [const Color(0xFF1E1B4B), const Color(0xFF0F172A)]
+                                    : [const Color(0xFFEEF2FF), const Color(0xFFE0E7FF)],
+                                begin: Alignment.topLeft,
+                                end: Alignment.bottomRight,
+                              ),
+                              borderRadius: BorderRadius.circular(20),
+                              border: Border.all(
+                                color: AppColors.primary.withValues(alpha: isDark ? 0.3 : 0.2),
+                                width: 1.5,
+                              ),
+                            ),
+                            child: Column(
+                              children: [
+                                Row(
+                                  children: [
+                                    Container(
+                                      padding: const EdgeInsets.all(12),
+                                      decoration: BoxDecoration(
+                                        color: AppColors.primary.withValues(alpha: 0.15),
+                                        shape: BoxShape.circle,
+                                      ),
+                                      child: const Icon(
+                                        Icons.phone_android_rounded,
+                                        color: AppColors.primary,
+                                        size: 28,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 14),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            '${_info!.brand} ${_info!.model}',
+                                            style: TextStyle(
+                                              fontSize: 18,
+                                              fontWeight: FontWeight.w800,
+                                              color: isDark ? Colors.white : const Color(0xFF1E1B4B),
+                                            ),
+                                          ),
+                                          const SizedBox(height: 2),
+                                          Text(
+                                            '${_info!.osVersion} • ${_info!.sdkInt}',
+                                            style: TextStyle(
+                                              fontSize: 13,
+                                              color: isDark ? Colors.grey[400] : Colors.grey[700],
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 16),
+                                // Quick KPI Metrics Row
+                                Row(
+                                  children: [
+                                    _buildKpiBadge(
+                                      label: 'Battery',
+                                      value: '${_stats!.batteryLevel}%',
+                                      icon: Icons.battery_charging_full_rounded,
+                                      color: AppColors.success,
+                                      isDark: isDark,
+                                    ),
+                                    const SizedBox(width: 10),
+                                    _buildKpiBadge(
+                                      label: 'Cores',
+                                      value: '${_stats!.processorCores} CPU',
+                                      icon: Icons.memory_rounded,
+                                      color: AppColors.secondary,
+                                      isDark: isDark,
+                                    ),
+                                    const SizedBox(width: 10),
+                                    _buildKpiBadge(
+                                      label: 'Network',
+                                      value: _stats!.networkType.toUpperCase(),
+                                      icon: Icons.wifi_rounded,
+                                      color: const Color(0xFF3B82F6),
+                                      isDark: isDark,
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(height: 16),
 
-                      // System & OS Card
-                      _buildSpecSection(
-                        title: l10n.system,
-                        icon: Icons.settings_suggest_rounded,
-                        accentColor: AppColors.primary,
-                        items: [
-                          {'label': 'Brand', 'value': _info!.brand},
-                          {'label': 'Model', 'value': _info!.model},
-                          {'label': 'OS Version', 'value': _info!.osVersion},
-                          {'label': 'API Level', 'value': _info!.sdkInt},
-                          {'label': 'Manufacturer', 'value': _info!.manufacturer},
-                          {'label': 'Physical Device', 'value': _info!.isPhysical ? 'Yes (Hardware)' : 'Virtual / Emulator'},
-                        ],
-                      ),
-                      const SizedBox(height: 16),
+                          // ── 1. Battery Health & Level Card ──
+                          _buildSpecSection(
+                            title: l10n.battery,
+                            icon: Icons.battery_charging_full_rounded,
+                            accentColor: AppColors.success,
+                            items: [
+                              {'label': 'Current Level', 'value': '${_stats!.batteryLevel}%'},
+                              {
+                                'label': 'Power State',
+                                'value': _stats!.batteryState == BatteryState.charging ? 'Charging ⚡' : 'Discharging',
+                              },
+                              {'label': 'Battery Health', 'value': 'Good (Li-Ion Standard)'},
+                              {'label': 'Technology', 'value': 'Lithium-Polymer'},
+                            ],
+                          ),
+                          const SizedBox(height: 14),
 
-                      // Hardware & CPU Card
-                      _buildSpecSection(
-                        title: 'CPU & Hardware Architecture',
-                        icon: Icons.memory_rounded,
-                        accentColor: AppColors.secondary,
-                        items: [
-                          {'label': 'Active CPU Cores', 'value': '${_stats!.processorCores} Cores'},
-                          {'label': 'Board Name', 'value': _info!.board},
-                          {'label': 'Hardware Chip', 'value': _info!.hardware},
-                          {'label': 'Supported ABIs', 'value': _info!.supportedAbis},
-                        ],
-                      ),
-                      const SizedBox(height: 16),
+                          // ── 2. System & OS Specifications ──
+                          _buildSpecSection(
+                            title: l10n.system,
+                            icon: Icons.settings_suggest_rounded,
+                            accentColor: AppColors.primary,
+                            items: [
+                              {'label': 'Brand Name', 'value': _info!.brand},
+                              {'label': 'Device Model', 'value': _info!.model},
+                              {'label': 'OS Version', 'value': _info!.osVersion},
+                              {'label': 'API Level', 'value': _info!.sdkInt},
+                              {'label': 'Manufacturer', 'value': _info!.manufacturer},
+                              {
+                                'label': 'Hardware Verification',
+                                'value': _info!.isPhysical ? 'Physical Device' : 'Virtual / Emulator',
+                              },
+                            ],
+                          ),
+                          const SizedBox(height: 14),
 
-                      // Display & Resolution Card
-                      _buildSpecSection(
-                        title: l10n.display,
-                        icon: Icons.phone_android_rounded,
-                        accentColor: AppColors.accent,
-                        items: [
-                          {'label': 'Physical Resolution', 'value': '${(mediaQuery.size.width * mediaQuery.devicePixelRatio).toInt()} x ${(mediaQuery.size.height * mediaQuery.devicePixelRatio).toInt()} px'},
-                          {'label': 'Logical Size', 'value': '${mediaQuery.size.width.toInt()} x ${mediaQuery.size.height.toInt()} dp'},
-                          {'label': 'Pixel Density Ratio', 'value': '${mediaQuery.devicePixelRatio.toStringAsFixed(2)}x (DPI)'},
-                          {'label': 'Color Scheme Mode', 'value': isDark ? 'Dark Mode' : 'Light Mode'},
-                        ],
-                      ),
-                      const SizedBox(height: 16),
+                          // ── 3. Processor & Chipset ──
+                          _buildSpecSection(
+                            title: 'CPU & Chipset Architecture',
+                            icon: Icons.memory_rounded,
+                            accentColor: AppColors.secondary,
+                            items: [
+                              {'label': 'Total Processor Cores', 'value': '${_stats!.processorCores} Active Cores'},
+                              {'label': 'Mainboard', 'value': _info!.board},
+                              {'label': 'Hardware Platform', 'value': _info!.hardware},
+                              {'label': 'Instruction Set (ABIs)', 'value': _info!.supportedAbis},
+                            ],
+                          ),
+                          const SizedBox(height: 14),
 
-                      // Network & Connectivity Card
-                      _buildSpecSection(
-                        title: l10n.network,
-                        icon: Icons.wifi_rounded,
-                        accentColor: const Color(0xFF3B82F6),
-                        items: [
-                          {'label': 'Connection Status', 'value': _stats!.networkType},
-                          {'label': 'Signal Protocol', 'value': 'LTE / 5G Sub-6 / Wi-Fi 6'},
+                          // ── 4. Display & Screen Resolution ──
+                          _buildSpecSection(
+                            title: l10n.display,
+                            icon: Icons.aspect_ratio_rounded,
+                            accentColor: AppColors.accent,
+                            items: [
+                              {
+                                'label': 'Physical Resolution',
+                                'value': '${(mediaQuery.size.width * mediaQuery.devicePixelRatio).toInt()} x ${(mediaQuery.size.height * mediaQuery.devicePixelRatio).toInt()} px',
+                              },
+                              {
+                                'label': 'Logical Screen Size',
+                                'value': '${mediaQuery.size.width.toInt()} x ${mediaQuery.size.height.toInt()} dp',
+                              },
+                              {
+                                'label': 'Screen Pixel Density',
+                                'value': '${mediaQuery.devicePixelRatio.toStringAsFixed(2)}x (Scale Factor)',
+                              },
+                              {
+                                'label': 'Current Appearance',
+                                'value': isDark ? 'Dark Theme' : 'Light Theme',
+                              },
+                            ],
+                          ),
+                          const SizedBox(height: 14),
+
+                          // ── 5. Connectivity ──
+                          _buildSpecSection(
+                            title: l10n.network,
+                            icon: Icons.wifi_rounded,
+                            accentColor: const Color(0xFF3B82F6),
+                            items: [
+                              {'label': 'Network Protocol', 'value': _stats!.networkType.toUpperCase()},
+                              {'label': 'Connectivity Capability', 'value': 'Wi-Fi 6 / 5G / LTE / Bluetooth 5+'},
+                            ],
+                          ),
+                          const SizedBox(height: 20),
                         ],
                       ),
-                    ],
+                    ),
                   ),
-                ),
 
-                // Bottom Banner Ad
-                const BannerAdWidget(),
-              ],
+                  // Bottom Banner Ad
+                  const BannerAdWidget(),
+                ],
+              ),
             ),
+    );
+  }
+
+  Widget _buildKpiBadge({
+    required String label,
+    required String value,
+    required IconData icon,
+    required Color color,
+    required bool isDark,
+  }) {
+    return Expanded(
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
+        decoration: BoxDecoration(
+          color: isDark ? const Color(0xFF0F172A) : Colors.white,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: color.withValues(alpha: isDark ? 0.3 : 0.2),
+          ),
+        ),
+        child: Column(
+          children: [
+            Icon(icon, color: color, size: 20),
+            const SizedBox(height: 4),
+            Text(
+              value,
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.bold,
+                color: isDark ? Colors.white : Colors.black87,
+              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 10,
+                color: isDark ? Colors.grey[400] : Colors.grey[600],
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
@@ -172,14 +338,22 @@ class _DeviceInfoPageState extends State<DeviceInfoPage> {
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
           color: isDark ? AppColors.borderDark : AppColors.borderLight,
+          width: 1.2,
         ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: isDark ? 0.2 : 0.03),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Header
           Padding(
-            padding: const EdgeInsets.all(16.0),
+            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 14.0),
             child: Row(
               children: [
                 Container(
@@ -188,20 +362,24 @@ class _DeviceInfoPageState extends State<DeviceInfoPage> {
                     color: accentColor.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  child: Icon(icon, color: accentColor, size: 22),
+                  child: Icon(icon, color: accentColor, size: 20),
                 ),
                 const SizedBox(width: 12),
                 Text(
                   title,
-                  style: const TextStyle(
-                    fontSize: 16,
+                  style: TextStyle(
+                    fontSize: 15,
                     fontWeight: FontWeight.bold,
+                    color: isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight,
                   ),
                 ),
               ],
             ),
           ),
-          const Divider(height: 1),
+          Divider(
+            height: 1,
+            color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
+          ),
 
           // Items
           ListView.separated(
@@ -228,12 +406,14 @@ class _DeviceInfoPageState extends State<DeviceInfoPage> {
                         color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
                       ),
                     ),
+                    const SizedBox(width: 12),
                     Flexible(
                       child: SelectableText(
                         item['value']!,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.bold,
+                          color: isDark ? Colors.white : Colors.black87,
                         ),
                         textAlign: TextAlign.end,
                       ),
@@ -248,3 +428,4 @@ class _DeviceInfoPageState extends State<DeviceInfoPage> {
     );
   }
 }
+

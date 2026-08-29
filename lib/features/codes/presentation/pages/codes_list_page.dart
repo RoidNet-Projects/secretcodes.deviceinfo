@@ -80,6 +80,9 @@ class _CodesListPageState extends State<CodesListPage> {
       {'key': 'SAMSUNG', 'label': l10n.brandSamsung},
       {'key': 'XIAOMI', 'label': l10n.brandXiaomi},
       {'key': 'HUAWEI', 'label': l10n.brandHuawei},
+      {'key': 'OPPO', 'label': 'Oppo'},
+      {'key': 'VIVO', 'label': 'Vivo'},
+      {'key': 'REALME', 'label': 'Realme'},
       {'key': 'BBK', 'label': l10n.brandBbk},
       {'key': 'APPLE', 'label': l10n.brandApple},
       {'key': 'SONY', 'label': l10n.brandSony},
@@ -123,7 +126,7 @@ class _CodesListPageState extends State<CodesListPage> {
         children: [
           // Search & Filter Header
           Container(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             decoration: BoxDecoration(
               color: isDark ? AppColors.surfaceDarkAlt : AppColors.surfaceLight,
               border: Border(
@@ -136,98 +139,146 @@ class _CodesListPageState extends State<CodesListPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // Search Input Field
-                TextField(
-                  controller: _searchController,
-                  onChanged: (_) => _loadCodes(),
-                  decoration: InputDecoration(
-                    hintText: l10n.searchHint,
-                    hintStyle: const TextStyle(fontSize: 13),
-                    prefixIcon: const Icon(Icons.search_rounded, size: 20),
-                    suffixIcon: _searchController.text.isNotEmpty
-                        ? IconButton(
-                            icon: const Icon(Icons.clear_rounded, size: 18),
-                            onPressed: () {
-                              _searchController.clear();
-                              _loadCodes();
+                Container(
+                  decoration: BoxDecoration(
+                    color: isDark ? const Color(0xFF0F172A) : Colors.white,
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(
+                      color: isDark ? AppColors.borderDark : AppColors.borderLight,
+                      width: 1.2,
+                    ),
+                  ),
+                  child: TextField(
+                    controller: _searchController,
+                    onChanged: (_) => _loadCodes(),
+                    style: const TextStyle(fontSize: 14),
+                    decoration: InputDecoration(
+                      hintText: l10n.searchHint,
+                      hintStyle: TextStyle(
+                        fontSize: 13,
+                        color: isDark ? Colors.grey[400] : Colors.grey[500],
+                      ),
+                      prefixIcon: const Icon(Icons.search_rounded, size: 22, color: AppColors.primary),
+                      suffixIcon: _searchController.text.isNotEmpty
+                          ? IconButton(
+                              icon: const Icon(Icons.clear_rounded, size: 20),
+                              onPressed: () {
+                                _searchController.clear();
+                                _loadCodes();
+                              },
+                            )
+                          : null,
+                      border: InputBorder.none,
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 12),
+
+                // Compact Modern Filter Selector Row
+                Row(
+                  children: [
+                    // OEM Filter Dropdown Pill
+                    Expanded(
+                      child: Container(
+                        height: 42,
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        decoration: BoxDecoration(
+                          color: _selectedOem != 'ALL'
+                              ? AppColors.primary.withValues(alpha: isDark ? 0.25 : 0.12)
+                              : (isDark ? AppColors.surfaceDark : Colors.white),
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(
+                            color: _selectedOem != 'ALL'
+                                ? AppColors.primary
+                                : (isDark ? AppColors.borderDark : AppColors.borderLight),
+                            width: 1.2,
+                          ),
+                        ),
+                        child: DropdownButtonHideUnderline(
+                          child: DropdownButton<String>(
+                            value: _selectedOem,
+                            isExpanded: true,
+                            icon: const Icon(Icons.keyboard_arrow_down_rounded, size: 20),
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold,
+                              color: isDark ? Colors.white : Colors.black87,
+                            ),
+                            items: oemList.map((item) {
+                              return DropdownMenuItem<String>(
+                                value: item['key'],
+                                child: Text(
+                                  item['label']!,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              );
+                            }).toList(),
+                            onChanged: (val) {
+                              if (val != null) {
+                                setState(() => _selectedOem = val);
+                                _loadCodes();
+                              }
                             },
-                          )
-                        : null,
-                    isDense: true,
-                  ),
-                ),
-                const SizedBox(height: 10),
-
-                // OEM Filter Chips Row
-                SizedBox(
-                  height: 34,
-                  child: ListView.separated(
-                    scrollDirection: Axis.horizontal,
-                    itemCount: oemList.length,
-                    separatorBuilder: (_, __) => const SizedBox(width: 6),
-                    itemBuilder: (context, index) {
-                      final item = oemList[index];
-                      final isSelected = _selectedOem == item['key'];
-                      return ChoiceChip(
-                        label: Text(
-                          item['label']!,
-                          style: TextStyle(
-                            fontSize: 11,
-                            fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                            color: isSelected ? Colors.white : (isDark ? Colors.grey[300] : Colors.grey[800]),
                           ),
                         ),
-                        selected: isSelected,
-                        selectedColor: AppColors.primary,
-                        backgroundColor: isDark ? AppColors.surfaceDark : AppColors.surfaceLightAlt,
-                        onSelected: (selected) {
-                          setState(() {
-                            _selectedOem = item['key']!;
-                          });
-                          _loadCodes();
-                        },
-                      );
-                    },
-                  ),
-                ),
-                const SizedBox(height: 6),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
 
-                // Category Filter Chips Row
-                SizedBox(
-                  height: 34,
-                  child: ListView.separated(
-                    scrollDirection: Axis.horizontal,
-                    itemCount: categoryList.length,
-                    separatorBuilder: (_, __) => const SizedBox(width: 6),
-                    itemBuilder: (context, index) {
-                      final item = categoryList[index];
-                      final isSelected = _selectedCategory == item['key'];
-                      return ChoiceChip(
-                        label: Text(
-                          item['label']!,
-                          style: TextStyle(
-                            fontSize: 11,
-                            fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                            color: isSelected ? Colors.white : (isDark ? Colors.grey[300] : Colors.grey[800]),
+                    // Category Filter Dropdown Pill
+                    Expanded(
+                      child: Container(
+                        height: 42,
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        decoration: BoxDecoration(
+                          color: _selectedCategory != 'ALL'
+                              ? AppColors.secondary.withValues(alpha: isDark ? 0.25 : 0.12)
+                              : (isDark ? AppColors.surfaceDark : Colors.white),
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(
+                            color: _selectedCategory != 'ALL'
+                                ? AppColors.secondary
+                                : (isDark ? AppColors.borderDark : AppColors.borderLight),
+                            width: 1.2,
                           ),
                         ),
-                        selected: isSelected,
-                        selectedColor: AppColors.primaryDark,
-                        backgroundColor: isDark ? AppColors.surfaceDark : AppColors.surfaceLightAlt,
-                        onSelected: (selected) {
-                          setState(() {
-                            _selectedCategory = item['key']!;
-                          });
-                          _loadCodes();
-                        },
-                      );
-                    },
-                  ),
+                        child: DropdownButtonHideUnderline(
+                          child: DropdownButton<String>(
+                            value: _selectedCategory,
+                            isExpanded: true,
+                            icon: const Icon(Icons.keyboard_arrow_down_rounded, size: 20),
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold,
+                              color: isDark ? Colors.white : Colors.black87,
+                            ),
+                            items: categoryList.map((item) {
+                              return DropdownMenuItem<String>(
+                                value: item['key'],
+                                child: Text(
+                                  item['label']!,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              );
+                            }).toList(),
+                            onChanged: (val) {
+                              if (val != null) {
+                                setState(() => _selectedCategory = val);
+                                _loadCodes();
+                              }
+                            },
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
           ),
 
-          // Count Badge
+          // Count Badge & Reset
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
             child: Row(
@@ -236,13 +287,14 @@ class _CodesListPageState extends State<CodesListPage> {
                 Text(
                   l10n.showingCodesCount(_codes.length),
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: 13,
                     fontWeight: FontWeight.bold,
                     color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
                   ),
                 ),
                 if (_selectedOem != 'ALL' || _selectedCategory != 'ALL' || _onlyFavorites)
-                  TextButton(
+                  TextButton.icon(
+                    icon: const Icon(Icons.restart_alt_rounded, size: 16),
                     onPressed: () {
                       setState(() {
                         _selectedOem = 'ALL';
@@ -253,9 +305,9 @@ class _CodesListPageState extends State<CodesListPage> {
                       });
                       _loadCodes();
                     },
-                    child: Text(
+                    label: Text(
                       l10n.filterAll,
-                      style: const TextStyle(fontSize: 12),
+                      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
                     ),
                   ),
               ],

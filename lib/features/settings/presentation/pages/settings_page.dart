@@ -354,153 +354,158 @@ class SettingsPage extends ConsumerWidget {
         backgroundColor: Colors.transparent,
         elevation: 0,
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          // ── 1. قسم اللغة والضبط ──
-          _SectionHeader(title: l10n.generalSettings),
-          _buildCard(
-            children: [
-              ListTile(
-                leading: const Icon(
-                  Icons.language_outlined,
-                  color: Colors.blue,
-                ),
-                title: Text(l10n.appLanguage),
-                trailing: Text(
-                  languageDisplay,
-                  style: TextStyle(
-                    color: theme.colorScheme.primary,
-                    fontWeight: FontWeight.bold,
+      body: SafeArea(
+        top: false,
+        bottom: true,
+        child: ListView(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          children: [
+            // ── 1. قسم اللغة والضبط ──
+            _SectionHeader(title: l10n.generalSettings),
+            _buildCard(
+              children: [
+                ListTile(
+                  leading: const Icon(
+                    Icons.language_outlined,
+                    color: Colors.blue,
                   ),
+                  title: Text(l10n.appLanguage),
+                  trailing: Text(
+                    languageDisplay,
+                    style: TextStyle(
+                      color: theme.colorScheme.primary,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  onTap: () => _showLanguagePicker(context, ref, l10n),
                 ),
-                onTap: () => _showLanguagePicker(context, ref, l10n),
-              ),
-            ],
-            isDark: isDark,
-          ),
-          const SizedBox(height: 16),
+              ],
+              isDark: isDark,
+            ),
+            const SizedBox(height: 16),
 
-          // ── 2. التفاعل والنشر ──
-          _SectionHeader(title: l10n.supportAndInteraction),
-          _buildCard(
-            children: [
-              ListTile(
-                leading: const Icon(
-                  Icons.star_outline_rounded,
-                  color: Colors.amber,
+            // ── 2. التفاعل والنشر ──
+            _SectionHeader(title: l10n.supportAndInteraction),
+            _buildCard(
+              children: [
+                ListTile(
+                  leading: const Icon(
+                    Icons.star_outline_rounded,
+                    color: Colors.amber,
+                  ),
+                  title: Text(l10n.rateApp),
+                  onTap: () => _handleRating(context, l10n),
                 ),
-                title: Text(l10n.rateApp),
-                onTap: () => _handleRating(context, l10n),
-              ),
-              const Divider(height: 1),
-              ListTile(
-                leading: const Icon(
-                  Icons.feedback_outlined,
-                  color: Colors.purple,
-                ),
-                title: Text(l10n.feedbackOrComplaint),
-                onTap: () => _showFeedbackDialog(context, l10n),
-              ),
-              const Divider(height: 1),
-              ListTile(
-                leading: const Icon(Icons.share_outlined, color: Colors.teal),
-                title: Text(l10n.shareAppWithFriends),
-                onTap: () => _shareApp(context, l10n),
-              ),
-              const Divider(height: 1),
-              ListTile(
-                leading: const Icon(Icons.apps_outlined, color: Colors.pink),
-                title: Text(l10n.otherRecommendedApps),
-                onTap: () => _launchUrl(AppConfig.ourAppsUrl),
-              ),
-              const Divider(height: 1),
-              ListTile(
-                leading: SvgPicture.asset(
-                  'assets/icons/whatsapp.svg',
-                  width: 24,
-                  height: 24,
-                  colorFilter: const ColorFilter.mode(Color(0xFF25D366), BlendMode.srcIn),
-                ),
-                title: Text(l10n.ourAppsChannel),
-                onTap: () => _launchUrl(AppConfig.whatsappChannelUrl),
-              ),
-              if (AppConfig.isReligiousApp) ...[
                 const Divider(height: 1),
                 ListTile(
                   leading: const Icon(
-                    Icons.menu_book_outlined,
-                    color: Colors.brown,
+                    Icons.feedback_outlined,
+                    color: Colors.purple,
                   ),
-                  title: Text(l10n.iqraAcademy),
-                  onTap: () => _launchUrl(AppConfig.iqraUrl),
+                  title: Text(l10n.feedbackOrComplaint),
+                  onTap: () => _showFeedbackDialog(context, l10n),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(Icons.share_outlined, color: Colors.teal),
+                  title: Text(l10n.shareAppWithFriends),
+                  onTap: () => _shareApp(context, l10n),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(Icons.apps_outlined, color: Colors.pink),
+                  title: Text(l10n.otherRecommendedApps),
+                  onTap: () => _launchUrl(AppConfig.ourAppsUrl),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: SvgPicture.asset(
+                    'assets/icons/whatsapp.svg',
+                    width: 24,
+                    height: 24,
+                    colorFilter: const ColorFilter.mode(Color(0xFF25D366), BlendMode.srcIn),
+                  ),
+                  title: Text(l10n.ourAppsChannel),
+                  onTap: () => _launchUrl(AppConfig.whatsappChannelUrl),
+                ),
+                if (AppConfig.isReligiousApp) ...[
+                  const Divider(height: 1),
+                  ListTile(
+                    leading: const Icon(
+                      Icons.menu_book_outlined,
+                      color: Colors.brown,
+                    ),
+                    title: Text(l10n.iqraAcademy),
+                    onTap: () => _launchUrl(AppConfig.iqraUrl),
+                  ),
+                ],
+              ],
+              isDark: isDark,
+            ),
+            const SizedBox(height: 16),
+
+            // ── 3. سياسة الخصوصية والبنود ──
+            _SectionHeader(title: l10n.legal),
+            _buildCard(
+              children: [
+                ListTile(
+                  leading: const Icon(
+                    Icons.privacy_tip_outlined,
+                    color: Colors.grey,
+                  ),
+                  title: Text(l10n.privacyPolicy),
+                  onTap: () => _launchUrl(AppConfig.privacyPolicyUrl),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(
+                    Icons.description_outlined,
+                    color: Colors.grey,
+                  ),
+                  title: Text(l10n.termsOfUse),
+                  onTap: () => _launchUrl(AppConfig.termsOfUseUrl),
+                ),
+                FutureBuilder<bool>(
+                  future: AdService.isConsentPrivacySettingsRequired,
+                  builder: (context, snapshot) {
+                    if (snapshot.data == true) {
+                      return Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Divider(height: 1),
+                          ListTile(
+                            leading: const Icon(
+                              Icons.gpp_maybe_outlined,
+                              color: Colors.grey,
+                            ),
+                            title: Text(l10n.privacySettings),
+                            onTap: () => AdService.showConsentRevocationForm(context),
+                          ),
+                        ],
+                      );
+                    }
+                    return const SizedBox.shrink();
+                  },
                 ),
               ],
-            ],
-            isDark: isDark,
-          ),
-          const SizedBox(height: 16),
+              isDark: isDark,
+            ),
+            const SizedBox(height: 24),
 
-          // ── 3. سياسة الخصوصية والبنود ──
-          _SectionHeader(title: l10n.legal),
-          _buildCard(
-            children: [
-              ListTile(
-                leading: const Icon(
-                  Icons.privacy_tip_outlined,
-                  color: Colors.grey,
-                ),
-                title: Text(l10n.privacyPolicy),
-                onTap: () => _launchUrl(AppConfig.privacyPolicyUrl),
-              ),
-              const Divider(height: 1),
-              ListTile(
-                leading: const Icon(
-                  Icons.description_outlined,
-                  color: Colors.grey,
-                ),
-                title: Text(l10n.termsOfUse),
-                onTap: () => _launchUrl(AppConfig.termsOfUseUrl),
-              ),
-              FutureBuilder<bool>(
-                future: AdService.isConsentPrivacySettingsRequired,
-                builder: (context, snapshot) {
-                  if (snapshot.data == true) {
-                    return Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Divider(height: 1),
-                        ListTile(
-                          leading: const Icon(
-                            Icons.gpp_maybe_outlined,
-                            color: Colors.grey,
-                          ),
-                          title: Text(l10n.privacySettings),
-                          onTap: () => AdService.showConsentRevocationForm(context),
-                        ),
-                      ],
-                    );
-                  }
-                  return const SizedBox.shrink();
-                },
-              ),
-            ],
-            isDark: isDark,
-          ),
-          const SizedBox(height: 24),
+            // ── 4. بطاقة المطور (تطوير RoidNet) ──
+            _buildDeveloperInfoCard(
+              theme,
+              isDark,
+              l10n,
+              currentLocale?.languageCode ?? 'ar',
+            ),
+            const SizedBox(height: 16),
 
-          // ── 4. بطاقة المطور (تطوير RoidNet) ──
-          _buildDeveloperInfoCard(
-            theme,
-            isDark,
-            l10n,
-            currentLocale?.languageCode ?? 'ar',
-          ),
-          const SizedBox(height: 16),
-
-          // ── 5. رقم الإصدار وفتح Ad Inspector ──
-          _VersionInfoWidget(isDark: isDark, l10n: l10n),
-        ],
+            // ── 5. رقم الإصدار وفتح Ad Inspector ──
+            _VersionInfoWidget(isDark: isDark, l10n: l10n),
+            const SizedBox(height: 24),
+          ],
+        ),
       ),
     );
   }

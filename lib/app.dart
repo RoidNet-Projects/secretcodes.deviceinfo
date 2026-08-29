@@ -14,6 +14,7 @@ import 'features/device_info/presentation/pages/device_info_page.dart';
 import 'features/diagnostics/presentation/pages/diagnostics_hub_page.dart';
 import 'features/diagnostics/presentation/pages/battery_calculator_page.dart';
 import 'features/diagnostics/presentation/pages/screen_test_page.dart';
+import 'features/diagnostics/presentation/pages/multi_touch_test_page.dart';
 import 'features/diagnostics/presentation/pages/sensor_audio_test_page.dart';
 import 'features/diagnostics/presentation/pages/danger_zone_page.dart';
 import 'features/settings/presentation/pages/settings_page.dart';
@@ -56,6 +57,10 @@ final _router = GoRouter(
     GoRoute(
       path: AppRoutes.screenTest,
       builder: (context, state) => const ScreenTestPage(),
+    ),
+    GoRoute(
+      path: AppRoutes.multiTouchTest,
+      builder: (context, state) => const MultiTouchTestPage(),
     ),
     GoRoute(
       path: AppRoutes.hardwareTest,

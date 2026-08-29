@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:secret_codes_device_info/l10n/generated/app_localizations.dart';
 import '../../../../core/services/device_detection_service.dart';
@@ -12,23 +13,57 @@ class HeroBrandCard extends StatelessWidget {
     required this.info,
   });
 
+  String _getBrandSvg(String key) {
+    switch (key.toUpperCase()) {
+      case 'SAMSUNG':
+        return 'assets/icons/brands/samsung.svg';
+      case 'XIAOMI':
+        return 'assets/icons/brands/xiaomi.svg';
+      case 'HUAWEI':
+        return 'assets/icons/brands/huawei.svg';
+      case 'OPPO':
+        return 'assets/icons/brands/oppo.svg';
+      case 'VIVO':
+        return 'assets/icons/brands/vivo.svg';
+      case 'REALME':
+        return 'assets/icons/brands/realme.svg';
+      case 'BBK':
+        return 'assets/icons/brands/bbk.svg';
+      case 'APPLE':
+        return 'assets/icons/brands/apple.svg';
+      case 'SONY':
+        return 'assets/icons/brands/sony.svg';
+      case 'ASUS':
+        return 'assets/icons/brands/asus.svg';
+      case 'GOOGLE':
+        return 'assets/icons/brands/google.svg';
+      case 'MOTOROLA':
+        return 'assets/icons/brands/motorola.svg';
+      case 'NOKIA':
+        return 'assets/icons/brands/nokia.svg';
+      default:
+        return 'assets/icons/brands/universal.svg';
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final svgPath = _getBrandSvg(info.matchedOemKey);
 
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(22),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [Color(0xFF4F46E5), Color(0xFF6366F1), Color(0xFF06B6D4)],
+          colors: [Color(0xFF4338CA), Color(0xFF4F46E5), Color(0xFF0284C7)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF6366F1).withValues(alpha: 0.35),
+            color: const Color(0xFF4F46E5).withValues(alpha: 0.4),
             blurRadius: 20,
             offset: const Offset(0, 8),
           ),
@@ -41,7 +76,7 @@ class HeroBrandCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 decoration: BoxDecoration(
                   color: Colors.white.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(20),
@@ -49,25 +84,36 @@ class HeroBrandCard extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.verified_user_rounded, color: Colors.white, size: 14),
+                    const Icon(Icons.verified_user_rounded, color: Colors.white, size: 16),
                     const SizedBox(width: 6),
                     Text(
                       l10n.detectedDevice,
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 11,
+                        fontSize: 12,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                   ],
                 ),
               ),
-              Text(
-                info.sdkInt,
-                style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.8),
-                  fontSize: 11,
-                  fontWeight: FontWeight.bold,
+              Container(
+                width: 38,
+                height: 38,
+                padding: const EdgeInsets.all(6),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.9),
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.1),
+                      blurRadius: 6,
+                    ),
+                  ],
+                ),
+                child: SvgPicture.asset(
+                  svgPath,
+                  fit: BoxFit.contain,
                 ),
               ),
             ],
@@ -88,10 +134,11 @@ class HeroBrandCard extends StatelessWidget {
 
           // OS and Platform
           Text(
-            '${info.osVersion} • ${info.board}',
+            '${info.osVersion} • ${info.board} • ${info.sdkInt}',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.9),
               fontSize: 13,
+              fontWeight: FontWeight.w500,
             ),
           ),
           const SizedBox(height: 18),
@@ -133,3 +180,4 @@ class HeroBrandCard extends StatelessWidget {
     );
   }
 }
+

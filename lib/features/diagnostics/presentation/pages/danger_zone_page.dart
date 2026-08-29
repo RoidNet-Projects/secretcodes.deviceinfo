@@ -46,25 +46,30 @@ class _DangerZonePageState extends State<DangerZonePage> {
       ),
       body: Column(
         children: [
-          // Warning Banner
+          // Compact Warning Alert Card
           Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(18),
+            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: isDark
-                    ? [const Color(0xFF450A0A), const Color(0xFF1E1B4B)]
-                    : [const Color(0xFFFEE2E2), const Color(0xFFFEF2F2)],
-              ),
-              border: const Border(
-                bottom: BorderSide(color: Color(0xFFDC2626), width: 2),
+              color: isDark ? const Color(0xFF2A0A0A) : const Color(0xFFFEF2F2),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: AppColors.error.withValues(alpha: isDark ? 0.4 : 0.3),
+                width: 1.2,
               ),
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Icon(Icons.warning_rounded, color: AppColors.error, size: 32),
-                const SizedBox(width: 14),
+                Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: AppColors.error.withValues(alpha: 0.15),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: const Icon(Icons.warning_amber_rounded, color: AppColors.error, size: 22),
+                ),
+                const SizedBox(width: 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -72,14 +77,14 @@ class _DangerZonePageState extends State<DangerZonePage> {
                       Text(
                         l10n.dangerWarningTitle,
                         style: const TextStyle(
-                          fontSize: 16,
+                          fontSize: 14,
                           fontWeight: FontWeight.bold,
                           color: AppColors.error,
                         ),
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'These commands trigger low-level storage wiping or firmware overwrites without user confirmation prompts. Never dial these codes unless you fully intend to wipe the device.',
+                        l10n.dangerWarningMessage,
                         style: TextStyle(
                           fontSize: 12,
                           height: 1.4,

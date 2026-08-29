@@ -113,7 +113,7 @@ class _HomePageState extends State<HomePage> {
         context.push(AppRoutes.codes);
         break;
       case 2:
-        context.push(AppRoutes.dialer);
+        context.push(AppRoutes.deviceInfo);
         break;
       case 3:
         context.push(AppRoutes.diagnostics);
@@ -134,16 +134,16 @@ class _HomePageState extends State<HomePage> {
         appBar: AppBar(
           title: Text(
             l10n.appName,
-            style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
           actions: [
             IconButton(
-              icon: const Icon(Icons.dialpad_rounded),
+              icon: const Icon(Icons.dialpad_rounded, size: 24),
               tooltip: l10n.dialer,
               onPressed: () => context.push(AppRoutes.dialer),
             ),
             IconButton(
-              icon: const Icon(Icons.settings_rounded),
+              icon: const Icon(Icons.settings_rounded, size: 24),
               tooltip: l10n.settings,
               onPressed: () => context.push(AppRoutes.settings),
             ),
@@ -153,27 +153,34 @@ class _HomePageState extends State<HomePage> {
           currentIndex: _currentIndex,
           onTap: _onBottomNavTapped,
           type: BottomNavigationBarType.fixed,
-          selectedFontSize: 11,
-          unselectedFontSize: 11,
+          selectedFontSize: 12,
+          unselectedFontSize: 12,
+          selectedItemColor: AppColors.primary,
+          elevation: 8,
           items: [
             BottomNavigationBarItem(
               icon: const Icon(Icons.home_rounded),
+              activeIcon: const Icon(Icons.home_rounded, color: AppColors.primary),
               label: l10n.home,
             ),
             BottomNavigationBarItem(
               icon: const Icon(Icons.code_rounded),
+              activeIcon: const Icon(Icons.code_rounded, color: AppColors.primary),
               label: l10n.codes,
             ),
             BottomNavigationBarItem(
-              icon: const Icon(Icons.phone_rounded),
-              label: l10n.dialer,
+              icon: const Icon(Icons.phone_android_rounded),
+              activeIcon: const Icon(Icons.phone_android_rounded, color: AppColors.primary),
+              label: l10n.deviceInfo,
             ),
             BottomNavigationBarItem(
               icon: const Icon(Icons.health_and_safety_rounded),
+              activeIcon: const Icon(Icons.health_and_safety_rounded, color: AppColors.primary),
               label: l10n.diagnostics,
             ),
             BottomNavigationBarItem(
               icon: const Icon(Icons.settings_rounded),
+              activeIcon: const Icon(Icons.settings_rounded, color: AppColors.primary),
               label: l10n.settings,
             ),
           ],
@@ -199,6 +206,7 @@ class _HomePageState extends State<HomePage> {
                                 borderRadius: BorderRadius.circular(16),
                                 border: Border.all(
                                   color: isDark ? AppColors.borderDark : AppColors.borderLight,
+                                  width: 1.2,
                                 ),
                                 boxShadow: [
                                   BoxShadow(
@@ -210,13 +218,13 @@ class _HomePageState extends State<HomePage> {
                               ),
                               child: Row(
                                 children: [
-                                  const Icon(Icons.search_rounded, color: AppColors.primary, size: 22),
+                                  const Icon(Icons.search_rounded, color: AppColors.primary, size: 24),
                                   const SizedBox(width: 12),
                                   Expanded(
                                     child: Text(
                                       l10n.searchHint,
                                       style: TextStyle(
-                                        fontSize: 13,
+                                        fontSize: 14,
                                         color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
                                       ),
                                     ),
@@ -244,7 +252,7 @@ class _HomePageState extends State<HomePage> {
                               Text(
                                 'Brands & Manufacturers',
                                 style: TextStyle(
-                                  fontSize: 16,
+                                  fontSize: 17,
                                   fontWeight: FontWeight.bold,
                                   color: isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight,
                                 ),
@@ -253,7 +261,7 @@ class _HomePageState extends State<HomePage> {
                                 onPressed: () => context.push(AppRoutes.codes),
                                 child: Text(
                                   l10n.filterAll,
-                                  style: const TextStyle(fontSize: 13),
+                                  style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
                                 ),
                               ),
                             ],

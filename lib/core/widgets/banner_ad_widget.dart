@@ -87,7 +87,9 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
     } else {
       if (!mounted) return;
       final width = MediaQuery.of(context).size.width.truncate();
-      final adSize = (await AdSize.getLargeAnchoredAdaptiveBannerAdSize(width)) ?? AdSize.banner;
+      final orientation = MediaQuery.of(context).orientation;
+      // ignore: deprecated_member_use
+      final adSize = (await AdSize.getAnchoredAdaptiveBannerAdSize(orientation, width)) ?? AdSize.banner;
 
       _admobBanner = BannerAd(
         adUnitId: AdConfig.bannerAdUnitId,
@@ -151,14 +153,21 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
     }
 
     if (_useHms) {
-      // HMS Banner renders natively or collapses if not on HMS
       return const SizedBox.shrink();
     } else {
       if (_admobBanner != null) {
-        return SizedBox(
-          width: _admobBanner!.size.width.toDouble(),
-          height: _admobBanner!.size.height.toDouble(),
-          child: AdWidget(ad: _admobBanner!),
+        return SafeArea(
+          top: false,
+          child: Container(
+            alignment: Alignment.center,
+            width: double.infinity,
+            height: _admobBanner!.size.height.toDouble(),
+            child: SizedBox(
+              width: _admobBanner!.size.width.toDouble(),
+              height: _admobBanner!.size.height.toDouble(),
+              child: AdWidget(ad: _admobBanner!),
+            ),
+          ),
         );
       }
     }

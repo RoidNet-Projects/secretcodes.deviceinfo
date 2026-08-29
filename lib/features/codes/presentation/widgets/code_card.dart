@@ -5,6 +5,7 @@ import '../../../../core/constants/app_colors.dart';
 import '../../../../core/utils/url_utils.dart';
 import '../../../../core/utils/share_utils.dart';
 import '../../../../core/services/storage_service.dart';
+import '../../../../core/services/ad_service.dart';
 
 class CodeCard extends StatefulWidget {
   final SecretCodeModel code;
@@ -65,6 +66,7 @@ class _CodeCardState extends State<CodeCard> {
     if (widget.code.risk > 0) {
       _showRiskWarningDialog(isCall);
     } else {
+      AdService.incrementActionAndShowInterstitial(context, threshold: 4);
       if (isCall) {
         UrlUtils.dialCode(context, widget.code.code);
       } else {

@@ -411,4 +411,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get iosSpecific => 'iOS Feature';
+
+  @override
+  String get supportedBrands => 'Phone Brands & Manufacturers';
+
+  @override
+  String get viewAll => 'View All';
+
+  @override
+  String get fullDeviceSpecs => 'Full Device Specs';
+
+  @override
+  String get myPhoneCodes => 'My Phone Codes';
 }

@@ -46,48 +46,83 @@ class SystemShortcutsPage extends StatelessWidget {
                         width: 1.2,
                       ),
                     ),
-                    child: Row(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Container(
-                          padding: const EdgeInsets.all(10),
-                          decoration: BoxDecoration(
-                            color: AppColors.primary.withValues(alpha: 0.25),
-                            shape: BoxShape.circle,
-                          ),
-                          child: Icon(
-                            isIos ? Icons.apple_rounded : Icons.android_rounded,
-                            color: AppColors.primary,
-                            size: 26,
-                          ),
-                        ),
-                        const SizedBox(width: 14),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                isIos
-                                    ? (isArabic ? 'أسرار وحيل نظام Apple iOS' : 'Apple iOS Power Secrets')
-                                    : (isArabic ? 'أسرار وحيل نظام Android & ADB' : 'Android & ADB Power Hacks'),
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.bold,
-                                ),
+                        Row(
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.all(10),
+                              decoration: BoxDecoration(
+                                color: AppColors.primary.withValues(alpha: 0.25),
+                                shape: BoxShape.circle,
                               ),
-                              const SizedBox(height: 3),
-                              Text(
-                                isIos
-                                    ? (isArabic ? 'حيل وقوائم سرية مخصصة لأجهزة الآيفون' : 'Optimized specifically for iPhone & iPad')
-                                    : (isArabic ? 'أوامر تسريع وقوائم مطورين بدون روت' : 'Non-root developer commands and direct shortcuts'),
-                                style: TextStyle(
-                                  color: Colors.white.withValues(alpha: 0.75),
-                                  fontSize: 12,
-                                ),
+                              child: Icon(
+                                isIos ? Icons.apple_rounded : Icons.android_rounded,
+                                color: AppColors.primary,
+                                size: 26,
                               ),
-                            ],
-                          ),
+                            ),
+                            const SizedBox(width: 14),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    isIos
+                                        ? (isArabic ? 'أسرار وقوائم Apple iOS' : 'Apple iOS Power Secrets')
+                                        : (isArabic ? 'أوامر وحيل تسريع Android' : 'Android Power Optimization'),
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 3),
+                                  Text(
+                                    isIos
+                                        ? (isArabic ? 'حيل وقوائم مخفية مخصصة لأجهزة الآيفون' : 'Optimized specifically for iPhone & iPad')
+                                        : (isArabic ? 'أوامر تسريع الهاتف وتخصيص النظام' : 'Non-root developer tweaks and direct shortcuts'),
+                                    style: TextStyle(
+                                      color: Colors.white.withValues(alpha: 0.75),
+                                      fontSize: 12,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
                         ),
+                        if (!isIos) ...[
+                          const SizedBox(height: 14),
+                          Container(
+                            padding: const EdgeInsets.all(12),
+                            decoration: BoxDecoration(
+                              color: Colors.white.withValues(alpha: 0.08),
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(color: Colors.white12),
+                            ),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const Icon(Icons.info_outline_rounded, color: Colors.amber, size: 18),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: Text(
+                                    isArabic
+                                        ? '💡 أين تستخدم هذه الأوامر؟\nهذه أوامر متقدمة تنفذها عبر الكمبيوتر بعد توصيل هاتفك بكابل USB في برنامج الأوامر (CMD/Terminal). تمنحك تحكماً كاملاً بتسريع الهاتف وحذف التطبيقات الإجبارية بدون روت وبأمان.'
+                                        : '💡 How to use these commands?\nRun these commands on your PC via CMD/Terminal connected to your phone via USB with USB Debugging enabled. It allows safe debloating and UI speedup without root.',
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 11,
+                                      height: 1.45,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
                       ],
                     ),
                   ),
@@ -96,7 +131,7 @@ class SystemShortcutsPage extends StatelessWidget {
                   if (!isIos) ...[
                     // Android Specific Shortcuts & ADB Commands
                     Text(
-                      isArabic ? 'أقوى أوامر ADB لتسريع الهاتف (بدون روت)' : 'Top Non-Root ADB Power Commands',
+                      isArabic ? 'أوامر تسريع الهاتف (عبر الكمبيوتر بدون روت)' : 'Top Non-Root PC Optimization Commands',
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,

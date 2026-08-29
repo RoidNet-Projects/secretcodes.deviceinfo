@@ -412,4 +412,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get iosSpecific => 'ميزة آيفون';
+
+  @override
+  String get supportedBrands => 'الشركات المصنعة للهواتف';
+
+  @override
+  String get viewAll => 'عرض الكل';
+
+  @override
+  String get fullDeviceSpecs => 'مواصفات الجهاز';
+
+  @override
+  String get myPhoneCodes => 'أكواد هاتفي';
 }

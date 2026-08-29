@@ -162,5 +162,9 @@
   "stopRestoration": "إيقاف الإنعاش",
   "pingNow": "قياس سرعة الاتصال الآن",
   "androidSpecific": "ميزة أندرويد",
-  "iosSpecific": "ميزة آيفون"
+  "iosSpecific": "ميزة آيفون",
+  "supportedBrands": "الشركات المصنعة للهواتف",
+  "viewAll": "عرض الكل",
+  "fullDeviceSpecs": "مواصفات الجهاز",
+  "myPhoneCodes": "أكواد هاتفي"
 }

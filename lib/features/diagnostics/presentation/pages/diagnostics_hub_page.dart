@@ -13,6 +13,8 @@ class DiagnosticsHubPage extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+
     final tools = [
       {
         'title': l10n.antiSpyAuditTitle,
@@ -20,7 +22,7 @@ class DiagnosticsHubPage extends StatelessWidget {
         'icon': Icons.shield_rounded,
         'color': AppColors.primary,
         'route': AppRoutes.antiSpy,
-        'badge': 'NEW',
+        'badge': isArabic ? 'جديد' : 'NEW',
       },
       {
         'title': l10n.screenBurnFixerTitle,
@@ -28,7 +30,7 @@ class DiagnosticsHubPage extends StatelessWidget {
         'icon': Icons.auto_fix_high_rounded,
         'color': AppColors.accent,
         'route': AppRoutes.screenFixer,
-        'badge': 'OLED/LCD',
+        'badge': 'OLED / LCD',
       },
       {
         'title': l10n.networkPingTitle,
@@ -36,7 +38,7 @@ class DiagnosticsHubPage extends StatelessWidget {
         'icon': Icons.speed_rounded,
         'color': Colors.teal,
         'route': AppRoutes.networkPing,
-        'badge': 'DNS/Ping',
+        'badge': 'DNS / Ping',
       },
       {
         'title': l10n.systemShortcutsTitle,
@@ -44,7 +46,7 @@ class DiagnosticsHubPage extends StatelessWidget {
         'icon': Icons.tune_rounded,
         'color': const Color(0xFF8B5CF6),
         'route': AppRoutes.systemShortcuts,
-        'badge': 'HACKS',
+        'badge': isArabic ? 'أسرار النظام' : 'POWER TWEAKS',
       },
       {
         'title': l10n.screenTestTitle,
@@ -55,8 +57,10 @@ class DiagnosticsHubPage extends StatelessWidget {
         'badge': null,
       },
       {
-        'title': 'Multi-Touch Diagnostic',
-        'desc': 'Test multi-finger touch responsiveness, pointer accuracy, and max simultaneous touch count.',
+        'title': isArabic ? 'فحص اللمس المتعدد (Multi-Touch)' : 'Multi-Touch Diagnostic',
+        'desc': isArabic
+            ? 'اختبار استجابة الشاشة للمس بعدة أصابع في آن واحد بدقة وتحديد عدد اللمسات.'
+            : 'Test multi-finger touch responsiveness, pointer accuracy, and max simultaneous touch count.',
         'icon': Icons.touch_app_rounded,
         'color': const Color(0xFF6366F1),
         'route': AppRoutes.multiTouchTest,
@@ -80,11 +84,13 @@ class DiagnosticsHubPage extends StatelessWidget {
       },
       {
         'title': l10n.catDestructive,
-        'desc': 'Review high-risk factory format, modem dump and reset codes safely.',
+        'desc': isArabic
+            ? 'استعراض أكواد إعادة ضبط المصنع وتهيئة المودم الحساسة بأمان مع إرشادات تحذيرية.'
+            : 'Review high-risk factory format, modem dump and reset codes safely.',
         'icon': Icons.warning_amber_rounded,
         'color': AppColors.error,
         'route': AppRoutes.dangerZone,
-        'badge': 'CRITICAL',
+        'badge': isArabic ? 'تحذير' : 'CRITICAL',
       },
     ];
 

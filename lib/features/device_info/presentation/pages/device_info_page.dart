@@ -60,6 +60,8 @@ class _DeviceInfoPageState extends State<DeviceInfoPage> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final mediaQuery = MediaQuery.of(context);
 
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -69,7 +71,7 @@ class _DeviceInfoPageState extends State<DeviceInfoPage> {
         actions: [
           IconButton(
             icon: const Icon(Icons.copy_all_rounded, size: 22),
-            tooltip: 'Copy Specs',
+            tooltip: isArabic ? 'نسخ تقرير المواصفات' : 'Copy Specs',
             onPressed: _copyAllSpecs,
           ),
         ],
@@ -126,7 +128,9 @@ class _DeviceInfoPageState extends State<DeviceInfoPage> {
                                         crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
                                           Text(
-                                            '${_info!.brand} ${_info!.model}',
+                                            _info!.model.toLowerCase().startsWith(_info!.brand.toLowerCase())
+                                                ? _info!.model
+                                                : '${_info!.brand} ${_info!.model}',
                                             style: TextStyle(
                                               fontSize: 18,
                                               fontWeight: FontWeight.w800,
@@ -151,7 +155,7 @@ class _DeviceInfoPageState extends State<DeviceInfoPage> {
                                 Row(
                                   children: [
                                     _buildKpiBadge(
-                                      label: 'Battery',
+                                      label: isArabic ? 'البطارية' : 'Battery',
                                       value: '${_stats!.batteryLevel}%',
                                       icon: Icons.battery_charging_full_rounded,
                                       color: AppColors.success,
@@ -159,15 +163,15 @@ class _DeviceInfoPageState extends State<DeviceInfoPage> {
                                     ),
                                     const SizedBox(width: 10),
                                     _buildKpiBadge(
-                                      label: 'Cores',
-                                      value: '${_stats!.processorCores} CPU',
+                                      label: isArabic ? 'الأنوية' : 'Cores',
+                                      value: '${_stats!.processorCores} ${isArabic ? 'نواة' : 'CPU'}',
                                       icon: Icons.memory_rounded,
                                       color: AppColors.secondary,
                                       isDark: isDark,
                                     ),
                                     const SizedBox(width: 10),
                                     _buildKpiBadge(
-                                      label: 'Network',
+                                      label: isArabic ? 'الاتصال' : 'Network',
                                       value: _stats!.networkType.toUpperCase(),
                                       icon: Icons.wifi_rounded,
                                       color: const Color(0xFF3B82F6),
@@ -186,13 +190,24 @@ class _DeviceInfoPageState extends State<DeviceInfoPage> {
                             icon: Icons.battery_charging_full_rounded,
                             accentColor: AppColors.success,
                             items: [
-                              {'label': 'Current Level', 'value': '${_stats!.batteryLevel}%'},
                               {
-                                'label': 'Power State',
-                                'value': _stats!.batteryState == BatteryState.charging ? 'Charging ⚡' : 'Discharging',
+                                'label': isArabic ? 'نسبة الشحن الحالية' : 'Current Level',
+                                'value': '${_stats!.batteryLevel}%',
                               },
-                              {'label': 'Battery Health', 'value': 'Good (Li-Ion Standard)'},
-                              {'label': 'Technology', 'value': 'Lithium-Polymer'},
+                              {
+                                'label': isArabic ? 'حالة التوصيل بالكهرباء' : 'Power State',
+                                'value': _stats!.batteryState == BatteryState.charging
+                                    ? (isArabic ? 'متصل بالشاحن ⚡' : 'Charging ⚡')
+                                    : (isArabic ? 'يعمل على البطارية' : 'Discharging'),
+                              },
+                              {
+                                'label': isArabic ? 'صحة البطارية التقديرية' : 'Battery Health',
+                                'value': isArabic ? 'ممتازة (معيار Li-Ion)' : 'Good (Li-Ion Standard)',
+                              },
+                              {
+                                'label': isArabic ? 'نوع وتقنية الخلية' : 'Technology',
+                                'value': isArabic ? 'ليثيوم بوليمر (Li-Po)' : 'Lithium-Polymer',
+                              },
                             ],
                           ),
                           const SizedBox(height: 14),
@@ -203,14 +218,31 @@ class _DeviceInfoPageState extends State<DeviceInfoPage> {
                             icon: Icons.settings_suggest_rounded,
                             accentColor: AppColors.primary,
                             items: [
-                              {'label': 'Brand Name', 'value': _info!.brand},
-                              {'label': 'Device Model', 'value': _info!.model},
-                              {'label': 'OS Version', 'value': _info!.osVersion},
-                              {'label': 'API Level', 'value': _info!.sdkInt},
-                              {'label': 'Manufacturer', 'value': _info!.manufacturer},
                               {
-                                'label': 'Hardware Verification',
-                                'value': _info!.isPhysical ? 'Physical Device' : 'Virtual / Emulator',
+                                'label': isArabic ? 'الماركة التجارية' : 'Brand Name',
+                                'value': _info!.brand,
+                              },
+                              {
+                                'label': isArabic ? 'موديل الهاتف' : 'Device Model',
+                                'value': _info!.model,
+                              },
+                              {
+                                'label': isArabic ? 'إصدار نظام التشغيل' : 'OS Version',
+                                'value': _info!.osVersion,
+                              },
+                              {
+                                'label': isArabic ? 'مستوى برمجة النظام (API)' : 'API Level',
+                                'value': _info!.sdkInt,
+                              },
+                              {
+                                'label': isArabic ? 'الشركة المصنعة' : 'Manufacturer',
+                                'value': _info!.manufacturer,
+                              },
+                              {
+                                'label': isArabic ? 'نوع الجهاز' : 'Hardware Verification',
+                                'value': _info!.isPhysical
+                                    ? (isArabic ? 'هاتف حقيقي فعلي' : 'Physical Device')
+                                    : (isArabic ? 'محاكي افتراضي' : 'Virtual / Emulator'),
                               },
                             ],
                           ),
@@ -218,14 +250,26 @@ class _DeviceInfoPageState extends State<DeviceInfoPage> {
 
                           // ── 3. Processor & Chipset ──
                           _buildSpecSection(
-                            title: 'CPU & Chipset Architecture',
+                            title: isArabic ? 'المعالج والعتاد الأساسي' : 'CPU & Chipset Architecture',
                             icon: Icons.memory_rounded,
                             accentColor: AppColors.secondary,
                             items: [
-                              {'label': 'Total Processor Cores', 'value': '${_stats!.processorCores} Active Cores'},
-                              {'label': 'Mainboard', 'value': _info!.board},
-                              {'label': 'Hardware Platform', 'value': _info!.hardware},
-                              {'label': 'Instruction Set (ABIs)', 'value': _info!.supportedAbis},
+                              {
+                                'label': isArabic ? 'إجمالي أنوية المعالج' : 'Total Processor Cores',
+                                'value': '${_stats!.processorCores} ${isArabic ? 'أنوية فعالة' : 'Active Cores'}',
+                              },
+                              {
+                                'label': isArabic ? 'اللوحة الأم (Mainboard)' : 'Mainboard',
+                                'value': _info!.board,
+                              },
+                              {
+                                'label': isArabic ? 'شريحة العتاد (Hardware)' : 'Hardware Platform',
+                                'value': _info!.hardware,
+                              },
+                              {
+                                'label': isArabic ? 'معمارية التعليمات (ABIs)' : 'Instruction Set (ABIs)',
+                                'value': _info!.supportedAbis,
+                              },
                             ],
                           ),
                           const SizedBox(height: 14),
@@ -237,20 +281,22 @@ class _DeviceInfoPageState extends State<DeviceInfoPage> {
                             accentColor: AppColors.accent,
                             items: [
                               {
-                                'label': 'Physical Resolution',
+                                'label': isArabic ? 'الدقة الفعلية للشاشة (Pixels)' : 'Physical Resolution',
                                 'value': '${(mediaQuery.size.width * mediaQuery.devicePixelRatio).toInt()} x ${(mediaQuery.size.height * mediaQuery.devicePixelRatio).toInt()} px',
                               },
                               {
-                                'label': 'Logical Screen Size',
+                                'label': isArabic ? 'أبعاد العرض البرمجية (DP)' : 'Logical Screen Size',
                                 'value': '${mediaQuery.size.width.toInt()} x ${mediaQuery.size.height.toInt()} dp',
                               },
                               {
-                                'label': 'Screen Pixel Density',
+                                'label': isArabic ? 'كثافة البيكسلات ونسبة القياس' : 'Screen Pixel Density',
                                 'value': '${mediaQuery.devicePixelRatio.toStringAsFixed(2)}x (Scale Factor)',
                               },
                               {
-                                'label': 'Current Appearance',
-                                'value': isDark ? 'Dark Theme' : 'Light Theme',
+                                'label': isArabic ? 'مظهر النظام الحالي' : 'Current Appearance',
+                                'value': isDark
+                                    ? (isArabic ? 'الوضع الليلي (Dark)' : 'Dark Theme')
+                                    : (isArabic ? 'الوضع الفاتح (Light)' : 'Light Theme'),
                               },
                             ],
                           ),
@@ -262,8 +308,14 @@ class _DeviceInfoPageState extends State<DeviceInfoPage> {
                             icon: Icons.wifi_rounded,
                             accentColor: const Color(0xFF3B82F6),
                             items: [
-                              {'label': 'Network Protocol', 'value': _stats!.networkType.toUpperCase()},
-                              {'label': 'Connectivity Capability', 'value': 'Wi-Fi 6 / 5G / LTE / Bluetooth 5+'},
+                              {
+                                'label': isArabic ? 'بروتوكول الشبكة المتصل' : 'Network Protocol',
+                                'value': _stats!.networkType.toUpperCase(),
+                              },
+                              {
+                                'label': isArabic ? 'إمكانيات الاتصال المدعومة' : 'Connectivity Capability',
+                                'value': 'Wi-Fi 6 / 5G / LTE / Bluetooth 5+',
+                              },
                             ],
                           ),
                           const SizedBox(height: 20),

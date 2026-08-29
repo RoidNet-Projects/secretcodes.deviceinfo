@@ -164,6 +164,65 @@ class _CodeCardState extends State<CodeCard> {
       riskText = l10n.riskCritical;
     }
 
+    final isArabic = lang == 'ar';
+
+    String oemDisplayName = widget.code.oem;
+    if (isArabic) {
+      switch (widget.code.oem.toUpperCase()) {
+        case 'UNIVERSAL':
+          oemDisplayName = 'عام لكل الهواتف';
+          break;
+        case 'SAMSUNG':
+          oemDisplayName = 'سامسونج';
+          break;
+        case 'XIAOMI':
+          oemDisplayName = 'شاومي';
+          break;
+        case 'HUAWEI':
+          oemDisplayName = 'هواوي';
+          break;
+        case 'APPLE':
+          oemDisplayName = 'آبل iOS';
+          break;
+        case 'OPPO':
+          oemDisplayName = 'أوبو';
+          break;
+        case 'VIVO':
+          oemDisplayName = 'فيفو';
+          break;
+        case 'REALME':
+          oemDisplayName = 'ريلمي';
+          break;
+        case 'BBK':
+          oemDisplayName = 'ون بلس';
+          break;
+        case 'SONY':
+          oemDisplayName = 'سوني';
+          break;
+        case 'ASUS':
+          oemDisplayName = 'آسوس';
+          break;
+        case 'GOOGLE':
+          oemDisplayName = 'جوجل بكسل';
+          break;
+        case 'MOTOROLA':
+          oemDisplayName = 'موتورولا';
+          break;
+        case 'NOKIA':
+          oemDisplayName = 'نوكيا';
+          break;
+      }
+    }
+
+    String protoDisplayName = widget.code.proto;
+    if (isArabic) {
+      if (widget.code.proto.toUpperCase() == 'CALCULATOR') {
+        protoDisplayName = 'الآلة الحاسبة';
+      } else if (widget.code.proto.toUpperCase() == 'BROADCAST') {
+        protoDisplayName = 'بث النظام';
+      }
+    }
+
     return Card(
       margin: const EdgeInsets.symmetric(vertical: 6, horizontal: 2),
       color: isDark ? AppColors.surfaceDark : Colors.white,
@@ -192,7 +251,7 @@ class _CodeCardState extends State<CodeCard> {
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Text(
-                    widget.code.oem,
+                    oemDisplayName,
                     style: const TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.bold,
@@ -209,7 +268,7 @@ class _CodeCardState extends State<CodeCard> {
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Text(
-                    widget.code.proto,
+                    protoDisplayName,
                     style: TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.bold,

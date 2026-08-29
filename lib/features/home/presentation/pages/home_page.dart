@@ -113,12 +113,9 @@ class _HomePageState extends State<HomePage> {
         context.push(AppRoutes.codes);
         break;
       case 2:
-        context.push(AppRoutes.deviceInfo);
-        break;
-      case 3:
         context.push(AppRoutes.diagnostics);
         break;
-      case 4:
+      case 3:
         context.push(AppRoutes.settings);
         break;
     }
@@ -167,11 +164,6 @@ class _HomePageState extends State<HomePage> {
               icon: const Icon(Icons.code_rounded),
               activeIcon: const Icon(Icons.code_rounded, color: AppColors.primary),
               label: l10n.codes,
-            ),
-            BottomNavigationBarItem(
-              icon: const Icon(Icons.phone_android_rounded),
-              activeIcon: const Icon(Icons.phone_android_rounded, color: AppColors.primary),
-              label: l10n.deviceInfo,
             ),
             BottomNavigationBarItem(
               icon: const Icon(Icons.health_and_safety_rounded),
@@ -250,35 +242,56 @@ class _HomePageState extends State<HomePage> {
                             children: [
                               Expanded(
                                 child: InkWell(
-                                  borderRadius: BorderRadius.circular(16),
+                                  borderRadius: BorderRadius.circular(18),
                                   onTap: () => context.push(AppRoutes.antiSpy),
                                   child: Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
                                     decoration: BoxDecoration(
                                       color: isDark ? AppColors.surfaceDark : Colors.white,
-                                      borderRadius: BorderRadius.circular(16),
+                                      borderRadius: BorderRadius.circular(18),
                                       border: Border.all(
                                         color: isDark ? AppColors.borderDark : AppColors.borderLight,
                                         width: 1.2,
                                       ),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: Colors.black.withValues(alpha: isDark ? 0.2 : 0.03),
+                                          blurRadius: 8,
+                                          offset: const Offset(0, 2),
+                                        ),
+                                      ],
                                     ),
                                     child: Row(
                                       children: [
                                         Container(
-                                          padding: const EdgeInsets.all(8),
+                                          padding: const EdgeInsets.all(9),
                                           decoration: BoxDecoration(
                                             color: AppColors.primary.withValues(alpha: 0.15),
-                                            borderRadius: BorderRadius.circular(10),
+                                            borderRadius: BorderRadius.circular(12),
                                           ),
-                                          child: const Icon(Icons.shield_rounded, color: AppColors.primary, size: 20),
+                                          child: const Icon(Icons.shield_rounded, color: AppColors.primary, size: 22),
                                         ),
                                         const SizedBox(width: 10),
                                         Expanded(
-                                          child: Text(
-                                            l10n.antiSpyAuditTitle,
-                                            maxLines: 1,
-                                            overflow: TextOverflow.ellipsis,
-                                            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                                          child: Column(
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            children: [
+                                              Text(
+                                                l10n.antiSpyAuditTitle,
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
+                                                style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
+                                              ),
+                                              const SizedBox(height: 2),
+                                              Text(
+                                                '##002# / *#21#',
+                                                style: TextStyle(
+                                                  fontSize: 11,
+                                                  color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
+                                                  fontWeight: FontWeight.w500,
+                                                ),
+                                              ),
+                                            ],
                                           ),
                                         ),
                                       ],
@@ -286,38 +299,59 @@ class _HomePageState extends State<HomePage> {
                                   ),
                                 ),
                               ),
-                              const SizedBox(width: 10),
+                              const SizedBox(width: 12),
                               Expanded(
                                 child: InkWell(
-                                  borderRadius: BorderRadius.circular(16),
+                                  borderRadius: BorderRadius.circular(18),
                                   onTap: () => context.push(AppRoutes.networkPing),
                                   child: Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
                                     decoration: BoxDecoration(
                                       color: isDark ? AppColors.surfaceDark : Colors.white,
-                                      borderRadius: BorderRadius.circular(16),
+                                      borderRadius: BorderRadius.circular(18),
                                       border: Border.all(
                                         color: isDark ? AppColors.borderDark : AppColors.borderLight,
                                         width: 1.2,
                                       ),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: Colors.black.withValues(alpha: isDark ? 0.2 : 0.03),
+                                          blurRadius: 8,
+                                          offset: const Offset(0, 2),
+                                        ),
+                                      ],
                                     ),
                                     child: Row(
                                       children: [
                                         Container(
-                                          padding: const EdgeInsets.all(8),
+                                          padding: const EdgeInsets.all(9),
                                           decoration: BoxDecoration(
                                             color: Colors.teal.withValues(alpha: 0.15),
-                                            borderRadius: BorderRadius.circular(10),
+                                            borderRadius: BorderRadius.circular(12),
                                           ),
-                                          child: const Icon(Icons.speed_rounded, color: Colors.teal, size: 20),
+                                          child: const Icon(Icons.speed_rounded, color: Colors.teal, size: 22),
                                         ),
                                         const SizedBox(width: 10),
                                         Expanded(
-                                          child: Text(
-                                            l10n.networkPingTitle,
-                                            maxLines: 1,
-                                            overflow: TextOverflow.ellipsis,
-                                            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                                          child: Column(
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            children: [
+                                              Text(
+                                                l10n.networkPingTitle,
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
+                                                style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
+                                              ),
+                                              const SizedBox(height: 2),
+                                              Text(
+                                                'DNS / Latency',
+                                                style: TextStyle(
+                                                  fontSize: 11,
+                                                  color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
+                                                  fontWeight: FontWeight.w500,
+                                                ),
+                                              ),
+                                            ],
                                           ),
                                         ),
                                       ],
@@ -334,7 +368,7 @@ class _HomePageState extends State<HomePage> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                'Brands & Manufacturers',
+                                l10n.supportedBrands,
                                 style: TextStyle(
                                   fontSize: 17,
                                   fontWeight: FontWeight.bold,

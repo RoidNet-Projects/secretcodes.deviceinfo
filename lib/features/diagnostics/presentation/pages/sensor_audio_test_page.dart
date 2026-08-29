@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:secret_codes_device_info/l10n/generated/app_localizations.dart';
 import 'package:vibration/vibration.dart';
 import 'package:audioplayers/audioplayers.dart';
 import '../../../../core/constants/app_colors.dart';
-import '../../../../core/config/app_routes.dart';
 import '../../../../core/widgets/banner_ad_widget.dart';
 
 class SensorAudioTestPage extends StatefulWidget {
@@ -18,8 +16,6 @@ class _SensorAudioTestPageState extends State<SensorAudioTestPage> {
   final AudioPlayer _audioPlayer = AudioPlayer();
   bool _isPlayingAudio = false;
   bool _isVibrating = false;
-
-  final List<Offset> _touchPoints = [];
 
   @override
   void dispose() {
@@ -218,85 +214,7 @@ class _SensorAudioTestPageState extends State<SensorAudioTestPage> {
                       ],
                     ),
                   ),
-                  const SizedBox(height: 20),
-
-                  // Interactive Touch Canvas Test Card
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        l10n.testTouch,
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                          color: isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight,
-                        ),
-                      ),
-                      TextButton.icon(
-                        icon: const Icon(Icons.open_in_new_rounded, size: 16),
-                        label: const Text(
-                          'Full Multi-Touch',
-                          style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
-                        ),
-                        onPressed: () => context.push(AppRoutes.multiTouchTest),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    'Draw on the canvas below to verify touch sensitivity across screen zones:',
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-
-                  Container(
-                    height: 240,
-                    width: double.infinity,
-                    decoration: BoxDecoration(
-                      color: isDark ? const Color(0xFF030712) : const Color(0xFFF1F5F9),
-                      borderRadius: BorderRadius.circular(18),
-                      border: Border.all(
-                        color: isDark ? AppColors.borderDark : AppColors.borderLight,
-                        width: 1.2,
-                      ),
-                    ),
-                    clipBehavior: Clip.antiAlias,
-                    child: Stack(
-                      children: [
-                        GestureDetector(
-                          behavior: HitTestBehavior.opaque,
-                          onPanUpdate: (details) {
-                            setState(() {
-                              _touchPoints.add(details.localPosition);
-                            });
-                          },
-                          child: CustomPaint(
-                            painter: _TouchTestPainter(points: _touchPoints),
-                            size: Size.infinite,
-                          ),
-                        ),
-                        Positioned(
-                          bottom: 12,
-                          right: 12,
-                          child: TextButton.icon(
-                            style: TextButton.styleFrom(
-                              backgroundColor: isDark ? Colors.white12 : Colors.black12,
-                            ),
-                            icon: const Icon(Icons.clear_all_rounded, size: 16),
-                            label: const Text('Clear Canvas', style: TextStyle(fontSize: 12)),
-                            onPressed: () {
-                              setState(() {
-                                _touchPoints.clear();
-                              });
-                            },
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                  const SizedBox(height: 24),
                 ],
               ),
             ),
@@ -308,25 +226,5 @@ class _SensorAudioTestPageState extends State<SensorAudioTestPage> {
       ),
     );
   }
-}
-
-class _TouchTestPainter extends CustomPainter {
-  final List<Offset> points;
-  _TouchTestPainter({required this.points});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = const Color(0xFF6366F1)
-      ..strokeCap = StrokeCap.round
-      ..strokeWidth = 5.0;
-
-    for (int i = 0; i < points.length - 1; i++) {
-      canvas.drawLine(points[i], points[i + 1], paint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _TouchTestPainter oldDelegate) => true;
 }
 

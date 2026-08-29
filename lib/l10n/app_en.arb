@@ -162,5 +162,9 @@
   "stopRestoration": "Stop Refresh",
   "pingNow": "Test Ping Latency",
   "androidSpecific": "Android Feature",
-  "iosSpecific": "iOS Feature"
+  "iosSpecific": "iOS Feature",
+  "supportedBrands": "Phone Brands & Manufacturers",
+  "viewAll": "View All",
+  "fullDeviceSpecs": "Full Device Specs",
+  "myPhoneCodes": "My Phone Codes"
 }

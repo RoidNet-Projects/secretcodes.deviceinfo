@@ -13,88 +13,104 @@ class BrandGrid extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+
     final brands = [
       {
         'key': 'UNIVERSAL',
-        'name': l10n.brandUniversal,
+        'name': isArabic ? 'عام (كل الأجهزة)' : l10n.brandUniversal,
+        'sub': isArabic ? 'أكواد أندرويد العامة' : 'Universal Android',
         'svg': 'assets/icons/brands/universal.svg',
         'color': const Color(0xFF10B981),
       },
       {
         'key': 'SAMSUNG',
-        'name': l10n.brandSamsung,
+        'name': isArabic ? 'سامسونج' : 'Samsung',
+        'sub': isArabic ? 'Galaxy & Note' : 'Galaxy Series',
         'svg': 'assets/icons/brands/samsung.svg',
         'color': const Color(0xFF1428A0),
       },
       {
         'key': 'XIAOMI',
-        'name': l10n.brandXiaomi,
+        'name': isArabic ? 'شاومي / ريدمي' : 'Xiaomi / Redmi',
+        'sub': isArabic ? 'MIUI & HyperOS' : 'HyperOS & POCO',
         'svg': 'assets/icons/brands/xiaomi.svg',
         'color': const Color(0xFFFF6900),
       },
       {
         'key': 'HUAWEI',
-        'name': l10n.brandHuawei,
+        'name': isArabic ? 'هواوي / هونر' : 'Huawei / Honor',
+        'sub': isArabic ? 'EMUI & HarmonyOS' : 'HarmonyOS & EMUI',
         'svg': 'assets/icons/brands/huawei.svg',
         'color': const Color(0xFFCF0A2C),
       },
       {
         'key': 'OPPO',
-        'name': 'Oppo',
+        'name': isArabic ? 'أوبو' : 'Oppo',
+        'sub': isArabic ? 'ColorOS & Reno' : 'ColorOS Series',
         'svg': 'assets/icons/brands/oppo.svg',
         'color': const Color(0xFF047857),
       },
       {
         'key': 'VIVO',
-        'name': 'Vivo',
+        'name': isArabic ? 'فيفو' : 'Vivo',
+        'sub': isArabic ? 'Funtouch & OriginOS' : 'Funtouch OS',
         'svg': 'assets/icons/brands/vivo.svg',
         'color': const Color(0xFF0082CA),
       },
       {
         'key': 'REALME',
-        'name': 'Realme',
+        'name': isArabic ? 'ريلمي' : 'Realme',
+        'sub': isArabic ? 'Realme UI & GT' : 'Realme UI Series',
         'svg': 'assets/icons/brands/realme.svg',
         'color': const Color(0xFFFFC000),
       },
       {
         'key': 'BBK',
-        'name': l10n.brandBbk,
+        'name': isArabic ? 'ون بلس / BBK' : 'OnePlus / BBK',
+        'sub': isArabic ? 'OxygenOS' : 'OxygenOS Series',
         'svg': 'assets/icons/brands/bbk.svg',
         'color': const Color(0xFF008577),
       },
       {
         'key': 'APPLE',
-        'name': l10n.brandApple,
+        'name': isArabic ? 'آبل آيفون' : 'Apple iPhone',
+        'sub': isArabic ? 'iOS & Field Test' : 'iOS Field Test',
         'svg': 'assets/icons/brands/apple.svg',
         'color': const Color(0xFF555555),
       },
       {
         'key': 'SONY',
-        'name': l10n.brandSony,
+        'name': isArabic ? 'سوني إكسبيريا' : 'Sony Xperia',
+        'sub': isArabic ? 'Service Menu' : 'Service Menu',
         'svg': 'assets/icons/brands/sony.svg',
         'color': const Color(0xFF000000),
       },
       {
         'key': 'ASUS',
-        'name': l10n.brandAsus,
+        'name': isArabic ? 'آسوس' : 'ASUS ROG / Zenfone',
+        'sub': isArabic ? 'عبر الآلة الحاسبة' : 'SMMI Calculator',
         'svg': 'assets/icons/brands/asus.svg',
         'color': const Color(0xFF00539B),
       },
       {
         'key': 'GOOGLE',
-        'name': l10n.brandGoogle,
+        'name': isArabic ? 'جوجل بكسل' : 'Google Pixel',
+        'sub': isArabic ? 'Stock Android' : 'Stock Android',
         'svg': 'assets/icons/brands/google.svg',
         'color': const Color(0xFF4285F4),
       },
       {
         'key': 'MOTOROLA',
-        'name': l10n.brandMotorola,
+        'name': isArabic ? 'موتورولا' : 'Motorola',
+        'sub': isArabic ? 'Moto & Edge' : 'Moto & Edge',
         'svg': 'assets/icons/brands/motorola.svg',
         'color': const Color(0xFF001489),
       },
       {
         'key': 'NOKIA',
-        'name': l10n.brandNokia,
+        'name': isArabic ? 'نوكيا' : 'Nokia',
+        'sub': isArabic ? 'HMD Global' : 'HMD Global',
         'svg': 'assets/icons/brands/nokia.svg',
         'color': const Color(0xFF124191),
       },
@@ -107,7 +123,7 @@ class BrandGrid extends StatelessWidget {
         crossAxisCount: 2,
         crossAxisSpacing: 12,
         mainAxisSpacing: 12,
-        childAspectRatio: 2.05,
+        childAspectRatio: 1.5,
       ),
       itemCount: brands.length,
       itemBuilder: (context, index) {
@@ -117,15 +133,15 @@ class BrandGrid extends StatelessWidget {
         return Material(
           color: Colors.transparent,
           child: InkWell(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(18),
             onTap: () {
               context.push('${AppRoutes.codes}?oem=${b['key']}');
             },
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
               decoration: BoxDecoration(
                 color: isDark ? AppColors.surfaceDark : Colors.white,
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(18),
                 border: Border.all(
                   color: isDark ? AppColors.borderDark : AppColors.borderLight,
                   width: 1.2,
@@ -141,12 +157,12 @@ class BrandGrid extends StatelessWidget {
               child: Row(
                 children: [
                   Container(
-                    width: 44,
-                    height: 44,
-                    padding: const EdgeInsets.all(7),
+                    width: 48,
+                    height: 48,
+                    padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
                       color: const Color(0xFFF8FAFC),
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(14),
                       border: Border.all(
                         color: const Color(0xFFE2E8F0),
                         width: 1,
@@ -168,16 +184,33 @@ class BrandGrid extends StatelessWidget {
                   ),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: Text(
-                      b['name'] as String,
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.bold,
-                        color: isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight,
-                        height: 1.3,
-                      ),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          b['name'] as String,
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.bold,
+                            color: isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight,
+                            height: 1.2,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        const SizedBox(height: 3),
+                        Text(
+                          b['sub'] as String,
+                          style: TextStyle(
+                            fontSize: 11,
+                            color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
+                            fontWeight: FontWeight.w500,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ],
                     ),
                   ),
                 ],

@@ -847,6 +847,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'iOS Feature'**
   String get iosSpecific;
+
+  /// No description provided for @supportedBrands.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone Brands & Manufacturers'**
+  String get supportedBrands;
+
+  /// No description provided for @viewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View All'**
+  String get viewAll;
+
+  /// No description provided for @fullDeviceSpecs.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Device Specs'**
+  String get fullDeviceSpecs;
+
+  /// No description provided for @myPhoneCodes.
+  ///
+  /// In en, this message translates to:
+  /// **'My Phone Codes'**
+  String get myPhoneCodes;
 }
 
 class _AppLocalizationsDelegate

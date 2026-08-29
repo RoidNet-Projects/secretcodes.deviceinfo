@@ -156,9 +156,13 @@ class _AntiSpyAuditPageState extends State<AntiSpyAuditPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          l10n.antiSpyAuditTitle,
-          style: const TextStyle(fontWeight: FontWeight.bold),
+        title: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: Text(
+            l10n.antiSpyAuditTitle,
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 17),
+          ),
         ),
       ),
       body: SafeArea(

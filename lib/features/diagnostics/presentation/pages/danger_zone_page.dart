@@ -39,54 +39,7 @@ class _DangerZonePageState extends State<DangerZonePage> {
     }
   }
 
-  void _requestUnlockWithReward() {
-    final l10n = AppLocalizations.of(context)!;
 
-    showDialog(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: Row(
-          children: [
-            const Icon(Icons.card_giftcard_rounded, color: AppColors.primary, size: 26),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(
-                l10n.unlockDangerZoneTitle,
-                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-              ),
-            ),
-          ],
-        ),
-        content: Text(
-          l10n.unlockDangerZoneDesc,
-          style: const TextStyle(fontSize: 13, height: 1.5),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: Text(l10n.cancel),
-          ),
-          ElevatedButton.icon(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.primary,
-              foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-            ),
-            onPressed: () {
-              Navigator.pop(ctx);
-              _showRewardedAd();
-            },
-            icon: const Icon(Icons.play_circle_fill_rounded, size: 18),
-            label: Text(
-              l10n.watchVideoNow,
-              style: const TextStyle(fontWeight: FontWeight.bold),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 
   void _showRewardedAd() {
     final isArabic = Localizations.localeOf(context).languageCode == 'ar';
@@ -135,7 +88,14 @@ class _DangerZonePageState extends State<DangerZonePage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.catDestructive),
+        title: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: Text(
+            l10n.catDestructive,
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 17),
+          ),
+        ),
         backgroundColor: isDark ? const Color(0xFF450A0A) : const Color(0xFFFEE2E2),
         foregroundColor: isDark ? Colors.white : const Color(0xFF991B1B),
       ),
@@ -284,7 +244,7 @@ class _DangerZonePageState extends State<DangerZonePage> {
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                     elevation: 2,
                   ),
-                  onPressed: _requestUnlockWithReward,
+                  onPressed: _showRewardedAd,
                   icon: const Icon(Icons.play_circle_fill_rounded, size: 20),
                   label: Text(
                     isArabic ? 'شاهد فيديو لفتح الأكواد مجاناً 🎁' : 'Watch Video to Unlock Free 🎁',

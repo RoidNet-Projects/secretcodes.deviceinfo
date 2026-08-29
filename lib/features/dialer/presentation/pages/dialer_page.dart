@@ -6,6 +6,7 @@ import '../../../codes/data/repositories/codes_repository.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/utils/url_utils.dart';
 import '../../../../core/widgets/banner_ad_widget.dart';
+import '../../../../core/services/ad_service.dart';
 
 class DialerPage extends StatefulWidget {
   const DialerPage({super.key});
@@ -71,6 +72,7 @@ class _DialerPageState extends State<DialerPage> {
     _triggerHaptic();
     if (_inputCode.isEmpty) return;
     UrlUtils.dialCode(context, _inputCode);
+    AdService.incrementActionAndShowInterstitial(context, threshold: 2);
   }
 
   @override

@@ -1,6 +1,7 @@
 package com.roidnet.secretcodes.deviceinfo
 
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -13,6 +14,22 @@ class PlatformDetectPlugin {
                     when (call.method) {
                         "hasGms" -> result.success(hasGms(context))
                         "hasHms" -> result.success(hasHms(context))
+                        "launchSystemSetting" -> {
+                            val action = call.argument<String>("action")
+                            if (action != null) {
+                                try {
+                                    val intent = Intent(action).apply {
+                                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                    }
+                                    context.startActivity(intent)
+                                    result.success(true)
+                                } catch (e: Exception) {
+                                    result.success(false)
+                                }
+                            } else {
+                                result.error("INVALID_ACTION", "Action cannot be null", null)
+                            }
+                        }
                         else -> result.notImplemented()
                     }
                 }

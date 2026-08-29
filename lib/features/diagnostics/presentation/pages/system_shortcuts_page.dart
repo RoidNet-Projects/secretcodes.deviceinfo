@@ -144,9 +144,13 @@ class _SystemShortcutsPageState extends State<SystemShortcutsPage> with SingleTi
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          l10n.systemShortcutsTitle,
-          style: const TextStyle(fontWeight: FontWeight.bold),
+        title: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: Text(
+            l10n.systemShortcutsTitle,
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 17),
+          ),
         ),
         bottom: TabBar(
           controller: _tabController,

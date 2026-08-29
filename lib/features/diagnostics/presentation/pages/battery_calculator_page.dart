@@ -63,7 +63,14 @@ class _BatteryCalculatorPageState extends State<BatteryCalculatorPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.batteryCalculatorTitle),
+        title: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: Text(
+            l10n.batteryCalculatorTitle,
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 17),
+          ),
+        ),
       ),
       body: SafeArea(
         top: false,

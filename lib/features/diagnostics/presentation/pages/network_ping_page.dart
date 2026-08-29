@@ -143,9 +143,13 @@ class _NetworkPingPageState extends State<NetworkPingPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          l10n.networkPingTitle,
-          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 17),
+        title: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: Text(
+            l10n.networkPingTitle,
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 17),
+          ),
         ),
         actions: [
           IconButton(

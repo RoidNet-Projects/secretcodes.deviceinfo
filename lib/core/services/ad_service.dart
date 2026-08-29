@@ -325,11 +325,22 @@ class AdService {
     }
   }
 
+  static DateTime? _lastFullScreenAdDismissedTime;
+
   // ── Public Display API ──
 
   /// Show App Open Ad on app startup or resume
   static void showAppOpenAd() async {
     if (await isPremiumUser() || _isAdShowing) return;
+
+    // Suppress App Open ad if a fullscreen ad was recently dismissed within 20s
+    if (_lastFullScreenAdDismissedTime != null) {
+      final elapsedSinceAd = DateTime.now().difference(_lastFullScreenAdDismissedTime!);
+      if (elapsedSinceAd.inSeconds < 20) {
+        debugPrint('App Open Ad suppressed: fullscreen ad dismissed ${elapsedSinceAd.inSeconds}s ago.');
+        return;
+      }
+    }
 
     if (_useAdMob) {
       final hasExpired =
@@ -344,12 +355,14 @@ class AdService {
             ad.dispose();
             _admobAppOpen = null;
             _isAdShowing = false;
+            _lastFullScreenAdDismissedTime = DateTime.now();
             _loadAdMobAppOpen();
           },
           onAdFailedToShowFullScreenContent: (ad, error) {
             ad.dispose();
             _admobAppOpen = null;
             _isAdShowing = false;
+            _lastFullScreenAdDismissedTime = DateTime.now();
             _loadAdMobAppOpen();
           },
         );
@@ -365,6 +378,16 @@ class AdService {
   }
 
   static void showAppOpenAdOnResume() {
+    if (_isAdShowing) return;
+
+    // Guard against showing App Open right after dismissed interstitial/rewarded
+    if (_lastFullScreenAdDismissedTime != null) {
+      final elapsedSinceAd = DateTime.now().difference(_lastFullScreenAdDismissedTime!);
+      if (elapsedSinceAd.inSeconds < 20) {
+        return;
+      }
+    }
+
     if (_pausedTime != null) {
       final elapsed = DateTime.now().difference(_pausedTime!);
       if (elapsed.inSeconds > 15) {
@@ -380,7 +403,7 @@ class AdService {
   /// Increment action count and show Interstitial ad when threshold is reached
   static void incrementActionAndShowInterstitial(
     BuildContext context, {
-    int threshold = 3,
+    int threshold = 2,
     VoidCallback? onClosed,
   }) {
     _actionCounter++;
@@ -409,7 +432,7 @@ class AdService {
 
     if (_lastInterstitialShowTime != null) {
       final elapsed = DateTime.now().difference(_lastInterstitialShowTime!);
-      if (elapsed.inSeconds < 15) {
+      if (elapsed.inSeconds < 8) {
         if (onClosed != null) onClosed();
         return;
       }
@@ -424,6 +447,7 @@ class AdService {
             ad.dispose();
             _admobInterstitial = null;
             _isAdShowing = false;
+            _lastFullScreenAdDismissedTime = DateTime.now();
             _lastInterstitialShowTime = DateTime.now();
             _loadAdMobInterstitial();
             if (onClosed != null) onClosed();
@@ -432,6 +456,7 @@ class AdService {
             ad.dispose();
             _admobInterstitial = null;
             _isAdShowing = false;
+            _lastFullScreenAdDismissedTime = DateTime.now();
             _loadAdMobInterstitial();
             if (onClosed != null) onClosed();
           },
@@ -448,6 +473,7 @@ class AdService {
         final adToShow = _hmsInterstitial!;
         adToShow.show();
         _isAdShowing = false;
+        _lastFullScreenAdDismissedTime = DateTime.now();
         _lastInterstitialShowTime = DateTime.now();
         _hmsInterstitial = null;
         _loadHMSInterstitial();
@@ -484,6 +510,7 @@ class AdService {
             ad.dispose();
             _admobRewarded = null;
             _isAdShowing = false;
+            _lastFullScreenAdDismissedTime = DateTime.now();
             _loadAdMobRewarded();
             if (onClosed != null) onClosed();
           },
@@ -491,6 +518,7 @@ class AdService {
             ad.dispose();
             _admobRewarded = null;
             _isAdShowing = false;
+            _lastFullScreenAdDismissedTime = DateTime.now();
             _loadAdMobRewarded();
             if (onClosed != null) onClosed();
           },
@@ -512,6 +540,7 @@ class AdService {
         adToShow.show();
         onReward();
         _isAdShowing = false;
+        _lastFullScreenAdDismissedTime = DateTime.now();
         _hmsRewarded = null;
         _loadHMSRewarded();
         if (onClosed != null) onClosed();
@@ -538,9 +567,13 @@ class _AdLifecycleObserver extends WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.paused) {
-      AdService.setPausedTime(DateTime.now());
+      if (!AdService.isAdShowing) {
+        AdService.setPausedTime(DateTime.now());
+      }
     } else if (state == AppLifecycleState.resumed) {
-      AdService.showAppOpenAdOnResume();
+      if (!AdService.isAdShowing) {
+        AdService.showAppOpenAdOnResume();
+      }
     }
   }
 }

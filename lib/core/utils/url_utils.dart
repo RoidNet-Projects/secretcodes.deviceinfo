@@ -60,15 +60,36 @@ class UrlUtils {
     }
   }
 
+  static const MethodChannel _platformChannel = MethodChannel('com.roidnet/platform_detect');
+
   static Future<bool> launchSystemSetting(BuildContext context, String intentAction) async {
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
     try {
-      final uri = Uri.parse('intent:#Intent;action=$intentAction;end');
-      if (await canLaunchUrl(uri)) {
-        await launchUrl(uri, mode: LaunchMode.externalApplication);
+      final bool? success = await _platformChannel.invokeMethod<bool>(
+        'launchSystemSetting',
+        {'action': intentAction},
+      );
+      if (success == true) {
         return true;
       }
     } catch (e) {
       debugPrint('Launch system setting error: $e');
+    }
+
+    if (context.mounted) {
+      ScaffoldMessenger.of(context).clearSnackBars();
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            isArabic
+                ? 'هذه القائمة غير مدعومة من الشركة المصنعة لجهازك أو تتطلب إصدار أندرويد مختلف.'
+                : 'This setting menu is not supported by your device manufacturer or Android version.',
+          ),
+          backgroundColor: const Color(0xFFEF4444),
+          behavior: SnackBarBehavior.floating,
+          duration: const Duration(seconds: 3),
+        ),
+      );
     }
     return false;
   }

@@ -136,6 +136,175 @@ class _SystemShortcutsPageState extends State<SystemShortcutsPage> with SingleTi
     );
   }
 
+  void _showAdbGuideDialog(BuildContext context, bool isArabic, bool isDark) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: isDark ? const Color(0xFF0F172A) : Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (ctx) {
+        return DraggableScrollableSheet(
+          initialChildSize: 0.75,
+          minChildSize: 0.5,
+          maxChildSize: 0.95,
+          expand: false,
+          builder: (_, scrollController) {
+            return ListView(
+              controller: scrollController,
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+              children: [
+                Center(
+                  child: Container(
+                    width: 40,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: Colors.grey.withValues(alpha: 0.4),
+                      borderRadius: BorderRadius.circular(2),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        color: AppColors.primary.withValues(alpha: 0.15),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: const Icon(Icons.terminal_rounded, color: AppColors.primary, size: 24),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        isArabic ? 'دليل استخدام أوامر ADB للمبتدئين' : 'ADB Commands Beginner Guide',
+                        style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  isArabic
+                      ? 'أوامر ADB تتيح لك تخصيص هاتفك ومسح تطبيقات النظام والتحكم بميزات سرية بدون روت (Root). يمكنك تطبيقها بإحدى 3 طرق سهلة:'
+                      : 'ADB commands allow you to customize your device, remove bloatware, and unlock hidden features without Root. Use any of the 3 easy methods:',
+                  style: TextStyle(
+                    fontSize: 13,
+                    height: 1.5,
+                    color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
+                  ),
+                ),
+                const SizedBox(height: 16),
+
+                // Method 1: PC
+                _buildGuideStep(
+                  icon: Icons.computer_rounded,
+                  color: const Color(0xFF3B82F6),
+                  title: isArabic ? '1. من الكمبيوتر (الرسمية والأشمل)' : '1. Via Computer (Standard & Most Reliable)',
+                  desc: isArabic
+                      ? '• فعّل "خيارات المطورين" من إعدادات الهاتف، ثم فعّل "تصحيح أخطاء USB" (USB Debugging).\n• صل الهاتف بالكمبيوتر بكابل USB.\n• افتح موجه الأوامر (CMD أو Terminal) على جهازك والصق الأمر واضغط Enter.'
+                      : '• Enable Developer Options > Turn on "USB Debugging".\n• Connect phone to PC via USB.\n• Open CMD / Terminal, paste the copied command, and press Enter.',
+                  isDark: isDark,
+                ),
+                const SizedBox(height: 12),
+
+                // Method 2: On Phone (LADB / Shizuku)
+                _buildGuideStep(
+                  icon: Icons.phone_android_rounded,
+                  color: const Color(0xFF10B981),
+                  title: isArabic ? '2. مباشرة من هاتفك بدون كمبيوتر (LADB / Shizuku)' : '2. On Phone Without PC (LADB / Shizuku)',
+                  desc: isArabic
+                      ? '• من خيارات المطورين، فعّل "التصحيح اللاسلكي" (Wireless Debugging).\n• حمّل تطبيق LADB أو Shizuku من المتجر.\n• اقرن التطبيق برمز الـ Wi-Fi، وانسخ أي أمر والصقه داخل التطبيق مباشرة لتطبيقه فوراً دون الحاجة لحاسوب!'
+                      : '• Enable "Wireless Debugging" in Developer Options.\n• Install LADB or Shizuku app.\n• Pair with Wi-Fi code, and run commands directly inside the app on your phone!',
+                  isDark: isDark,
+                ),
+                const SizedBox(height: 12),
+
+                // Method 3: WebADB Browser
+                _buildGuideStep(
+                  icon: Icons.language_rounded,
+                  color: const Color(0xFF8B5CF6),
+                  title: isArabic ? '3. عبر المتصفح بدون تثبيت برامج (WebADB)' : '3. Via Web Browser (WebADB.com)',
+                  desc: isArabic
+                      ? '• افتح موقع app.webadb.com على متصفح Chrome في حاسوبك.\n• صل هاتفك واضغط "Connect" في الموقع لتشغيل الأوامر بضغطة زر دون الحاجة لتحميل أدوات ADB.'
+                      : '• Open app.webadb.com in Chrome on your PC.\n• Connect your device and run shell commands in one click without downloading SDK tools.',
+                  isDark: isDark,
+                ),
+                const SizedBox(height: 20),
+
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.primary,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  ),
+                  onPressed: () => Navigator.pop(ctx),
+                  child: Text(
+                    isArabic ? 'فهمت ذلك، العودة للأوامر' : 'Got it, Back to Commands',
+                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                  ),
+                ),
+                const SizedBox(height: 12),
+              ],
+            );
+          },
+        );
+      },
+    );
+  }
+
+  Widget _buildGuideStep({
+    required IconData icon,
+    required Color color,
+    required String title,
+    required String desc,
+    required bool isDark,
+  }) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF8FAFC),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(
+          color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(icon, color: color, size: 20),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  title,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.bold,
+                    color: isDark ? Colors.white : Colors.black87,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(
+            desc,
+            style: TextStyle(
+              fontSize: 12,
+              height: 1.45,
+              color: isDark ? const Color(0xFFCBD5E1) : const Color(0xFF475569),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -258,98 +427,163 @@ class _SystemShortcutsPageState extends State<SystemShortcutsPage> with SingleTi
                   ),
 
                   // Tab 2: ADB Power Commands
-                  ListView.builder(
+                  ListView(
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-                    itemCount: _adbTricks.length,
-                    itemBuilder: (context, index) {
-                      final item = _adbTricks[index];
-                      final title = isArabic ? item['titleAr'] as String : item['titleEn'] as String;
-                      final desc = isArabic ? item['descAr'] as String : item['descEn'] as String;
-                      final cmd = item['command'] as String;
-
-                      return Card(
-                        margin: const EdgeInsets.only(bottom: 14),
-                        color: isDark ? AppColors.surfaceDark : Colors.white,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
-                          side: BorderSide(
-                            color: isDark ? AppColors.borderDark : AppColors.borderLight,
-                            width: 1.2,
+                    children: [
+                      // Beginner Tutorial Banner
+                      InkWell(
+                        onTap: () => _showAdbGuideDialog(context, isArabic, isDark),
+                        borderRadius: BorderRadius.circular(16),
+                        child: Container(
+                          margin: const EdgeInsets.only(bottom: 16),
+                          padding: const EdgeInsets.all(14),
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              colors: isDark
+                                  ? [const Color(0xFF1E1B4B), const Color(0xFF312E81)]
+                                  : [const Color(0xFFEEF2FF), const Color(0xFFE0E7FF)],
+                            ),
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(
+                              color: AppColors.primary.withValues(alpha: 0.4),
+                              width: 1.2,
+                            ),
                           ),
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                          child: Row(
                             children: [
-                              Row(
-                                children: [
-                                  Container(
-                                    padding: const EdgeInsets.all(8),
-                                    decoration: BoxDecoration(
-                                      color: AppColors.primary.withValues(alpha: 0.15),
-                                      shape: BoxShape.circle,
-                                    ),
-                                    child: Icon(item['icon'] as IconData, color: AppColors.primary, size: 20),
-                                  ),
-                                  const SizedBox(width: 12),
-                                  Expanded(
-                                    child: Text(
-                                      title,
-                                      style: TextStyle(
+                              Container(
+                                padding: const EdgeInsets.all(10),
+                                decoration: BoxDecoration(
+                                  color: AppColors.primary.withValues(alpha: 0.2),
+                                  shape: BoxShape.circle,
+                                ),
+                                child: const Icon(Icons.help_outline_rounded, color: AppColors.primary, size: 22),
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      isArabic
+                                          ? '💡 كيف وأين أستخدم هذه الأوامر؟'
+                                      : '💡 How & Where to run these commands?',
+                                      style: const TextStyle(
                                         fontSize: 14,
                                         fontWeight: FontWeight.bold,
-                                        color: isDark ? Colors.white : Colors.black87,
+                                        color: AppColors.primary,
                                       ),
                                     ),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 8),
-                              Text(
-                                desc,
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  height: 1.45,
-                                  color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
-                                ),
-                              ),
-                              const SizedBox(height: 12),
-                              Container(
-                                width: double.infinity,
-                                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                                decoration: BoxDecoration(
-                                  color: isDark ? const Color(0xFF030712) : const Color(0xFFF1F5F9),
-                                  borderRadius: BorderRadius.circular(10),
-                                  border: Border.all(
-                                    color: isDark ? const Color(0xFF1F2937) : const Color(0xFFCBD5E1),
-                                  ),
-                                ),
-                                child: Row(
-                                  children: [
-                                    Expanded(
-                                      child: SelectableText(
-                                        cmd,
-                                        style: TextStyle(
-                                          fontFamily: 'monospace',
-                                          fontSize: 12,
-                                          color: isDark ? const Color(0xFF34D399) : const Color(0xFF047857),
-                                        ),
+                                    const SizedBox(height: 3),
+                                    Text(
+                                      isArabic
+                                          ? 'اضغط هنا لقراءة دليل المبتدئين خطوة بخطوة (بالكمبيوتر أو من الهاتف مباشرة بدون روت).'
+                                          : 'Tap here for step-by-step guide (via PC, browser, or directly on phone).',
+                                      style: TextStyle(
+                                        fontSize: 11,
+                                        height: 1.35,
+                                        color: isDark ? const Color(0xFFCBD5E1) : const Color(0xFF475569),
                                       ),
-                                    ),
-                                    IconButton(
-                                      icon: const Icon(Icons.copy_rounded, size: 18),
-                                      tooltip: l10n.copyAdbCommand,
-                                      onPressed: () => _copyCommand(cmd),
                                     ),
                                   ],
                                 ),
                               ),
+                              const Icon(Icons.arrow_forward_ios_rounded, size: 14, color: AppColors.primary),
                             ],
                           ),
                         ),
-                      );
-                    },
+                      ),
+
+                      // ADB Commands List
+                      ..._adbTricks.map((item) {
+                        final title = isArabic ? item['titleAr'] as String : item['titleEn'] as String;
+                        final desc = isArabic ? item['descAr'] as String : item['descEn'] as String;
+                        final cmd = item['command'] as String;
+
+                        return Card(
+                          margin: const EdgeInsets.only(bottom: 14),
+                          color: isDark ? AppColors.surfaceDark : Colors.white,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
+                            side: BorderSide(
+                              color: isDark ? AppColors.borderDark : AppColors.borderLight,
+                              width: 1.2,
+                            ),
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    Container(
+                                      padding: const EdgeInsets.all(8),
+                                      decoration: BoxDecoration(
+                                        color: AppColors.primary.withValues(alpha: 0.15),
+                                        shape: BoxShape.circle,
+                                      ),
+                                      child: Icon(item['icon'] as IconData, color: AppColors.primary, size: 20),
+                                    ),
+                                    const SizedBox(width: 12),
+                                    Expanded(
+                                      child: Text(
+                                        title,
+                                        style: TextStyle(
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.bold,
+                                          color: isDark ? Colors.white : Colors.black87,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 8),
+                                Text(
+                                  desc,
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    height: 1.45,
+                                    color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
+                                  ),
+                                ),
+                                const SizedBox(height: 12),
+                                Container(
+                                  width: double.infinity,
+                                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                                  decoration: BoxDecoration(
+                                    color: isDark ? const Color(0xFF030712) : const Color(0xFFF1F5F9),
+                                    borderRadius: BorderRadius.circular(10),
+                                    border: Border.all(
+                                      color: isDark ? const Color(0xFF1F2937) : const Color(0xFFCBD5E1),
+                                    ),
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Expanded(
+                                        child: SelectableText(
+                                          cmd,
+                                          style: TextStyle(
+                                            fontFamily: 'monospace',
+                                            fontSize: 12,
+                                            color: isDark ? const Color(0xFF34D399) : const Color(0xFF047857),
+                                          ),
+                                        ),
+                                      ),
+                                      IconButton(
+                                        icon: const Icon(Icons.copy_rounded, size: 18),
+                                        tooltip: l10n.copyAdbCommand,
+                                        onPressed: () => _copyCommand(cmd),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
+                      }),
+                    ],
                   ),
                 ],
               ),

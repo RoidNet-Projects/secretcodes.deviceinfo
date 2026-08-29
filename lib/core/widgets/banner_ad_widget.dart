@@ -85,11 +85,9 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
         debugPrint('HMS Banner init error: $e');
       }
     } else {
-      if (!mounted) return;
+      if (!mounted || _isBannerLoaded || _admobBanner != null) return;
       final width = MediaQuery.of(context).size.width.truncate();
-      final orientation = MediaQuery.of(context).orientation;
-      // ignore: deprecated_member_use
-      final adSize = (await AdSize.getAnchoredAdaptiveBannerAdSize(orientation, width)) ?? AdSize.banner;
+      final adSize = await AdSize.getLargeAnchoredAdaptiveBannerAdSize(width) ?? AdSize.banner;
 
       _admobBanner = BannerAd(
         adUnitId: AdConfig.bannerAdUnitId,
@@ -97,7 +95,7 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
         request: const AdRequest(),
         listener: BannerAdListener(
           onAdLoaded: (ad) {
-            _admobRetryDelay = 2;
+            _admobRetryDelay = 15;
             if (mounted) {
               setState(() {
                 _isBannerLoaded = true;
@@ -127,7 +125,7 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
         _initBanner();
       }
     });
-    _admobRetryDelay = (_admobRetryDelay * 2).clamp(2, 64);
+    _admobRetryDelay = (_admobRetryDelay * 2).clamp(15, 120);
   }
 
   void _scheduleHmsRetry() {

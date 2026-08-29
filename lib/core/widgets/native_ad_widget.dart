@@ -107,7 +107,7 @@ class _NativeAdWidgetState extends State<NativeAdWidget> {
       ),
       listener: NativeAdListener(
         onAdLoaded: (ad) {
-          _retryDelay = 2;
+          _retryDelay = 15;
           final source = ad.responseInfo?.loadedAdapterResponseInfo?.adSourceName ?? 'AdMob Direct';
           debugPrint('NativeAd loaded successfully via [$source]');
           if (mounted) {
@@ -138,7 +138,7 @@ class _NativeAdWidgetState extends State<NativeAdWidget> {
         _initNativeAd();
       }
     });
-    _retryDelay = (_retryDelay * 2).clamp(2, 64);
+    _retryDelay = (_retryDelay * 2).clamp(15, 120);
   }
 
   @override

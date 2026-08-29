@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:secret_codes_device_info/l10n/generated/app_localizations.dart';
+import '../../../../core/services/ad_service.dart';
 
 enum ScreenTestMode { solidColor, grid, checkerboard, gradient, colorBars }
 
@@ -14,17 +15,17 @@ class ScreenTestPage extends StatefulWidget {
 
 class _ScreenTestPageState extends State<ScreenTestPage> {
   final List<Map<String, dynamic>> _solidColors = [
-    {'name': 'Pure Red', 'color': const Color(0xFFFF0000)},
-    {'name': 'Pure Green', 'color': const Color(0xFF00FF00)},
-    {'name': 'Pure Blue', 'color': const Color(0xFF0000FF)},
-    {'name': 'Pure White', 'color': const Color(0xFFFFFFFF)},
-    {'name': 'Pure Black', 'color': const Color(0xFF000000)},
-    {'name': 'Pure Yellow', 'color': const Color(0xFFFFFF00)},
-    {'name': 'Pure Cyan', 'color': const Color(0xFF00FFFF)},
-    {'name': 'Pure Magenta', 'color': const Color(0xFFFF00FF)},
-    {'name': '50% Neutral Gray', 'color': const Color(0xFF808080)},
-    {'name': '25% Dark Gray', 'color': const Color(0xFF404040)},
-    {'name': '75% Light Gray', 'color': const Color(0xFFC0C0C0)},
+    {'key': 'pureRed', 'color': const Color(0xFFFF0000)},
+    {'key': 'pureGreen', 'color': const Color(0xFF00FF00)},
+    {'key': 'pureBlue', 'color': const Color(0xFF0000FF)},
+    {'key': 'pureWhite', 'color': const Color(0xFFFFFFFF)},
+    {'key': 'pureBlack', 'color': const Color(0xFF000000)},
+    {'key': 'pureYellow', 'color': const Color(0xFFFFFF00)},
+    {'key': 'pureCyan', 'color': const Color(0xFF00FFFF)},
+    {'key': 'pureMagenta', 'color': const Color(0xFFFF00FF)},
+    {'key': 'neutralGray50', 'color': const Color(0xFF808080)},
+    {'key': 'darkGray25', 'color': const Color(0xFF404040)},
+    {'key': 'lightGray75', 'color': const Color(0xFFC0C0C0)},
   ];
 
   int _colorIndex = 0;
@@ -124,18 +125,47 @@ class _ScreenTestPageState extends State<ScreenTestPage> {
     super.dispose();
   }
 
-  String _getModeTitle() {
+  String _getColorTitle(AppLocalizations l10n, String key) {
+    switch (key) {
+      case 'pureRed':
+        return l10n.pureRed;
+      case 'pureGreen':
+        return l10n.pureGreen;
+      case 'pureBlue':
+        return l10n.pureBlue;
+      case 'pureWhite':
+        return l10n.pureWhite;
+      case 'pureBlack':
+        return l10n.pureBlack;
+      case 'pureYellow':
+        return l10n.pureYellow;
+      case 'pureCyan':
+        return l10n.pureCyan;
+      case 'pureMagenta':
+        return l10n.pureMagenta;
+      case 'neutralGray50':
+        return l10n.neutralGray50;
+      case 'darkGray25':
+        return l10n.darkGray25;
+      case 'lightGray75':
+        return l10n.lightGray75;
+      default:
+        return key;
+    }
+  }
+
+  String _getModeTitle(AppLocalizations l10n) {
     switch (_currentMode) {
       case ScreenTestMode.solidColor:
-        return _solidColors[_colorIndex]['name'];
+        return _getColorTitle(l10n, _solidColors[_colorIndex]['key'] as String);
       case ScreenTestMode.grid:
-        return 'Alignment Grid Pattern';
+        return l10n.gridPattern;
       case ScreenTestMode.checkerboard:
-        return 'Contrast Checkerboard';
+        return l10n.checkerboardPattern;
       case ScreenTestMode.gradient:
-        return 'RGB Dynamic Gradients';
+        return l10n.gradientPattern;
       case ScreenTestMode.colorBars:
-        return 'SMPTE Color Bars';
+        return l10n.colorBarsPattern;
     }
   }
 
@@ -186,7 +216,7 @@ class _ScreenTestPageState extends State<ScreenTestPage> {
                             ),
                           ),
                           Text(
-                            _getModeTitle(),
+                            _getModeTitle(l10n),
                             style: const TextStyle(
                               color: Colors.white,
                               fontSize: 14,
@@ -200,7 +230,10 @@ class _ScreenTestPageState extends State<ScreenTestPage> {
                     ),
                     IconButton(
                       icon: const Icon(Icons.close_rounded, color: Colors.white),
-                      onPressed: () => Navigator.pop(context),
+                      onPressed: () {
+                        AdService.incrementActionAndShowInterstitial(context, threshold: 2);
+                        Navigator.pop(context);
+                      },
                     ),
                   ],
                 ),
@@ -233,7 +266,7 @@ class _ScreenTestPageState extends State<ScreenTestPage> {
                   children: [
                     IconButton(
                       icon: const Icon(Icons.skip_previous_rounded, color: Colors.white, size: 26),
-                      tooltip: 'Previous',
+                      tooltip: l10n.previous,
                       onPressed: _prevTest,
                     ),
                     IconButton(
@@ -242,12 +275,12 @@ class _ScreenTestPageState extends State<ScreenTestPage> {
                         color: const Color(0xFF6366F1),
                         size: 38,
                       ),
-                      tooltip: _isAutoPlaying ? 'Pause Auto-Cycle' : 'Start Auto-Cycle',
+                      tooltip: _isAutoPlaying ? l10n.pauseAutoCycle : l10n.startAutoCycle,
                       onPressed: _toggleAutoPlay,
                     ),
                     IconButton(
                       icon: const Icon(Icons.skip_next_rounded, color: Colors.white, size: 26),
-                      tooltip: 'Next',
+                      tooltip: l10n.next,
                       onPressed: _nextTest,
                     ),
                     const SizedBox(
@@ -260,7 +293,7 @@ class _ScreenTestPageState extends State<ScreenTestPage> {
                         color: Colors.amberAccent,
                         size: 24,
                       ),
-                      tooltip: 'Toggle Patterns',
+                      tooltip: l10n.togglePatterns,
                       onPressed: () {
                         setState(() {
                           _currentMode = _currentMode == ScreenTestMode.solidColor
@@ -394,4 +427,3 @@ class _CheckerboardPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
-

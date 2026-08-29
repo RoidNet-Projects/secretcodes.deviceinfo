@@ -5,6 +5,7 @@ import '../../data/repositories/codes_repository.dart';
 import '../widgets/code_card.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/widgets/banner_ad_widget.dart';
+import '../../../../core/widgets/native_ad_widget.dart';
 
 class CodesListPage extends StatefulWidget {
   final String? initialOem;
@@ -80,9 +81,9 @@ class _CodesListPageState extends State<CodesListPage> {
       {'key': 'SAMSUNG', 'label': l10n.brandSamsung},
       {'key': 'XIAOMI', 'label': l10n.brandXiaomi},
       {'key': 'HUAWEI', 'label': l10n.brandHuawei},
-      {'key': 'OPPO', 'label': 'Oppo'},
-      {'key': 'VIVO', 'label': 'Vivo'},
-      {'key': 'REALME', 'label': 'Realme'},
+      {'key': 'OPPO', 'label': l10n.brandOppo},
+      {'key': 'VIVO', 'label': l10n.brandVivo},
+      {'key': 'REALME', 'label': l10n.brandRealme},
       {'key': 'BBK', 'label': l10n.brandBbk},
       {'key': 'APPLE', 'label': l10n.brandApple},
       {'key': 'SONY', 'label': l10n.brandSony},
@@ -122,231 +123,246 @@ class _CodesListPageState extends State<CodesListPage> {
           ),
         ],
       ),
-      body: Column(
-        children: [
-          // Search & Filter Header
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            decoration: BoxDecoration(
-              color: isDark ? AppColors.surfaceDarkAlt : AppColors.surfaceLight,
-              border: Border(
-                bottom: BorderSide(
-                  color: isDark ? AppColors.borderDark : AppColors.borderLight,
+      body: SafeArea(
+        top: false,
+        bottom: true,
+        child: Column(
+          children: [
+            // Search & Filter Header
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              decoration: BoxDecoration(
+                color: isDark ? AppColors.surfaceDarkAlt : AppColors.surfaceLight,
+                border: Border(
+                  bottom: BorderSide(
+                    color: isDark ? AppColors.borderDark : AppColors.borderLight,
+                  ),
                 ),
               ),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Search Input Field
-                Container(
-                  decoration: BoxDecoration(
-                    color: isDark ? const Color(0xFF0F172A) : Colors.white,
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(
-                      color: isDark ? AppColors.borderDark : AppColors.borderLight,
-                      width: 1.2,
-                    ),
-                  ),
-                  child: TextField(
-                    controller: _searchController,
-                    onChanged: (_) => _loadCodes(),
-                    style: const TextStyle(fontSize: 14),
-                    decoration: InputDecoration(
-                      hintText: l10n.searchHint,
-                      hintStyle: TextStyle(
-                        fontSize: 13,
-                        color: isDark ? Colors.grey[400] : Colors.grey[500],
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Search Input Field
+                  Container(
+                    decoration: BoxDecoration(
+                      color: isDark ? const Color(0xFF0F172A) : Colors.white,
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(
+                        color: isDark ? AppColors.borderDark : AppColors.borderLight,
+                        width: 1.2,
                       ),
-                      prefixIcon: const Icon(Icons.search_rounded, size: 22, color: AppColors.primary),
-                      suffixIcon: _searchController.text.isNotEmpty
-                          ? IconButton(
-                              icon: const Icon(Icons.clear_rounded, size: 20),
-                              onPressed: () {
-                                _searchController.clear();
-                                _loadCodes();
-                              },
-                            )
-                          : null,
-                      border: InputBorder.none,
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                    ),
+                    child: TextField(
+                      controller: _searchController,
+                      onChanged: (_) => _loadCodes(),
+                      style: const TextStyle(fontSize: 14),
+                      decoration: InputDecoration(
+                        hintText: l10n.searchHint,
+                        hintStyle: TextStyle(
+                          fontSize: 13,
+                          color: isDark ? Colors.grey[400] : Colors.grey[500],
+                        ),
+                        prefixIcon: const Icon(Icons.search_rounded, size: 22, color: AppColors.primary),
+                        suffixIcon: _searchController.text.isNotEmpty
+                            ? IconButton(
+                                icon: const Icon(Icons.clear_rounded, size: 20),
+                                onPressed: () {
+                                  _searchController.clear();
+                                  _loadCodes();
+                                },
+                              )
+                            : null,
+                        border: InputBorder.none,
+                        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(height: 12),
+                  const SizedBox(height: 12),
 
-                // Compact Modern Filter Selector Row
-                Row(
-                  children: [
-                    // OEM Filter Dropdown Pill
-                    Expanded(
-                      child: Container(
-                        height: 42,
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
-                        decoration: BoxDecoration(
-                          color: _selectedOem != 'ALL'
-                              ? AppColors.primary.withValues(alpha: isDark ? 0.25 : 0.12)
-                              : (isDark ? AppColors.surfaceDark : Colors.white),
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(
+                  // Compact Modern Filter Selector Row
+                  Row(
+                    children: [
+                      // OEM Filter Dropdown Pill
+                      Expanded(
+                        child: Container(
+                          height: 42,
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          decoration: BoxDecoration(
                             color: _selectedOem != 'ALL'
-                                ? AppColors.primary
-                                : (isDark ? AppColors.borderDark : AppColors.borderLight),
-                            width: 1.2,
-                          ),
-                        ),
-                        child: DropdownButtonHideUnderline(
-                          child: DropdownButton<String>(
-                            value: _selectedOem,
-                            isExpanded: true,
-                            icon: const Icon(Icons.keyboard_arrow_down_rounded, size: 20),
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.bold,
-                              color: isDark ? Colors.white : Colors.black87,
+                                ? AppColors.primary.withValues(alpha: isDark ? 0.25 : 0.12)
+                                : (isDark ? AppColors.surfaceDark : Colors.white),
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(
+                              color: _selectedOem != 'ALL'
+                                  ? AppColors.primary
+                                  : (isDark ? AppColors.borderDark : AppColors.borderLight),
+                              width: 1.2,
                             ),
-                            items: oemList.map((item) {
-                              return DropdownMenuItem<String>(
-                                value: item['key'],
-                                child: Text(
-                                  item['label']!,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              );
-                            }).toList(),
-                            onChanged: (val) {
-                              if (val != null) {
-                                setState(() => _selectedOem = val);
-                                _loadCodes();
-                              }
-                            },
+                          ),
+                          child: DropdownButtonHideUnderline(
+                            child: DropdownButton<String>(
+                              value: _selectedOem,
+                              isExpanded: true,
+                              icon: const Icon(Icons.keyboard_arrow_down_rounded, size: 20),
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.bold,
+                                color: isDark ? Colors.white : Colors.black87,
+                              ),
+                              items: oemList.map((item) {
+                                return DropdownMenuItem<String>(
+                                  value: item['key'],
+                                  child: Text(
+                                    item['label']!,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                );
+                              }).toList(),
+                              onChanged: (val) {
+                                if (val != null) {
+                                  setState(() => _selectedOem = val);
+                                  _loadCodes();
+                                }
+                              },
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                    const SizedBox(width: 10),
+                      const SizedBox(width: 10),
 
-                    // Category Filter Dropdown Pill
-                    Expanded(
-                      child: Container(
-                        height: 42,
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
-                        decoration: BoxDecoration(
-                          color: _selectedCategory != 'ALL'
-                              ? AppColors.secondary.withValues(alpha: isDark ? 0.25 : 0.12)
-                              : (isDark ? AppColors.surfaceDark : Colors.white),
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(
+                      // Category Filter Dropdown Pill
+                      Expanded(
+                        child: Container(
+                          height: 42,
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          decoration: BoxDecoration(
                             color: _selectedCategory != 'ALL'
-                                ? AppColors.secondary
-                                : (isDark ? AppColors.borderDark : AppColors.borderLight),
-                            width: 1.2,
+                                ? AppColors.secondary.withValues(alpha: isDark ? 0.25 : 0.12)
+                                : (isDark ? AppColors.surfaceDark : Colors.white),
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(
+                              color: _selectedCategory != 'ALL'
+                                  ? AppColors.secondary
+                                  : (isDark ? AppColors.borderDark : AppColors.borderLight),
+                              width: 1.2,
+                            ),
+                          ),
+                          child: DropdownButtonHideUnderline(
+                            child: DropdownButton<String>(
+                              value: _selectedCategory,
+                              isExpanded: true,
+                              icon: const Icon(Icons.keyboard_arrow_down_rounded, size: 20),
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.bold,
+                                color: isDark ? Colors.white : Colors.black87,
+                              ),
+                              items: categoryList.map((item) {
+                                return DropdownMenuItem<String>(
+                                  value: item['key'],
+                                  child: Text(
+                                    item['label']!,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                );
+                              }).toList(),
+                              onChanged: (val) {
+                                if (val != null) {
+                                  setState(() => _selectedCategory = val);
+                                  _loadCodes();
+                                }
+                              },
+                            ),
                           ),
                         ),
-                        child: DropdownButtonHideUnderline(
-                          child: DropdownButton<String>(
-                            value: _selectedCategory,
-                            isExpanded: true,
-                            icon: const Icon(Icons.keyboard_arrow_down_rounded, size: 20),
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.bold,
-                              color: isDark ? Colors.white : Colors.black87,
-                            ),
-                            items: categoryList.map((item) {
-                              return DropdownMenuItem<String>(
-                                value: item['key'],
-                                child: Text(
-                                  item['label']!,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+
+            // Count Badge & Reset
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    l10n.showingCodesCount(_codes.length),
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.bold,
+                      color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
+                    ),
+                  ),
+                  if (_selectedOem != 'ALL' || _selectedCategory != 'ALL' || _onlyFavorites)
+                    TextButton.icon(
+                      icon: const Icon(Icons.restart_alt_rounded, size: 16),
+                      onPressed: () {
+                        setState(() {
+                          _selectedOem = 'ALL';
+                          _selectedCategory = 'ALL';
+                          _selectedRisk = 'ALL';
+                          _onlyFavorites = false;
+                          _searchController.clear();
+                        });
+                        _loadCodes();
+                      },
+                      label: Text(
+                        l10n.filterAll,
+                        style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+
+            // Codes List Content
+            Expanded(
+              child: _isLoading
+                  ? const Center(child: CircularProgressIndicator())
+                  : _codes.isEmpty
+                      ? Center(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              const Icon(Icons.search_off_rounded, size: 64, color: Colors.grey),
+                              const SizedBox(height: 12),
+                              Text(
+                                l10n.noCodesFound,
+                                style: const TextStyle(fontSize: 14, color: Colors.grey),
+                              ),
+                            ],
+                          ),
+                        )
+                      : ListView.builder(
+                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                          itemCount: _codes.length,
+                          itemBuilder: (context, index) {
+                            final codeWidget = CodeCard(
+                              code: _codes[index],
+                              onFavoriteChanged: _onlyFavorites ? _loadCodes : null,
+                            );
+
+                            if (index > 0 && index % 6 == 0) {
+                              return Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  codeWidget,
+                                  const NativeAdWidget.small(),
+                                ],
                               );
-                            }).toList(),
-                            onChanged: (val) {
-                              if (val != null) {
-                                setState(() => _selectedCategory = val);
-                                _loadCodes();
-                              }
-                            },
-                          ),
+                            }
+                            return codeWidget;
+                          },
                         ),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
             ),
-          ),
 
-          // Count Badge & Reset
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  l10n.showingCodesCount(_codes.length),
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.bold,
-                    color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
-                  ),
-                ),
-                if (_selectedOem != 'ALL' || _selectedCategory != 'ALL' || _onlyFavorites)
-                  TextButton.icon(
-                    icon: const Icon(Icons.restart_alt_rounded, size: 16),
-                    onPressed: () {
-                      setState(() {
-                        _selectedOem = 'ALL';
-                        _selectedCategory = 'ALL';
-                        _selectedRisk = 'ALL';
-                        _onlyFavorites = false;
-                        _searchController.clear();
-                      });
-                      _loadCodes();
-                    },
-                    label: Text(
-                      l10n.filterAll,
-                      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-
-          // Codes List Content
-          Expanded(
-            child: _isLoading
-                ? const Center(child: CircularProgressIndicator())
-                : _codes.isEmpty
-                    ? Center(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            const Icon(Icons.search_off_rounded, size: 64, color: Colors.grey),
-                            const SizedBox(height: 12),
-                            Text(
-                              l10n.noCodesFound,
-                              style: const TextStyle(fontSize: 14, color: Colors.grey),
-                            ),
-                          ],
-                        ),
-                      )
-                    : ListView.builder(
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-                        itemCount: _codes.length,
-                        itemBuilder: (context, index) {
-                          return CodeCard(
-                            code: _codes[index],
-                            onFavoriteChanged: _onlyFavorites ? _loadCodes : null,
-                          );
-                        },
-                      ),
-          ),
-
-          // Bottom Banner Ad
-          const BannerAdWidget(),
-        ],
+            // Bottom Banner Ad
+            const BannerAdWidget(),
+          ],
+        ),
       ),
     );
   }

@@ -136,30 +136,33 @@ class _MultiTouchTestPageState extends State<MultiTouchTestPage> {
                       icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
                       onPressed: () => Navigator.pop(context),
                     ),
-                    Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          l10n.testTouch,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
+                    Expanded(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            l10n.testTouch,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          'Touch screen with multiple fingers',
-                          style: TextStyle(
-                            color: Colors.grey[400],
-                            fontSize: 11,
+                          const SizedBox(height: 2),
+                          Text(
+                            l10n.touchScreenPrompt,
+                            style: TextStyle(
+                              color: Colors.grey[400],
+                              fontSize: 11,
+                            ),
+                            textAlign: TextAlign.center,
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                     IconButton(
                       icon: const Icon(Icons.refresh_rounded, color: Colors.white70),
-                      tooltip: 'Reset Max Count',
+                      tooltip: l10n.resetMaxCount,
                       onPressed: _resetMax,
                     ),
                   ],
@@ -201,9 +204,9 @@ class _MultiTouchTestPageState extends State<MultiTouchTestPage> {
                               fontWeight: FontWeight.w900,
                             ),
                           ),
-                          const Text(
-                            'Active Fingers',
-                            style: TextStyle(
+                          Text(
+                            l10n.activeFingers,
+                            style: const TextStyle(
                               color: Colors.white70,
                               fontSize: 11,
                               fontWeight: FontWeight.bold,
@@ -239,9 +242,9 @@ class _MultiTouchTestPageState extends State<MultiTouchTestPage> {
                               fontWeight: FontWeight.w900,
                             ),
                           ),
-                          const Text(
-                            'Max Detected',
-                            style: TextStyle(
+                          Text(
+                            l10n.maxDetected,
+                            style: const TextStyle(
                               color: Colors.white70,
                               fontSize: 11,
                               fontWeight: FontWeight.bold,

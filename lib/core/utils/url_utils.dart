@@ -59,4 +59,17 @@ class UrlUtils {
       );
     }
   }
+
+  static Future<bool> launchSystemSetting(BuildContext context, String intentAction) async {
+    try {
+      final uri = Uri.parse('intent:#Intent;action=$intentAction;end');
+      if (await canLaunchUrl(uri)) {
+        await launchUrl(uri, mode: LaunchMode.externalApplication);
+        return true;
+      }
+    } catch (e) {
+      debugPrint('Launch system setting error: $e');
+    }
+    return false;
+  }
 }

@@ -2,11 +2,73 @@ import 'package:flutter/material.dart';
 import '../constants/app_colors.dart';
 
 class AppTheme {
+  static TextTheme _buildTextTheme(Color primaryTextColor, Color secondaryTextColor) {
+    return TextTheme(
+      headlineLarge: TextStyle(
+        fontFamily: 'Almarai',
+        fontWeight: FontWeight.w800,
+        color: primaryTextColor,
+        letterSpacing: -0.5,
+      ),
+      headlineMedium: TextStyle(
+        fontFamily: 'Almarai',
+        fontWeight: FontWeight.bold,
+        color: primaryTextColor,
+      ),
+      headlineSmall: TextStyle(
+        fontFamily: 'Almarai',
+        fontWeight: FontWeight.bold,
+        color: primaryTextColor,
+      ),
+      titleLarge: TextStyle(
+        fontFamily: 'Almarai',
+        fontWeight: FontWeight.bold,
+        color: primaryTextColor,
+      ),
+      titleMedium: TextStyle(
+        fontFamily: 'Almarai',
+        fontWeight: FontWeight.w600,
+        color: primaryTextColor,
+      ),
+      titleSmall: TextStyle(
+        fontFamily: 'Almarai',
+        fontWeight: FontWeight.w600,
+        color: secondaryTextColor,
+      ),
+      bodyLarge: TextStyle(
+        fontFamily: 'Almarai',
+        color: primaryTextColor,
+      ),
+      bodyMedium: TextStyle(
+        fontFamily: 'Almarai',
+        color: primaryTextColor,
+      ),
+      bodySmall: TextStyle(
+        fontFamily: 'Almarai',
+        color: secondaryTextColor,
+      ),
+      labelLarge: TextStyle(
+        fontFamily: 'Almarai',
+        fontWeight: FontWeight.bold,
+        color: primaryTextColor,
+      ),
+      labelMedium: TextStyle(
+        fontFamily: 'Almarai',
+        color: secondaryTextColor,
+      ),
+      labelSmall: TextStyle(
+        fontFamily: 'Almarai',
+        color: secondaryTextColor,
+      ),
+    );
+  }
+
   static ThemeData get lightTheme {
     return ThemeData(
       useMaterial3: true,
       fontFamily: 'Almarai',
       brightness: Brightness.light,
+      textTheme: _buildTextTheme(AppColors.textPrimaryLight, AppColors.textSecondaryLight),
       colorScheme: const ColorScheme.light(
         primary: AppColors.primary,
         onPrimary: Colors.white,
@@ -67,6 +129,7 @@ class AppTheme {
       useMaterial3: true,
       fontFamily: 'Almarai',
       brightness: Brightness.dark,
+      textTheme: _buildTextTheme(AppColors.textPrimaryDark, AppColors.textSecondaryDark),
       colorScheme: const ColorScheme.dark(
         primary: AppColors.primary,
         onPrimary: Colors.white,

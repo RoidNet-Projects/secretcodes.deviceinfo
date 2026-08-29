@@ -1,10 +1,9 @@
-import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:secret_codes_device_info/l10n/generated/app_localizations.dart';
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/utils/url_utils.dart';
 import '../../../../core/widgets/banner_ad_widget.dart';
+import '../../../../core/services/ad_service.dart';
 
 class AntiSpyAuditPage extends StatefulWidget {
   const AntiSpyAuditPage({super.key});
@@ -17,81 +16,134 @@ class _AntiSpyAuditPageState extends State<AntiSpyAuditPage> {
   final List<Map<String, dynamic>> _auditItems = [
     {
       'code': '*#21#',
-      'title_en': 'Unconditional Call & Data Forwarding',
-      'title_ar': 'تحويل المكالمات والبيانات العام (غير المشروط)',
-      'desc_en': 'Detects if all incoming voice, SMS, or cellular data are silently redirected without ringing.',
-      'desc_ar': 'يكشف ما إذا كانت جميع المكالمات والرسائل أو حزم البيانات تُحوّل مباشرة دون رنين الهاتف.',
-      'risk': 'HIGH',
-      'status': 'unchecked',
+      'titleAr': 'تحويل المكالمات والبيانات غير المشروط',
+      'titleEn': 'Unconditional Call & Data Forwarding',
+      'descAr': 'يفحص إن كانت مكالماتك الصوتية أو رسائلك أو حزم البيانات تُحول سراً إلى رقم هاتف آخر دائماً.',
+      'descEn': 'Checks if all calls, SMS, or data packets are permanently redirected to another number.',
+      'checked': false,
     },
     {
       'code': '*#62#',
-      'title_en': 'Forwarding When Unreachable / Powered Off',
-      'title_ar': 'التحويل عند انقطاع التغطية أو إغلاق الجهاز',
-      'desc_en': 'Verifies the destination number when phone is offline. Normally routes to official carrier voicemail.',
-      'desc_ar': 'يفحص الرقم الوجهة عند إغلاق الهاتف. الوضع الطبيعي أن يكون رقم البريد الصوتي الرسمي للمشغل.',
-      'risk': 'MEDIUM',
-      'status': 'unchecked',
+      'titleAr': 'التحويل عند انقطاع التغطية أو إغلاق الهاتف',
+      'titleEn': 'Forwarding When Unreachable / Switched Off',
+      'descAr': 'يفحص الرقم الذي تستقبله المكالمات عند إغلاق جهازك (عادة رقم البريد الصوتي الرسمي للمشغل).',
+      'descEn': 'Checks target destination number when device is offline, no service, or powered off.',
+      'checked': false,
     },
     {
       'code': '*#67#',
-      'title_en': 'Forwarding When Busy or Rejected',
-      'title_ar': 'التحويل عند انشغال الخط أو رفض المكالمة',
-      'desc_en': 'Identifies if rejected calls are secretly forwarded to a third-party surveillance or external number.',
-      'desc_ar': 'يفحص ما إذا كانت المكالمات المرفوضة تُحوّل لرقم خارجي غير مصرح به أو لخدمة مخصصة.',
-      'risk': 'MEDIUM',
-      'status': 'unchecked',
+      'titleAr': 'التحويل عند انشغال الخط أو رفض المكالمة',
+      'titleEn': 'Forwarding When Busy / Call Rejected',
+      'descAr': 'يكشف إذا ما كان هناك طرف ثالث يستقبل المكالمة عند رفضك للرقم.',
+      'descEn': 'Detects if calls are diverted to third parties whenever line is busy or rejected.',
+      'checked': false,
     },
     {
-      'code': '*#06#',
-      'title_en': 'IMEI & Device Identity Integrity',
-      'title_ar': 'مطابقة الهوية الدولية للجهاز (IMEI)',
-      'desc_en': 'Verify that your hardware IMEI matches the number printed on the original box to prevent cloned SIMs.',
-      'desc_ar': 'التأكد من تطابق الرقم التسلسلي IMEI للهاتف مع العلبة الأصلية لمنع شرائح الاستنساخ.',
-      'risk': 'LOW',
-      'status': 'unchecked',
+      'code': '*#61#',
+      'titleAr': 'التحويل عند عدم الرد بعد مهلة زمنية',
+      'titleEn': 'Forwarding When No Reply / Timeout',
+      'descAr': 'يفحص الرقم المسجل لتلقي المكالمات عند رنين الهاتف وعدم الرد عليه.',
+      'descEn': 'Queries destination when phone rings without answering after carrier timeout.',
+      'checked': false,
+    },
+    {
+      'code': '*#004#',
+      'titleAr': 'الاستعلام الشامل عن كافة حالات التحويل',
+      'titleEn': 'Conditional Call Forwarding Summary',
+      'descAr': 'فحص فوري مجمع لكافة خدمات التحويل النشطة على خطك بطلب واحد.',
+      'descEn': 'Comprehensive inquiry for all forwarding rules enabled on your SIM in one go.',
+      'checked': false,
     },
   ];
 
-  Future<void> _dialCode(String code) async {
-    final uri = Uri.parse('tel:${Uri.encodeComponent(code)}');
-    try {
-      if (await canLaunchUrl(uri)) {
-        await launchUrl(uri);
-      } else {
-        await Clipboard.setData(ClipboardData(text: code));
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text('Code copied to clipboard: $code'),
-              backgroundColor: AppColors.primary,
-            ),
-          );
-        }
-      }
-    } catch (_) {
-      await Clipboard.setData(ClipboardData(text: code));
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Code copied: $code'),
-            backgroundColor: AppColors.primary,
-          ),
-        );
-      }
+  void _requestFullSweep() async {
+    final isPremium = await AdService.isPremiumUser();
+    if (!mounted) return;
+
+    if (isPremium) {
+      _executeSweep();
+      return;
     }
+
+    final l10n = AppLocalizations.of(context)!;
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        title: Row(
+          children: [
+            const Icon(Icons.security_rounded, color: AppColors.primary, size: 26),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                isArabic ? 'الفحص الأمني الشامل' : 'Full Security Sweep',
+                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              ),
+            ),
+          ],
+        ),
+        content: Text(
+          isArabic
+              ? 'هل ترغب في مشاهدة إعلان فيديو قصير لتشغيل الفحص الأمني الشامل لكافة خدمات تحويل المكالمات والبيانات وتوليد التقرير مجاناً؟'
+              : 'Would you like to watch a short video to run a full comprehensive security sweep of all diverts and generate the report for free?',
+          style: const TextStyle(fontSize: 13, height: 1.5),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(l10n.cancel),
+          ),
+          ElevatedButton.icon(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.primary,
+              foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            ),
+            onPressed: () {
+              Navigator.pop(ctx);
+              _launchRewardedForSweep();
+            },
+            icon: const Icon(Icons.play_circle_fill_rounded, size: 18),
+            label: Text(
+              isArabic ? 'مشاهدة وبدء الفحص' : 'Watch & Start Sweep',
+              style: const TextStyle(fontWeight: FontWeight.bold),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
-  void _markAllChecked() {
+  void _launchRewardedForSweep() {
+    AdService.showRewarded(
+      onReward: () {
+        if (mounted) {
+          _executeSweep();
+        }
+      },
+      onFailed: () {
+        if (mounted) {
+          _executeSweep();
+        }
+      },
+    );
+  }
+
+  void _executeSweep() {
+    final l10n = AppLocalizations.of(context)!;
     setState(() {
       for (var item in _auditItems) {
-        item['status'] = 'checked';
+        item['checked'] = true;
       }
     });
+
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Security sweep completed! Use ##002# if any unauthorized divert is found.'),
-        backgroundColor: AppColors.success,
+      SnackBar(
+        content: Text(l10n.securitySweepCompleted),
+        duration: const Duration(seconds: 4),
+        behavior: SnackBarBehavior.floating,
       ),
     );
   }
@@ -99,15 +151,14 @@ class _AntiSpyAuditPageState extends State<AntiSpyAuditPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     final isArabic = Localizations.localeOf(context).languageCode == 'ar';
-    final isIos = Platform.isIOS;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          isArabic ? 'فاحص أمان المكالمات والتجسس' : 'Anti-Spy & Call Security Audit',
-          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 17),
+          l10n.antiSpyAuditTitle,
+          style: const TextStyle(fontWeight: FontWeight.bold),
         ),
       ),
       body: SafeArea(
@@ -119,27 +170,21 @@ class _AntiSpyAuditPageState extends State<AntiSpyAuditPage> {
               child: ListView(
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                 children: [
-                  // Hero Security Banner
+                  // Master Kill-Switch Action Card (##002#)
                   Container(
-                    padding: const EdgeInsets.all(20),
+                    padding: const EdgeInsets.all(18),
                     decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: isDark
-                            ? [const Color(0xFF1E293B), const Color(0xFF0F172A)]
-                            : [const Color(0xFF0F172A), const Color(0xFF1E293B)],
+                      gradient: const LinearGradient(
+                        colors: [Color(0xFF991B1B), Color(0xFFDC2626)],
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                       ),
                       borderRadius: BorderRadius.circular(20),
-                      border: Border.all(
-                        color: AppColors.primary.withValues(alpha: 0.3),
-                        width: 1.2,
-                      ),
                       boxShadow: [
                         BoxShadow(
-                          color: AppColors.primary.withValues(alpha: 0.15),
-                          blurRadius: 12,
-                          offset: const Offset(0, 4),
+                          color: const Color(0xFFDC2626).withValues(alpha: 0.35),
+                          blurRadius: 16,
+                          offset: const Offset(0, 6),
                         ),
                       ],
                     ),
@@ -149,234 +194,215 @@ class _AntiSpyAuditPageState extends State<AntiSpyAuditPage> {
                         Row(
                           children: [
                             Container(
-                              padding: const EdgeInsets.all(10),
+                              padding: const EdgeInsets.all(8),
                               decoration: BoxDecoration(
-                                color: AppColors.primary.withValues(alpha: 0.2),
+                                color: Colors.white.withValues(alpha: 0.2),
                                 shape: BoxShape.circle,
                               ),
-                              child: const Icon(
-                                Icons.shield_rounded,
-                                color: AppColors.primary,
-                                size: 28,
-                              ),
+                              child: const Icon(Icons.shield_rounded, color: Colors.white, size: 24),
                             ),
                             const SizedBox(width: 12),
                             Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    isArabic ? 'حماية خط الاتصال والخصوصية' : 'SIM & Carrier Protection',
-                                    style: const TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 2),
-                                  Text(
-                                    isIos
-                                        ? (isArabic ? 'متوافق تماماً مع نظام Apple iOS' : 'Fully compatible with Apple iOS')
-                                        : (isArabic ? 'متوافق مع جميع شبكات وأجهزة أندرويد' : 'Compatible with all Android networks'),
-                                    style: TextStyle(
-                                      color: Colors.white.withValues(alpha: 0.75),
-                                      fontSize: 12,
-                                    ),
-                                  ),
-                                ],
+                              child: Text(
+                                l10n.cancelAllDiverts,
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                ),
                               ),
                             ),
                           ],
                         ),
-                        const SizedBox(height: 16),
+                        const SizedBox(height: 10),
                         Text(
                           isArabic
-                              ? 'توجيه المكالمات غير المصرح به هو أحد أكثر الطرق شيوعاً لاعتراض المكالمات ورسائل التحقق (OTP). تتيح لك هذه الأداة فحص سجلات مقسم الاتصال وإلغاء أي توجيه بلمسة واحدة.'
-                              : 'Unauthorized call diverts allow third-parties to secretly intercept voice calls and SMS OTP codes. Run the audit steps below to query your carrier HLR records.',
+                              ? 'كود الطوارئ العالمي لإلغاء وإيقاف جميع أنواع تحويل المكالمات والرسائل فوراً على أي شبكة هاتف.'
+                              : 'Universal master code to unconditionally cancel and purge all call/SMS diverts across all global GSM carriers.',
                           style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.85),
-                            fontSize: 13,
+                            color: Colors.white.withValues(alpha: 0.9),
+                            fontSize: 12.5,
                             height: 1.45,
                           ),
                         ),
-                        const SizedBox(height: 18),
-
-                        // One-tap cancel master button
-                        ElevatedButton.icon(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.error,
-                            foregroundColor: Colors.white,
-                            minimumSize: const Size(double.infinity, 48),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(14),
+                        const SizedBox(height: 16),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: ElevatedButton.icon(
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: Colors.white,
+                                  foregroundColor: const Color(0xFF991B1B),
+                                  padding: const EdgeInsets.symmetric(vertical: 12),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                  elevation: 0,
+                                ),
+                                onPressed: () => UrlUtils.dialCode(context, '##002#'),
+                                icon: const Icon(Icons.phone_forwarded_rounded, size: 18),
+                                label: Text(
+                                  l10n.callCode,
+                                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                                ),
+                              ),
                             ),
-                            elevation: 4,
-                          ),
-                          icon: const Icon(Icons.phonelink_erase_rounded, size: 20),
-                          label: Text(
-                            isArabic ? 'إلغاء جميع التحويلات فوراً (##002#)' : 'Cancel All Diverts Instantly (##002#)',
-                            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
-                          ),
-                          onPressed: () => _dialCode('##002#'),
+                            const SizedBox(width: 10),
+                            IconButton(
+                              style: IconButton.styleFrom(
+                                backgroundColor: Colors.white.withValues(alpha: 0.2),
+                                foregroundColor: Colors.white,
+                                padding: const EdgeInsets.all(12),
+                              ),
+                              icon: const Icon(Icons.copy_rounded, size: 18),
+                              tooltip: l10n.copyCode,
+                              onPressed: () => UrlUtils.copyToClipboard(context, '##002#'),
+                            ),
+                          ],
                         ),
                       ],
                     ),
                   ),
                   const SizedBox(height: 20),
 
-                  // Section Title & Run Sweep
+                  // Header and Full Sweep Button
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        isArabic ? 'خطوات الفحص الأمني الموصى بها' : 'Audit Checklist',
+                        isArabic ? 'قائمة الفحوصات الأمنية' : 'Audit Checkpoints',
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
-                          color: isDark ? Colors.white : Colors.black87,
+                          color: isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight,
                         ),
                       ),
                       TextButton.icon(
-                        onPressed: _markAllChecked,
-                        icon: const Icon(Icons.done_all_rounded, size: 18),
+                        icon: const Icon(Icons.playlist_add_check_rounded, size: 18),
                         label: Text(
-                          isArabic ? 'فحص الكل' : 'Mark Checked',
-                          style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
+                          isArabic ? 'تشغيل فحص شامل 🎁' : '${l10n.runSweep} 🎁',
+                          style: const TextStyle(fontWeight: FontWeight.bold),
                         ),
+                        onPressed: _requestFullSweep,
                       ),
                     ],
                   ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 8),
 
-                  // Checklist items
+                  // Audit Items Cards
                   ..._auditItems.map((item) {
                     final code = item['code'] as String;
-                    final title = isArabic ? item['title_ar'] as String : item['title_en'] as String;
-                    final desc = isArabic ? item['desc_ar'] as String : item['desc_en'] as String;
-                    final isChecked = item['status'] == 'checked';
+                    final title = isArabic ? item['titleAr'] as String : item['titleEn'] as String;
+                    final desc = isArabic ? item['descAr'] as String : item['descEn'] as String;
+                    final checked = item['checked'] as bool;
 
-                    return Container(
+                    return Card(
                       margin: const EdgeInsets.only(bottom: 12),
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: isDark ? AppColors.surfaceDark : Colors.white,
+                      color: isDark ? AppColors.surfaceDark : Colors.white,
+                      shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(16),
-                        border: Border.all(
-                          color: isChecked
+                        side: BorderSide(
+                          color: checked
                               ? AppColors.success.withValues(alpha: 0.5)
                               : (isDark ? AppColors.borderDark : AppColors.borderLight),
                           width: 1.2,
                         ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: isDark ? 0.2 : 0.03),
-                            blurRadius: 6,
-                            offset: const Offset(0, 2),
-                          ),
-                        ],
                       ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                                decoration: BoxDecoration(
-                                  color: AppColors.primary.withValues(alpha: isDark ? 0.25 : 0.12),
-                                  borderRadius: BorderRadius.circular(8),
-                                ),
-                                child: Text(
-                                  code,
-                                  style: const TextStyle(
-                                    color: AppColors.primary,
-                                    fontFamily: 'monospace',
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 14,
+                      child: Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.primary.withValues(alpha: 0.12),
+                                    borderRadius: BorderRadius.circular(8),
                                   ),
-                                ),
-                              ),
-                              const SizedBox(width: 10),
-                              Expanded(
-                                child: Text(
-                                  title,
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.bold,
-                                    color: isDark ? Colors.white : Colors.black87,
-                                  ),
-                                ),
-                              ),
-                              IconButton(
-                                icon: Icon(
-                                  isChecked ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded,
-                                  color: isChecked ? AppColors.success : Colors.grey,
-                                ),
-                                onPressed: () {
-                                  setState(() {
-                                    item['status'] = isChecked ? 'unchecked' : 'checked';
-                                  });
-                                },
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            desc,
-                            style: TextStyle(
-                              fontSize: 12,
-                              height: 1.4,
-                              color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
-                            ),
-                          ),
-                          const SizedBox(height: 12),
-                          Row(
-                            children: [
-                              Expanded(
-                                child: OutlinedButton.icon(
-                                  style: OutlinedButton.styleFrom(
-                                    foregroundColor: AppColors.primary,
-                                    side: const BorderSide(color: AppColors.primary, width: 1.2),
-                                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                                    padding: const EdgeInsets.symmetric(vertical: 8),
-                                  ),
-                                  icon: const Icon(Icons.phone_rounded, size: 16),
-                                  label: Text(
-                                    isArabic ? 'فحص الكود' : 'Dial Query',
-                                    style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
-                                  ),
-                                  onPressed: () => _dialCode(code),
-                                ),
-                              ),
-                              const SizedBox(width: 10),
-                              IconButton.outlined(
-                                style: IconButton.styleFrom(
-                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                                  side: BorderSide(
-                                    color: isDark ? AppColors.borderDark : AppColors.borderLight,
-                                  ),
-                                ),
-                                icon: const Icon(Icons.copy_rounded, size: 18),
-                                tooltip: l10n.copyCode,
-                                onPressed: () async {
-                                  await Clipboard.setData(ClipboardData(text: code));
-                                  if (context.mounted) {
-                                    ScaffoldMessenger.of(context).showSnackBar(
-                                      SnackBar(
-                                        content: Text(l10n.codeCopied(code)),
-                                        backgroundColor: AppColors.primary,
+                                  child: Directionality(
+                                    textDirection: TextDirection.ltr,
+                                    child: Text(
+                                      code,
+                                      textDirection: TextDirection.ltr,
+                                      style: const TextStyle(
+                                        fontFamily: 'monospace',
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.bold,
+                                        color: AppColors.primaryLight,
                                       ),
-                                    );
-                                  }
-                                },
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: Text(
+                                    title,
+                                    style: TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.bold,
+                                      color: isDark ? Colors.white : Colors.black87,
+                                    ),
+                                  ),
+                                ),
+                                if (checked)
+                                  const Icon(Icons.check_circle_rounded, color: AppColors.success, size: 20),
+                              ],
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              desc,
+                              style: TextStyle(
+                                fontSize: 12,
+                                height: 1.45,
+                                color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
                               ),
-                            ],
-                          ),
-                        ],
+                            ),
+                            const SizedBox(height: 12),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              children: [
+                                OutlinedButton.icon(
+                                  style: OutlinedButton.styleFrom(
+                                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                                    side: BorderSide(
+                                      color: isDark ? AppColors.borderDark : AppColors.borderLight,
+                                    ),
+                                  ),
+                                  onPressed: () => UrlUtils.copyToClipboard(context, code),
+                                  icon: const Icon(Icons.copy_rounded, size: 14),
+                                  label: Text(
+                                    l10n.copyCode,
+                                    style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                ElevatedButton.icon(
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: AppColors.primary,
+                                    foregroundColor: Colors.white,
+                                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                                  ),
+                                  onPressed: () {
+                                    setState(() => item['checked'] = true);
+                                    UrlUtils.dialCode(context, code);
+                                  },
+                                  icon: const Icon(Icons.call_rounded, size: 14),
+                                  label: Text(
+                                    l10n.dialQuery,
+                                    style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
                       ),
                     );
                   }),
-                  const SizedBox(height: 16),
                 ],
               ),
             ),

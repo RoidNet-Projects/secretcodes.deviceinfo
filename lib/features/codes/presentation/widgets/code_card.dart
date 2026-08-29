@@ -66,7 +66,7 @@ class _CodeCardState extends State<CodeCard> {
     if (widget.code.risk > 0) {
       _showRiskWarningDialog(isCall);
     } else {
-      AdService.incrementActionAndShowInterstitial(context, threshold: 4);
+      AdService.incrementActionAndShowInterstitial(context, threshold: 3);
       if (isCall) {
         UrlUtils.dialCode(context, widget.code.code);
       } else {
@@ -103,20 +103,24 @@ class _CodeCardState extends State<CodeCard> {
                 color: AppColors.error.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: Text(
-                widget.code.code,
-                style: const TextStyle(
-                  fontFamily: 'monospace',
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.error,
+              child: Directionality(
+                textDirection: TextDirection.ltr,
+                child: Text(
+                  widget.code.code,
+                  textDirection: TextDirection.ltr,
+                  style: const TextStyle(
+                    fontFamily: 'monospace',
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.error,
+                  ),
                 ),
               ),
             ),
             const SizedBox(height: 12),
             Text(
               l10n.dangerWarningMessage,
-              style: const TextStyle(fontSize: 13, height: 1.4),
+              style: const TextStyle(fontSize: 13, height: 1.45),
             ),
           ],
         ),
@@ -132,6 +136,7 @@ class _CodeCardState extends State<CodeCard> {
             ),
             onPressed: () {
               Navigator.pop(ctx);
+              AdService.incrementActionAndShowInterstitial(context, threshold: 3);
               if (isCall) {
                 UrlUtils.dialCode(context, widget.code.code);
               } else {
@@ -150,6 +155,7 @@ class _CodeCardState extends State<CodeCard> {
     final lang = Localizations.localeOf(context).languageCode;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final l10n = AppLocalizations.of(context)!;
+    final isArabic = lang == 'ar';
 
     Color riskColor;
     String riskText;
@@ -164,9 +170,7 @@ class _CodeCardState extends State<CodeCard> {
       riskText = l10n.riskCritical;
     }
 
-    final isArabic = lang == 'ar';
-
-    String oemDisplayName = widget.code.oem;
+    String oemDisplayName;
     if (isArabic) {
       switch (widget.code.oem.toUpperCase()) {
         case 'UNIVERSAL':
@@ -211,6 +215,55 @@ class _CodeCardState extends State<CodeCard> {
         case 'NOKIA':
           oemDisplayName = 'نوكيا';
           break;
+        default:
+          oemDisplayName = widget.code.oem;
+      }
+    } else {
+      switch (widget.code.oem.toUpperCase()) {
+        case 'UNIVERSAL':
+          oemDisplayName = 'Universal';
+          break;
+        case 'SAMSUNG':
+          oemDisplayName = 'Samsung';
+          break;
+        case 'XIAOMI':
+          oemDisplayName = 'Xiaomi';
+          break;
+        case 'HUAWEI':
+          oemDisplayName = 'Huawei';
+          break;
+        case 'APPLE':
+          oemDisplayName = 'Apple iOS';
+          break;
+        case 'OPPO':
+          oemDisplayName = 'Oppo';
+          break;
+        case 'VIVO':
+          oemDisplayName = 'Vivo';
+          break;
+        case 'REALME':
+          oemDisplayName = 'Realme';
+          break;
+        case 'BBK':
+          oemDisplayName = 'OnePlus';
+          break;
+        case 'SONY':
+          oemDisplayName = 'Sony';
+          break;
+        case 'ASUS':
+          oemDisplayName = 'ASUS';
+          break;
+        case 'GOOGLE':
+          oemDisplayName = 'Google Pixel';
+          break;
+        case 'MOTOROLA':
+          oemDisplayName = 'Motorola';
+          break;
+        case 'NOKIA':
+          oemDisplayName = 'Nokia';
+          break;
+        default:
+          oemDisplayName = widget.code.oem;
       }
     }
 
@@ -240,61 +293,70 @@ class _CodeCardState extends State<CodeCard> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Top Row: OEM Badge, Protocol, Risk Badge, Favorite
+            // Top Row: OEM Badge, Protocol, Risk Badge, and Bookmark Favorite
             Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                // OEM Badge
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: AppColors.primary.withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(6),
-                  ),
-                  child: Text(
-                    oemDisplayName,
-                    style: const TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.primaryLight,
-                    ),
+                // Flexible Badges Row wrapped cleanly
+                Expanded(
+                  child: Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      // OEM Badge
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                        decoration: BoxDecoration(
+                          color: AppColors.primary.withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        child: Text(
+                          oemDisplayName,
+                          style: const TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.primaryLight,
+                          ),
+                        ),
+                      ),
+                      // Proto Badge
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                        decoration: BoxDecoration(
+                          color: Colors.grey.withValues(alpha: 0.15),
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        child: Text(
+                          protoDisplayName,
+                          style: TextStyle(
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold,
+                            color: isDark ? Colors.grey[300] : Colors.grey[700],
+                          ),
+                        ),
+                      ),
+                      // Risk Badge
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                        decoration: BoxDecoration(
+                          color: riskColor.withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(6),
+                          border: Border.all(color: riskColor.withValues(alpha: 0.3)),
+                        ),
+                        child: Text(
+                          riskText,
+                          style: TextStyle(
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold,
+                            color: riskColor,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
                 const SizedBox(width: 6),
-                // Proto Badge
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: Colors.grey.withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(6),
-                  ),
-                  child: Text(
-                    protoDisplayName,
-                    style: TextStyle(
-                      fontSize: 10,
-                      fontWeight: FontWeight.bold,
-                      color: isDark ? Colors.grey[300] : Colors.grey[700],
-                    ),
-                  ),
-                ),
-                const Spacer(),
-                // Risk Badge
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: riskColor.withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(6),
-                    border: Border.all(color: riskColor.withValues(alpha: 0.3)),
-                  ),
-                  child: Text(
-                    riskText,
-                    style: TextStyle(
-                      fontSize: 10,
-                      fontWeight: FontWeight.bold,
-                      color: riskColor,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 4),
                 // Favorite Button
                 IconButton(
                   icon: Icon(
@@ -310,7 +372,7 @@ class _CodeCardState extends State<CodeCard> {
             ),
             const SizedBox(height: 12),
 
-            // Code Display Container (Selectable Monospace)
+            // Code Display Container (Strictly LTR Selectable Monospace)
             Container(
               width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
@@ -324,23 +386,27 @@ class _CodeCardState extends State<CodeCard> {
               child: Row(
                 children: [
                   Expanded(
-                    child: SelectableText(
-                      widget.code.code,
-                      style: TextStyle(
-                        fontFamily: 'monospace',
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                        letterSpacing: 1.2,
-                        color: widget.code.risk == 2
-                            ? AppColors.error
-                            : (isDark ? AppColors.success : const Color(0xFF047857)),
+                    child: Directionality(
+                      textDirection: TextDirection.ltr,
+                      child: SelectableText(
+                        widget.code.code,
+                        textDirection: TextDirection.ltr,
+                        style: TextStyle(
+                          fontFamily: 'monospace',
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          letterSpacing: 1.2,
+                          color: widget.code.risk == 2
+                              ? AppColors.error
+                              : (isDark ? AppColors.success : const Color(0xFF047857)),
+                        ),
                       ),
                     ),
                   ),
                   IconButton(
                     key: _shareKey,
                     icon: const Icon(Icons.share_outlined, size: 18),
-                    tooltip: 'Share',
+                    tooltip: isArabic ? 'مشاركة الكود' : 'Share Code',
                     padding: EdgeInsets.zero,
                     constraints: const BoxConstraints(),
                     onPressed: () {
@@ -373,7 +439,7 @@ class _CodeCardState extends State<CodeCard> {
               widget.code.localizedDesc(lang),
               style: TextStyle(
                 fontSize: 12,
-                height: 1.4,
+                height: 1.45,
                 color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
               ),
             ),

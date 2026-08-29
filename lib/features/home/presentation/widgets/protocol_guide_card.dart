@@ -28,7 +28,7 @@ class _ProtocolGuideCardState extends State<ProtocolGuideCard> {
         'desc': isArabic
             ? 'اكتب الرمز في تطبيق الهاتف (لوحة الاتصال). بمجرد كتابة آخر رمز، ستفتح لك قائمة الاختبار أو الإعدادات فوراً دون الحاجة للضغط على زر الاتصال الأخضر.'
             : 'Type the code in your phone dialer. The diagnostic or info menu will open immediately without pressing the call button.',
-        'example': '*#06# (عرض الرقم التسلسلي IMEI)',
+        'example': isArabic ? '*#06# (عرض الرقم التسلسلي IMEI)' : '*#06# (Display Device IMEI)',
       },
       {
         'title': isArabic ? 'أكواد خدمات الشبكة' : 'Carrier Codes',
@@ -41,7 +41,7 @@ class _ProtocolGuideCardState extends State<ProtocolGuideCard> {
         'desc': isArabic
             ? 'هذه الأكواد ترسل طلباً لشركة الاتصالات الخاصة بشريحتك، مثل فحص تحويل المكالمات، إلغاء انتظار المكالمات، أو معرفة الرصيد والخدمات.'
             : 'These codes send a quick request to your mobile carrier, such as checking call forwarding status or managing SIM services.',
-        'example': '*#21# (كشف أرقام تحويل المكالمات)',
+        'example': isArabic ? '*#21# (كشف أرقام تحويل المكالمات)' : '*#21# (Check Call Forwarding)',
       },
       {
         'title': isArabic ? 'أكواد الآلة الحاسبة' : 'Calculator Mode',
@@ -54,7 +54,7 @@ class _ProtocolGuideCardState extends State<ProtocolGuideCard> {
         'desc': isArabic
             ? 'في بعض هواتف ASUS و Xiaomi، يتم الدخول لاختبارات المصنع بفتح تطبيق الحاسبة الافتراضي وكتابة معادلة خاصة.'
             : 'On select ASUS & Xiaomi models, hardware testing is unlocked by opening the built-in Calculator and typing the test string.',
-        'example': '.12345+= (فحص عتاد هواتف ASUS)',
+        'example': isArabic ? '.12345+= (فحص عتاد هواتف ASUS)' : '.12345+= (ASUS Hardware Diagnostic)',
       },
       {
         'title': isArabic ? 'إرشادات الأمان' : 'Safety Advice',
@@ -117,7 +117,7 @@ class _ProtocolGuideCardState extends State<ProtocolGuideCard> {
           ),
           const SizedBox(height: 14),
 
-          // Horizontal Category Tabs
+          // Horizontal Category Tabs with Directional Padding
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(
@@ -125,7 +125,7 @@ class _ProtocolGuideCardState extends State<ProtocolGuideCard> {
                 final isSelected = _selectedTabIndex == index;
                 final item = guides[index];
                 return Padding(
-                  padding: const EdgeInsets.only(right: 8.0),
+                  padding: const EdgeInsetsDirectional.only(end: 8.0),
                   child: ChoiceChip(
                     label: Text(
                       item['title'] as String,
@@ -146,7 +146,7 @@ class _ProtocolGuideCardState extends State<ProtocolGuideCard> {
               }),
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 14),
 
           // Content Explanation Card
           Container(
@@ -163,47 +163,52 @@ class _ProtocolGuideCardState extends State<ProtocolGuideCard> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    Container(
+                      padding: const EdgeInsets.all(6),
+                      decoration: BoxDecoration(
+                        color: badgeColor.withValues(alpha: 0.15),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(current['icon'] as IconData, size: 18, color: badgeColor),
+                    ),
+                    const SizedBox(width: 10),
                     Expanded(
-                      child: Row(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Icon(current['icon'] as IconData, size: 18, color: badgeColor),
-                          const SizedBox(width: 8),
-                          Expanded(
+                          Text(
+                            current['headline'] as String,
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.bold,
+                              color: isDark ? Colors.white : Colors.black87,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                            decoration: BoxDecoration(
+                              color: badgeColor.withValues(alpha: 0.15),
+                              borderRadius: BorderRadius.circular(6),
+                              border: Border.all(color: badgeColor.withValues(alpha: 0.3)),
+                            ),
                             child: Text(
-                              current['headline'] as String,
+                              current['badge'] as String,
                               style: TextStyle(
-                                fontSize: 12,
+                                fontSize: 10,
                                 fontWeight: FontWeight.bold,
-                                color: isDark ? Colors.white : Colors.black87,
+                                color: badgeColor,
                               ),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
                         ],
                       ),
                     ),
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                      decoration: BoxDecoration(
-                        color: badgeColor.withValues(alpha: 0.15),
-                        borderRadius: BorderRadius.circular(6),
-                        border: Border.all(color: badgeColor.withValues(alpha: 0.3)),
-                      ),
-                      child: Text(
-                        current['badge'] as String,
-                        style: TextStyle(
-                          fontSize: 10,
-                          fontWeight: FontWeight.bold,
-                          color: badgeColor,
-                        ),
-                      ),
-                    ),
                   ],
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 12),
                 Text(
                   current['desc'] as String,
                   style: TextStyle(
@@ -214,7 +219,7 @@ class _ProtocolGuideCardState extends State<ProtocolGuideCard> {
                 ),
                 const SizedBox(height: 12),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                   decoration: BoxDecoration(
                     color: isDark ? Colors.white.withValues(alpha: 0.06) : Colors.white,
                     borderRadius: BorderRadius.circular(10),
@@ -247,4 +252,3 @@ class _ProtocolGuideCardState extends State<ProtocolGuideCard> {
     );
   }
 }
-

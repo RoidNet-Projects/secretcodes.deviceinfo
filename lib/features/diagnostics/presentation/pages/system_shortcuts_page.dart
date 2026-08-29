@@ -1,23 +1,169 @@
-import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:secret_codes_device_info/l10n/generated/app_localizations.dart';
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/utils/url_utils.dart';
 import '../../../../core/widgets/banner_ad_widget.dart';
 
-class SystemShortcutsPage extends StatelessWidget {
+class SystemShortcutsPage extends StatefulWidget {
   const SystemShortcutsPage({super.key});
 
   @override
+  State<SystemShortcutsPage> createState() => _SystemShortcutsPageState();
+}
+
+class _SystemShortcutsPageState extends State<SystemShortcutsPage> with SingleTickerProviderStateMixin {
+  late TabController _tabController;
+
+  final List<Map<String, dynamic>> _androidShortcuts = [
+    {
+      'titleAr': 'خيارات المطورين (Developer Options)',
+      'titleEn': 'Developer Options',
+      'descAr': 'الوصول لإعدادات تصحيح أخطاء USB، سرعة الرسوم المتحركة، وسجلات الأداء.',
+      'descEn': 'Access USB debugging, window animation scaling, and runtime performance logs.',
+      'intent': 'android.settings.APPLICATION_DEVELOPMENT_SETTINGS',
+      'tag': 'Settings',
+      'icon': Icons.developer_mode_rounded,
+      'color': const Color(0xFF6366F1),
+    },
+    {
+      'titleAr': 'إعدادات توفير البطارية المتقدمة',
+      'titleEn': 'Battery Saver & Optimization',
+      'descAr': 'إدارة قيود التطبيقات في الخلفية وتحسين استهلاك الطاقة.',
+      'descEn': 'Manage app background activity restrictions and aggressive power saving.',
+      'intent': 'android.settings.BATTERY_SAVER_SETTINGS',
+      'tag': 'Power',
+      'icon': Icons.battery_charging_full_rounded,
+      'color': const Color(0xFF10B981),
+    },
+    {
+      'titleAr': 'إحصائيات استخدام التطبيقات والوقت',
+      'titleEn': 'App Usage & Time Stats',
+      'descAr': 'عرض الوقت الفعلي المستغرق في كل تطبيق وسجلات الإشعارات.',
+      'descEn': 'View exact app screentime metrics, launch frequency, and notifications.',
+      'intent': 'android.settings.USAGE_ACCESS_SETTINGS',
+      'tag': 'System',
+      'icon': Icons.data_usage_rounded,
+      'color': const Color(0xFF3B82F6),
+    },
+    {
+      'titleAr': 'إعدادات الإشعارات وسجل التنبيهات المفقودة',
+      'titleEn': 'Notification History Log',
+      'descAr': 'استرجاع الرسائل والإشعارات المحذوفة من التطبيقات.',
+      'descEn': 'Recover dismissed and deleted app notification alerts history.',
+      'intent': 'android.settings.NOTIFICATION_HISTORY',
+      'tag': 'System',
+      'icon': Icons.notifications_active_rounded,
+      'color': const Color(0xFFF59E0B),
+    },
+    {
+      'titleAr': 'إدارة شهادات الأمان و VPN',
+      'titleEn': 'Security Credentials & VPN',
+      'descAr': 'فحص شهادات التشفير المثبتة وإعدادات الشبكات الخاصة.',
+      'descEn': 'Inspect user/system CA credentials and configure enterprise VPN tunnels.',
+      'intent': 'android.settings.SECURITY_SETTINGS',
+      'tag': 'Security',
+      'icon': Icons.security_rounded,
+      'color': const Color(0xFFEF4444),
+    },
+    {
+      'titleAr': 'الوصول المتقدم لملفات النظام والتخزين',
+      'titleEn': 'Internal Storage Management',
+      'descAr': 'فحص الذاكرة المؤقتة، الملفات الكبيرة، وذاكرة التخزين المهملة.',
+      'descEn': 'Deep dive into partition usage, app cache, and system storage dumps.',
+      'intent': 'android.settings.INTERNAL_STORAGE_SETTINGS',
+      'tag': 'Storage',
+      'icon': Icons.storage_rounded,
+      'color': const Color(0xFF8B5CF6),
+    },
+  ];
+
+  final List<Map<String, dynamic>> _adbTricks = [
+    {
+      'titleAr': 'تسريع الهاتف عبر تقليل وقت الحركات (0.5x)',
+      'titleEn': 'Speed up Phone (0.5x Window Animations)',
+      'descAr': 'أمر يجعل هاتفك فائق السرعة عبر تقليص مدة الانتقالات بين التطبيقات.',
+      'descEn': 'Halves the window and transition animation duration for extreme responsiveness.',
+      'command': 'adb shell settings put global window_animation_scale 0.5 && adb shell settings put global transition_animation_scale 0.5 && adb shell settings put global animator_duration_scale 0.5',
+      'icon': Icons.speed_rounded,
+    },
+    {
+      'titleAr': 'منح صلاحية فحص استهلاك البطارية بدون روت',
+      'titleEn': 'Grant Enhanced Battery Stats Permission',
+      'descAr': 'يتيح لتطبيقات قياس البطارية استخراج السجلات الدقيقة لاستهلاك المعالج.',
+      'descEn': 'Allows diagnostic apps to dump granular CPU and subsystem power drain metrics.',
+      'command': 'adb shell pm grant com.roidnet.secretcodes.deviceinfo android.permission.BATTERY_STATS',
+      'icon': Icons.battery_alert_rounded,
+    },
+    {
+      'titleAr': 'تجاوز حظر تسجيل الشاشة في التطبيقات المحمية',
+      'titleEn': 'Capture Screen in Protected Apps',
+      'descAr': 'أخذ لقطة شاشة مباشرة عبر ADB متجاوزاً قيود FLAG_SECURE.',
+      'descEn': 'Direct raw frame screenshot bypass using hardware framebuffer pipe.',
+      'command': 'adb exec-out screencap -p > screen.png',
+      'icon': Icons.screenshot_rounded,
+    },
+    {
+      'titleAr': 'إلغاء تثبيت تطبيقات النظام المثبتة مسبقاً (Bloatware)',
+      'titleEn': 'Debloat & Uninstall System Apps (No Root)',
+      'descAr': 'حذف البرامج غير المرغوبة التابعة للشركة المصنعة لحساب المستخدم الحالي.',
+      'descEn': 'Remove OEM bloatware packages safely for user 0 without bricking OTA.',
+      'command': 'adb shell pm uninstall -k --user 0 <package_name>',
+      'icon': Icons.delete_sweep_rounded,
+    },
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    _tabController = TabController(length: 2, vsync: this);
+  }
+
+  @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
+  }
+
+  void _copyCommand(String cmd) {
+    final l10n = AppLocalizations.of(context)!;
+    UrlUtils.copyToClipboard(context, cmd);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(l10n.commandCopied),
+        duration: const Duration(seconds: 2),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final l10n = AppLocalizations.of(context)!;
     final isArabic = Localizations.localeOf(context).languageCode == 'ar';
-    final isIos = Platform.isIOS;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          isArabic ? 'الإعدادات المخفية وأسرار النظام' : 'Hidden Settings & Power Hacks',
-          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 17),
+          l10n.systemShortcutsTitle,
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
+        bottom: TabBar(
+          controller: _tabController,
+          indicatorColor: AppColors.primary,
+          labelColor: AppColors.primary,
+          unselectedLabelColor: isDark ? Colors.grey[400] : Colors.grey[600],
+          labelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+          tabs: [
+            Tab(
+              icon: const Icon(Icons.settings_suggest_rounded, size: 20),
+              text: isArabic ? 'قوائم النظام المخفية' : 'System Menus',
+            ),
+            Tab(
+              icon: const Icon(Icons.terminal_rounded, size: 20),
+              text: isArabic ? 'أوامر وحيل ADB' : 'ADB Power Commands',
+            ),
+          ],
         ),
       ),
       body: SafeArea(
@@ -26,226 +172,181 @@ class SystemShortcutsPage extends StatelessWidget {
         child: Column(
           children: [
             Expanded(
-              child: ListView(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+              child: TabBarView(
+                controller: _tabController,
                 children: [
-                  // Platform Awareness Header
-                  Container(
-                    padding: const EdgeInsets.all(18),
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: isDark
-                            ? [const Color(0xFF1E293B), const Color(0xFF0F172A)]
-                            : [const Color(0xFF0F172A), const Color(0xFF1E293B)],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(
-                        color: AppColors.primary.withValues(alpha: 0.3),
-                        width: 1.2,
-                      ),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Container(
-                              padding: const EdgeInsets.all(10),
-                              decoration: BoxDecoration(
-                                color: AppColors.primary.withValues(alpha: 0.25),
-                                shape: BoxShape.circle,
-                              ),
-                              child: Icon(
-                                isIos ? Icons.apple_rounded : Icons.android_rounded,
-                                color: AppColors.primary,
-                                size: 26,
-                              ),
-                            ),
-                            const SizedBox(width: 14),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    isIos
-                                        ? (isArabic ? 'أسرار وقوائم Apple iOS' : 'Apple iOS Power Secrets')
-                                        : (isArabic ? 'أوامر وحيل تسريع Android' : 'Android Power Optimization'),
-                                    style: const TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 15,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 3),
-                                  Text(
-                                    isIos
-                                        ? (isArabic ? 'حيل وقوائم مخفية مخصصة لأجهزة الآيفون' : 'Optimized specifically for iPhone & iPad')
-                                        : (isArabic ? 'أوامر تسريع الهاتف وتخصيص النظام' : 'Non-root developer tweaks and direct shortcuts'),
-                                    style: TextStyle(
-                                      color: Colors.white.withValues(alpha: 0.75),
-                                      fontSize: 12,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
+                  // Tab 1: Hidden System Settings Shortcuts
+                  ListView.builder(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                    itemCount: _androidShortcuts.length,
+                    itemBuilder: (context, index) {
+                      final item = _androidShortcuts[index];
+                      final title = isArabic ? item['titleAr'] as String : item['titleEn'] as String;
+                      final desc = isArabic ? item['descAr'] as String : item['descEn'] as String;
+                      final color = item['color'] as Color;
+
+                      return Card(
+                        margin: const EdgeInsets.only(bottom: 12),
+                        color: isDark ? AppColors.surfaceDark : Colors.white,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16),
+                          side: BorderSide(
+                            color: isDark ? AppColors.borderDark : AppColors.borderLight,
+                            width: 1.2,
+                          ),
                         ),
-                        if (!isIos) ...[
-                          const SizedBox(height: 14),
-                          Container(
-                            padding: const EdgeInsets.all(12),
-                            decoration: BoxDecoration(
-                              color: Colors.white.withValues(alpha: 0.08),
-                              borderRadius: BorderRadius.circular(12),
-                              border: Border.all(color: Colors.white12),
-                            ),
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(16),
+                          onTap: () => UrlUtils.launchSystemSetting(context, item['intent'] as String),
+                          child: Padding(
+                            padding: const EdgeInsets.all(16),
                             child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const Icon(Icons.info_outline_rounded, color: Colors.amber, size: 18),
-                                const SizedBox(width: 8),
-                                Expanded(
-                                  child: Text(
-                                    isArabic
-                                        ? '💡 أين تستخدم هذه الأوامر؟\nهذه أوامر متقدمة تنفذها عبر الكمبيوتر بعد توصيل هاتفك بكابل USB في برنامج الأوامر (CMD/Terminal). تمنحك تحكماً كاملاً بتسريع الهاتف وحذف التطبيقات الإجبارية بدون روت وبأمان.'
-                                        : '💡 How to use these commands?\nRun these commands on your PC via CMD/Terminal connected to your phone via USB with USB Debugging enabled. It allows safe debloating and UI speedup without root.',
-                                    style: const TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 11,
-                                      height: 1.45,
+                                Container(
+                                  padding: const EdgeInsets.all(12),
+                                  decoration: BoxDecoration(
+                                    color: color.withValues(alpha: isDark ? 0.2 : 0.12),
+                                    borderRadius: BorderRadius.circular(14),
+                                    border: Border.all(
+                                      color: color.withValues(alpha: 0.25),
+                                      width: 1,
                                     ),
                                   ),
+                                  child: Icon(item['icon'] as IconData, color: color, size: 24),
+                                ),
+                                const SizedBox(width: 14),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        title,
+                                        style: TextStyle(
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.bold,
+                                          color: isDark ? Colors.white : Colors.black87,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 4),
+                                      Text(
+                                        desc,
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          height: 1.45,
+                                          color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                Icon(
+                                  isArabic ? Icons.chevron_left_rounded : Icons.chevron_right_rounded,
+                                  color: Colors.grey,
+                                  size: 20,
                                 ),
                               ],
                             ),
                           ),
-                        ],
-                      ],
-                    ),
+                        ),
+                      );
+                    },
                   ),
-                  const SizedBox(height: 20),
 
-                  if (!isIos) ...[
-                    // Android Specific Shortcuts & ADB Commands
-                    Text(
-                      isArabic ? 'أوامر تسريع الهاتف (عبر الكمبيوتر بدون روت)' : 'Top Non-Root PC Optimization Commands',
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.bold,
-                        color: isDark ? Colors.white : Colors.black87,
-                      ),
-                    ),
-                    const SizedBox(height: 12),
+                  // Tab 2: ADB Power Commands
+                  ListView.builder(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                    itemCount: _adbTricks.length,
+                    itemBuilder: (context, index) {
+                      final item = _adbTricks[index];
+                      final title = isArabic ? item['titleAr'] as String : item['titleEn'] as String;
+                      final desc = isArabic ? item['descAr'] as String : item['descEn'] as String;
+                      final cmd = item['command'] as String;
 
-                    _buildAdbCard(
-                      context,
-                      titleAr: 'تسريع حركة النوافذ والتطبيقات 2x (0.5x Scale)',
-                      titleEn: 'Double UI Speed (0.5x Window Animations)',
-                      descAr: 'يجعل استجابة فتح التطبيقات والتنقل تبدو فائقة السرعة.',
-                      descEn: 'Cuts animation durations in half for an ultra-fast responsive feel.',
-                      command: 'adb shell settings put global window_animation_scale 0.5',
-                      isDark: isDark,
-                      isArabic: isArabic,
-                    ),
-
-                    _buildAdbCard(
-                      context,
-                      titleAr: 'حذف تطبيقات النظام الإجبارية (Bloatware Remover)',
-                      titleEn: 'Uninstall Bloatware & Unwanted Apps',
-                      descAr: 'إلغاء تثبيت أي تطبيق غير قابل للحذف في النظام وتوفير مساحة الرام.',
-                      descEn: 'Removes pre-installed carrier and OEM bloatware apps without root.',
-                      command: 'adb shell pm uninstall -k --user 0 com.package.name',
-                      isDark: isDark,
-                      isArabic: isArabic,
-                    ),
-
-                    _buildAdbCard(
-                      context,
-                      titleAr: 'إجبار الشاشة على أعلى تردد 120Hz دائماً',
-                      titleEn: 'Force Highest 120Hz Refresh Rate',
-                      descAr: 'منع النظام من خفض التردد إلى 60Hz للحفاظ على السلاسة القصوى.',
-                      descEn: 'Prevents display downclocking below maximum 120Hz smoothness.',
-                      command: 'adb shell settings put system min_refresh_rate 120',
-                      isDark: isDark,
-                      isArabic: isArabic,
-                    ),
-
-                    _buildAdbCard(
-                      context,
-                      titleAr: 'تصدير تقرير البطارية واستهلاك المعالج الكامل',
-                      titleEn: 'Full Battery & CPU Telemetry Dump',
-                      descAr: 'تحليل دقيق لأي تطبيق يستهلك الطاقة في الخلفية.',
-                      descEn: 'Dumps deep hardware power telemetry to locate rogue background drains.',
-                      command: 'adb shell dumpsys batterystats',
-                      isDark: isDark,
-                      isArabic: isArabic,
-                    ),
-                  ] else ...[
-                    // iOS Specific Secrets & Power Tricks
-                    Text(
-                      isArabic ? 'أسرار وحيل إنتاجية لـ iOS' : 'iOS Power User Shortcuts & Hacks',
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.bold,
-                        color: isDark ? Colors.white : Colors.black87,
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-
-                    _buildIosCard(
-                      context,
-                      titleAr: 'تطبيق الاختبار الميداني للشبكة (Field Test)',
-                      titleEn: 'Field Test RF App (*3001#12345#*)',
-                      descAr: 'طلب *3001#12345#* في لوحة الاتصال يفتح تطبيق مهندسي أبل لمراقبة قوة إشارة 5G بالأرقام الدقيقة (RSRP).',
-                      descEn: 'Dialing *3001#12345#* opens the hidden Apple engineering app with precise dBm signal metrics.',
-                      icon: Icons.cell_tower_rounded,
-                      isDark: isDark,
-                    ),
-
-                    _buildIosCard(
-                      context,
-                      titleAr: 'الحفاظ على سعة البطارية القصوى (80% Limit)',
-                      titleEn: 'Battery Maximum Capacity Care (80% Limit)',
-                      descAr: 'تفعيل حد الشحن 80% في الإعدادات > البطارية > صحة البطارية والشحن يضاعف عمر البطارية الافتراضي.',
-                      descEn: 'Enable the 80% Charging Limit in Settings > Battery to significantly prolong battery lifespan.',
-                      icon: Icons.battery_saver_rounded,
-                      isDark: isDark,
-                    ),
-
-                    _buildIosCard(
-                      context,
-                      titleAr: 'تقرير خصوصية التطبيقات (App Privacy Report)',
-                      titleEn: 'App Privacy Report Audit',
-                      descAr: 'افتح الإعدادات > الخصوصية والأمن > تقرير خصوصية التطبيقات لمعرفة كل تطبيق وصل للموقع أو الميكروفون بالدقيقة.',
-                      descEn: 'Go to Settings > Privacy & Security > App Privacy Report to inspect apps accessing sensors.',
-                      icon: Icons.security_rounded,
-                      isDark: isDark,
-                    ),
-
-                    _buildIosCard(
-                      context,
-                      titleAr: 'إلغاء تحميل التطبيقات غير المستخدمة (Offload Apps)',
-                      titleEn: 'Offload Unused Apps Automatically',
-                      descAr: 'في الإعدادات > App Store > تفريغ التطبيقات غير المستخدمة لتوفير مساحة دون فقدان بياناتك.',
-                      descEn: 'Enable in Settings > App Store to automatically free up storage without losing app documents.',
-                      icon: Icons.cleaning_services_rounded,
-                      isDark: isDark,
-                    ),
-
-                    _buildIosCard(
-                      context,
-                      titleAr: 'الضغط على ظهر الهاتف (Back Tap Shortcuts)',
-                      titleEn: 'Back Tap Gestures (Accessibility)',
-                      descAr: 'في الإعدادات > تسهيلات الاستخدام > اللمس > الضغط من الخلف لتعيين النقر المزدوج لفتح الكاميرا أو لقطة الشاشة.',
-                      descEn: 'Configure Settings > Accessibility > Touch > Back Tap to trigger screenshots or flashlights.',
-                      icon: Icons.touch_app_rounded,
-                      isDark: isDark,
-                    ),
-                  ],
-                  const SizedBox(height: 20),
+                      return Card(
+                        margin: const EdgeInsets.only(bottom: 14),
+                        color: isDark ? AppColors.surfaceDark : Colors.white,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16),
+                          side: BorderSide(
+                            color: isDark ? AppColors.borderDark : AppColors.borderLight,
+                            width: 1.2,
+                          ),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  Container(
+                                    padding: const EdgeInsets.all(8),
+                                    decoration: BoxDecoration(
+                                      color: AppColors.primary.withValues(alpha: 0.15),
+                                      shape: BoxShape.circle,
+                                    ),
+                                    child: Icon(item['icon'] as IconData, color: AppColors.primary, size: 20),
+                                  ),
+                                  const SizedBox(width: 12),
+                                  Expanded(
+                                    child: Text(
+                                      title,
+                                      style: TextStyle(
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.bold,
+                                        color: isDark ? Colors.white : Colors.black87,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                desc,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  height: 1.45,
+                                  color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
+                                ),
+                              ),
+                              const SizedBox(height: 12),
+                              Container(
+                                width: double.infinity,
+                                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                                decoration: BoxDecoration(
+                                  color: isDark ? const Color(0xFF030712) : const Color(0xFFF1F5F9),
+                                  borderRadius: BorderRadius.circular(10),
+                                  border: Border.all(
+                                    color: isDark ? const Color(0xFF1F2937) : const Color(0xFFCBD5E1),
+                                  ),
+                                ),
+                                child: Row(
+                                  children: [
+                                    Expanded(
+                                      child: SelectableText(
+                                        cmd,
+                                        style: TextStyle(
+                                          fontFamily: 'monospace',
+                                          fontSize: 12,
+                                          color: isDark ? const Color(0xFF34D399) : const Color(0xFF047857),
+                                        ),
+                                      ),
+                                    ),
+                                    IconButton(
+                                      icon: const Icon(Icons.copy_rounded, size: 18),
+                                      tooltip: l10n.copyAdbCommand,
+                                      onPressed: () => _copyCommand(cmd),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  ),
                 ],
               ),
             ),
@@ -254,163 +355,6 @@ class SystemShortcutsPage extends StatelessWidget {
             const BannerAdWidget(),
           ],
         ),
-      ),
-    );
-  }
-
-  Widget _buildAdbCard(
-    BuildContext context, {
-    required String titleAr,
-    required String titleEn,
-    required String descAr,
-    required String descEn,
-    required String command,
-    required bool isDark,
-    required bool isArabic,
-  }) {
-    final title = isArabic ? titleAr : titleEn;
-    final desc = isArabic ? descAr : descEn;
-
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: isDark ? AppColors.surfaceDark : Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: isDark ? AppColors.borderDark : AppColors.borderLight,
-          width: 1.2,
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            title,
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.bold,
-              color: isDark ? Colors.white : Colors.black87,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            desc,
-            style: TextStyle(
-              fontSize: 12,
-              height: 1.4,
-              color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
-            ),
-          ),
-          const SizedBox(height: 10),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            decoration: BoxDecoration(
-              color: isDark ? const Color(0xFF0F172A) : const Color(0xFFF1F5F9),
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(
-                color: isDark ? Colors.white12 : Colors.black12,
-              ),
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    command,
-                    style: const TextStyle(
-                      fontFamily: 'monospace',
-                      fontSize: 11,
-                      color: AppColors.primary,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-                IconButton(
-                  icon: const Icon(Icons.copy_rounded, size: 18, color: AppColors.primary),
-                  padding: EdgeInsets.zero,
-                  constraints: const BoxConstraints(),
-                  tooltip: 'Copy ADB Command',
-                  onPressed: () async {
-                    await Clipboard.setData(ClipboardData(text: command));
-                    if (context.mounted) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Command copied to clipboard!'),
-                          backgroundColor: AppColors.primary,
-                        ),
-                      );
-                    }
-                  },
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildIosCard(
-    BuildContext context, {
-    required String titleAr,
-    required String titleEn,
-    required String descAr,
-    required String descEn,
-    required IconData icon,
-    required bool isDark,
-  }) {
-    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
-    final title = isArabic ? titleAr : titleEn;
-    final desc = isArabic ? descAr : descEn;
-
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: isDark ? AppColors.surfaceDark : Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: isDark ? AppColors.borderDark : AppColors.borderLight,
-          width: 1.2,
-        ),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              color: AppColors.primary.withValues(alpha: isDark ? 0.2 : 0.1),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Icon(icon, color: AppColors.primary, size: 22),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                    color: isDark ? Colors.white : Colors.black87,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  desc,
-                  style: TextStyle(
-                    fontSize: 12,
-                    height: 1.4,
-                    color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
       ),
     );
   }

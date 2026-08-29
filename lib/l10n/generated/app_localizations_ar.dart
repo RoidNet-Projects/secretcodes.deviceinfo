@@ -174,7 +174,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get brandHuawei => 'هواوي / أونور (Huawei)';
 
   @override
-  String get brandBbk => 'أوبو / ريلمي / فيفو (BBK)';
+  String get brandOppo => 'أوبو (Oppo)';
+
+  @override
+  String get brandVivo => 'فيفو (Vivo)';
+
+  @override
+  String get brandRealme => 'ريلمي (Realme)';
+
+  @override
+  String get brandBbk => 'ون بلس / BBK';
 
   @override
   String get brandApple => 'آبل آيفون (Apple iOS)';
@@ -216,13 +225,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get catDestructive => 'منطقة الخطر (مسح/فرمتة)';
 
   @override
-  String get riskSafe => 'آمن جداً (قراءة واستعلام)';
+  String get riskSafe => 'آمن';
 
   @override
-  String get riskMedium => 'متوسط (إعدادات تشخيصية)';
+  String get riskMedium => 'متوسط الخطورة';
 
   @override
-  String get riskCritical => 'حرج (خطر مسح أو إعادة ضبط)';
+  String get riskCritical => 'خطر / ضبط مصنع';
 
   @override
   String get callCode => 'طلب الكود';
@@ -424,4 +433,211 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get myPhoneCodes => 'أكواد هاتفي';
+
+  @override
+  String coresCount(int count) {
+    return '$count أنوية';
+  }
+
+  @override
+  String percentLost(String percent) {
+    return '$percent% مفقود';
+  }
+
+  @override
+  String get inputTelemetryValues => 'إدخال قيم السجلات';
+
+  @override
+  String get vibratorNotSupported => 'محرك الاهتزاز غير مدعوم على هذا الجهاز';
+
+  @override
+  String get testMotorPulse => 'فحص نبض محرك الاهتزاز ومستشعر اللمس';
+
+  @override
+  String get test => 'اختبار';
+
+  @override
+  String get testing => 'جاري الاختبار...';
+
+  @override
+  String get testStereoSound => 'فحص تردد ونقاء مكبرات الصوت';
+
+  @override
+  String get playTone => 'تشغيل النغمة';
+
+  @override
+  String get stop => 'إيقاف';
+
+  @override
+  String get touchScreenPrompt => 'المس الشاشة بعدة أصابع في آن واحد';
+
+  @override
+  String get resetMaxCount => 'إعادة تعيين أقصى عدد';
+
+  @override
+  String get activeFingers => 'الأصابع النشطة';
+
+  @override
+  String get maxDetected => 'أقصى عدد مكتشف';
+
+  @override
+  String get securitySweepCompleted =>
+      'اكتمل الفحص الأمني! استخدم ##002# لإلغاء أي تحويل غير مصرح به.';
+
+  @override
+  String get markChecked => 'فحص الكل';
+
+  @override
+  String get dialQuery => 'فحص الكود';
+
+  @override
+  String get commandCopied => 'تم نسخ الأمر إلى الحافظة بنجاح!';
+
+  @override
+  String get copyAdbCommand => 'نسخ أمر ADB';
+
+  @override
+  String get clear => 'مسح';
+
+  @override
+  String get delete => 'حذف';
+
+  @override
+  String get pureRed => 'أحمر نقي';
+
+  @override
+  String get pureGreen => 'أخضر نقي';
+
+  @override
+  String get pureBlue => 'أزرق نقي';
+
+  @override
+  String get pureWhite => 'أبيض نقي';
+
+  @override
+  String get pureBlack => 'أسود نقي';
+
+  @override
+  String get pureYellow => 'أصفر نقي';
+
+  @override
+  String get pureCyan => 'سماوي نقي';
+
+  @override
+  String get pureMagenta => 'وردي نقي';
+
+  @override
+  String get neutralGray50 => 'رمادي محايد 50%';
+
+  @override
+  String get darkGray25 => 'رمادي غامق 25%';
+
+  @override
+  String get lightGray75 => 'رمادي فاتح 75%';
+
+  @override
+  String get gridPattern => 'نمط شبكة المحاذاة';
+
+  @override
+  String get checkerboardPattern => 'نمط رقعة الشطرنج والتباين';
+
+  @override
+  String get gradientPattern => 'تدرجات الألوان RGB';
+
+  @override
+  String get colorBarsPattern => 'أشرطة الألوان القياسية (SMPTE)';
+
+  @override
+  String get previous => 'السابق';
+
+  @override
+  String get next => 'التالي';
+
+  @override
+  String get pauseAutoCycle => 'إيقاف التبديل التلقائي';
+
+  @override
+  String get startAutoCycle => 'بدء التبديل التلقائي';
+
+  @override
+  String get togglePatterns => 'تبديل الأنماط والألوان';
+
+  @override
+  String get tapAnywhereToStop => 'المس الشاشة في أي مكان للإيقاف';
+
+  @override
+  String get startPixelRefreshSession => 'بدء جلسة الإنعاش الآن';
+
+  @override
+  String get selectSessionDuration => 'حدد مدة جلسة الإنعاش';
+
+  @override
+  String get minuteShort => 'دقيقة';
+
+  @override
+  String get recommendedUsage => 'إرشادات لأفضل نتيجة';
+
+  @override
+  String get screenFixTip1 =>
+      'ارفع سطوع الشاشة إلى 80-100% أثناء تشغيل الأداة.';
+
+  @override
+  String get screenFixTip2 =>
+      'اترك الهاتف في بيئة معتدلة وتجنب الشحن السريع أثناء الفحص لمنع الحرارة.';
+
+  @override
+  String get screenFixTip3 => 'متوافق وآمن 100% مع جميع شاشات آيفون وأندرويد.';
+
+  @override
+  String get averageNetworkPing => 'متوسط سرعة الاستجابة';
+
+  @override
+  String get pingEndpoints => 'مخدمات الفحص والـ DNS';
+
+  @override
+  String get testLatencyAgain => 'إعادة قياس سرعة الاتصال';
+
+  @override
+  String get pingOffline => 'غير متصل';
+
+  @override
+  String get pingUltraFast => 'ممتاز جداً للألعاب ⚡';
+
+  @override
+  String get pingGood => 'جيد وسريع';
+
+  @override
+  String get pingModerate => 'متوسط الاستجابة';
+
+  @override
+  String get pingHigh => 'بطيء / تأخير مرتفع';
+
+  @override
+  String get antiSpyShort => 'كشف التجسس';
+
+  @override
+  String get callDivertsShort => 'تحويل المكالمات';
+
+  @override
+  String get networkPingShort => 'فحص الاتصال';
+
+  @override
+  String get dnsLatencyShort => 'قياس سرعة DNS';
+
+  @override
+  String get multiTouchDiagTitle => 'فحص اللمس المتعدد (Multi-Touch)';
+
+  @override
+  String get multiTouchDiagDesc =>
+      'اختبار استجابة الشاشة للمس بعدة أصابع في آن واحد بدقة وتحديد عدد اللمسات.';
+
+  @override
+  String get dangerZoneDesc =>
+      'استعراض أكواد إعادة ضبط المصنع وتهيئة المودم الحساسة بأمان مع إرشادات تحذيرية.';
+
+  @override
+  String get deviceCodes => 'أكواد الجهاز';
+
+  @override
+  String get hardwareSpecs => 'مواصفات العتاد';
 }

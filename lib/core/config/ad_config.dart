@@ -34,7 +34,7 @@ class AdConfig {
 
   // ── Target Audience & Content Rating ──
   static const bool tagForChildDirectedTreatment = false;
-  static const String maxAdContentRating = 'G';
+  static const String maxAdContentRating = 'MA';
 
   static String get bannerAdUnitId => Platform.isAndroid ? bannerAndroid : bannerIos;
   static String get interstitialAdUnitId => Platform.isAndroid ? interstitialAndroid : interstitialIos;

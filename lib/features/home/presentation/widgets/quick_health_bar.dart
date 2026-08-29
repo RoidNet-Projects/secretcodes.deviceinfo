@@ -42,34 +42,40 @@ class QuickHealthBar extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
             // Battery Status
-            _buildStatItem(
-              icon: stats.batteryState == BatteryState.charging
-                  ? Icons.battery_charging_full_rounded
-                  : Icons.battery_5_bar_rounded,
-              color: AppColors.success,
-              value: '${stats.batteryLevel}%',
-              label: l10n.battery,
-              isDark: isDark,
+            Expanded(
+              child: _buildStatItem(
+                icon: stats.batteryState == BatteryState.charging
+                    ? Icons.battery_charging_full_rounded
+                    : Icons.battery_5_bar_rounded,
+                color: AppColors.success,
+                value: '${stats.batteryLevel}%',
+                label: l10n.battery,
+                isDark: isDark,
+              ),
             ),
             _buildDivider(isDark),
 
             // CPU Cores
-            _buildStatItem(
-              icon: Icons.memory_rounded,
-              color: AppColors.primaryLight,
-              value: '${stats.processorCores} Cores',
-              label: l10n.cpuCores,
-              isDark: isDark,
+            Expanded(
+              child: _buildStatItem(
+                icon: Icons.memory_rounded,
+                color: AppColors.primaryLight,
+                value: l10n.coresCount(stats.processorCores),
+                label: l10n.cpuCores,
+                isDark: isDark,
+              ),
             ),
             _buildDivider(isDark),
 
             // Network
-            _buildStatItem(
-              icon: Icons.wifi_rounded,
-              color: AppColors.secondary,
-              value: stats.networkType.split(' ').first,
-              label: l10n.network,
-              isDark: isDark,
+            Expanded(
+              child: _buildStatItem(
+                icon: Icons.wifi_rounded,
+                color: AppColors.secondary,
+                value: stats.networkType.split(' ').first,
+                label: l10n.network,
+                isDark: isDark,
+              ),
             ),
           ],
         ),
@@ -89,19 +95,26 @@ class QuickHealthBar extends StatelessWidget {
       children: [
         Icon(icon, color: color, size: 22),
         const SizedBox(height: 4),
-        Text(
-          value,
-          style: TextStyle(
-            fontSize: 13,
-            fontWeight: FontWeight.bold,
-            color: isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight,
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            value,
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.bold,
+              color: isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight,
+            ),
           ),
         ),
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: 10,
-            color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
+        const SizedBox(height: 2),
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            label,
+            style: TextStyle(
+              fontSize: 11,
+              color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
+            ),
           ),
         ),
       ],

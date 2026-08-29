@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:secret_codes_device_info/l10n/generated/app_localizations.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/widgets/banner_ad_widget.dart';
 
@@ -122,16 +123,17 @@ class _NetworkPingPageState extends State<NetworkPingPage> {
     return AppColors.error;
   }
 
-  String _getLatencyRating(int? ms, bool isArabic) {
-    if (ms == null) return isArabic ? 'غير متصل' : 'Offline';
-    if (ms < 50) return isArabic ? 'ممتاز جداً للألعاب ⚡' : 'Ultra Fast (Gaming) ⚡';
-    if (ms < 100) return isArabic ? 'جيد وسريع' : 'Good & Stable';
-    if (ms < 180) return isArabic ? 'متوسط الاستجابة' : 'Moderate';
-    return isArabic ? 'بطيء / تأخير مرتفع' : 'High Latency';
+  String _getLatencyRating(AppLocalizations l10n, int? ms) {
+    if (ms == null) return l10n.pingOffline;
+    if (ms < 50) return l10n.pingUltraFast;
+    if (ms < 100) return l10n.pingGood;
+    if (ms < 180) return l10n.pingModerate;
+    return l10n.pingHigh;
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final isArabic = Localizations.localeOf(context).languageCode == 'ar';
 
@@ -142,7 +144,7 @@ class _NetworkPingPageState extends State<NetworkPingPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          isArabic ? 'فاحص سرعة الاستجابة (Ping)' : 'Gaming & DNS Ping Test',
+          l10n.networkPingTitle,
           style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 17),
         ),
         actions: [
@@ -154,7 +156,7 @@ class _NetworkPingPageState extends State<NetworkPingPage> {
                     child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.primary),
                   )
                 : const Icon(Icons.refresh_rounded),
-            tooltip: isArabic ? 'إعادة الاختبار' : 'Refresh',
+            tooltip: l10n.testLatencyAgain,
             onPressed: _isGlobalTesting ? null : _runAllPings,
           ),
         ],
@@ -198,7 +200,7 @@ class _NetworkPingPageState extends State<NetworkPingPage> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              isArabic ? 'متوسط سرعة الاستجابة' : 'Average Network Ping',
+                              l10n.averageNetworkPing,
                               style: TextStyle(
                                 color: Colors.white.withValues(alpha: 0.8),
                                 fontSize: 14,
@@ -213,7 +215,7 @@ class _NetworkPingPageState extends State<NetworkPingPage> {
                                 border: Border.all(color: _getLatencyColor(avgPing), width: 1),
                               ),
                               child: Text(
-                                _getLatencyRating(avgPing, isArabic),
+                                _getLatencyRating(l10n, avgPing),
                                 style: TextStyle(
                                   color: _getLatencyColor(avgPing),
                                   fontSize: 11,
@@ -268,7 +270,7 @@ class _NetworkPingPageState extends State<NetworkPingPage> {
 
                   // Targets Header
                   Text(
-                    isArabic ? 'مخدمات الفحص والـ DNS' : 'Ping Target Endpoints',
+                    l10n.pingEndpoints,
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
@@ -377,7 +379,7 @@ class _NetworkPingPageState extends State<NetworkPingPage> {
                     ),
                     icon: const Icon(Icons.speed_rounded, size: 22),
                     label: Text(
-                      isArabic ? 'إعادة قياس سرعة الاتصال' : 'Test Latency Again',
+                      l10n.testLatencyAgain,
                       style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
                     ),
                     onPressed: _isGlobalTesting ? null : _runAllPings,

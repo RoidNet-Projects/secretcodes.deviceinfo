@@ -53,7 +53,7 @@ class HeroBrandCard extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(22),
+      padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
           colors: [Color(0xFF4338CA), Color(0xFF4F46E5), Color(0xFF0284C7)],
@@ -127,7 +127,7 @@ class HeroBrandCard extends StatelessWidget {
                 : '${info.brand} ${info.model}',
             style: const TextStyle(
               color: Colors.white,
-              fontSize: 21,
+              fontSize: 20,
               fontWeight: FontWeight.w800,
               letterSpacing: 0.3,
             ),
@@ -145,17 +145,16 @@ class HeroBrandCard extends StatelessWidget {
           ),
           const SizedBox(height: 18),
 
-          // Action Buttons Row
+          // Action Buttons Row with FittedBox to prevent any overflow
           Row(
             children: [
               // 1. Explore Codes
               Expanded(
-                flex: 3,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.white,
                     foregroundColor: const Color(0xFF4338CA),
-                    padding: const EdgeInsets.symmetric(vertical: 13),
+                    padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14),
                     ),
@@ -164,22 +163,22 @@ class HeroBrandCard extends StatelessWidget {
                   onPressed: () {
                     context.push('${AppRoutes.codes}?oem=${info.matchedOemKey}');
                   },
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Flexible(
-                        child: Text(
-                          l10n.exploreBrandCodes(info.brand),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Icon(Icons.qr_code_rounded, size: 18),
+                        const SizedBox(width: 6),
+                        Text(
+                          l10n.deviceCodes,
                           style: const TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.bold,
                           ),
-                          overflow: TextOverflow.ellipsis,
                         ),
-                      ),
-                      const SizedBox(width: 6),
-                      const Icon(Icons.arrow_forward_rounded, size: 16),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -187,38 +186,37 @@ class HeroBrandCard extends StatelessWidget {
 
               // 2. View Specs Button
               Expanded(
-                flex: 2,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.white.withValues(alpha: 0.2),
                     foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(vertical: 13),
+                    padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14),
-                      side: const BorderSide(color: Colors.white38),
+                      side: const BorderSide(color: Colors.white38, width: 1.2),
                     ),
                     elevation: 0,
                   ),
                   onPressed: () {
                     context.push(AppRoutes.deviceInfo);
                   },
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(Icons.phone_android_rounded, size: 16, color: Colors.white),
-                      const SizedBox(width: 6),
-                      Flexible(
-                        child: Text(
-                          l10n.deviceInfo,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Icon(Icons.phone_android_rounded, size: 18, color: Colors.white),
+                        const SizedBox(width: 6),
+                        Text(
+                          l10n.hardwareSpecs,
                           style: const TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.bold,
                             color: Colors.white,
                           ),
-                          overflow: TextOverflow.ellipsis,
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -229,4 +227,3 @@ class HeroBrandCard extends StatelessWidget {
     );
   }
 }
-

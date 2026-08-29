@@ -175,7 +175,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get brandHuawei => 'Huawei / Honor';
 
   @override
-  String get brandBbk => 'Oppo / Realme / Vivo';
+  String get brandOppo => 'Oppo';
+
+  @override
+  String get brandVivo => 'Vivo';
+
+  @override
+  String get brandRealme => 'Realme';
+
+  @override
+  String get brandBbk => 'OnePlus / BBK';
 
   @override
   String get brandApple => 'Apple iPhone (iOS)';
@@ -217,13 +226,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catDestructive => 'Danger Zone (Reset/Wipe)';
 
   @override
-  String get riskSafe => 'Safe (Read-only)';
+  String get riskSafe => 'Safe';
 
   @override
-  String get riskMedium => 'Medium (Settings/Diagnostics)';
+  String get riskMedium => 'Moderate';
 
   @override
-  String get riskCritical => 'Critical (Data Wipe/Firmware)';
+  String get riskCritical => 'Critical Risk';
 
   @override
   String get callCode => 'Dial Code';
@@ -423,4 +432,213 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get myPhoneCodes => 'My Phone Codes';
+
+  @override
+  String coresCount(int count) {
+    return '$count Cores';
+  }
+
+  @override
+  String percentLost(String percent) {
+    return '$percent% lost';
+  }
+
+  @override
+  String get inputTelemetryValues => 'Input Telemetry Values';
+
+  @override
+  String get vibratorNotSupported =>
+      'Vibrator not supported or available on this device';
+
+  @override
+  String get testMotorPulse => 'Test motor pulse and haptic engine';
+
+  @override
+  String get test => 'Test';
+
+  @override
+  String get testing => 'Testing...';
+
+  @override
+  String get testStereoSound => 'Test stereo sound & frequency';
+
+  @override
+  String get playTone => 'Play Tone';
+
+  @override
+  String get stop => 'Stop';
+
+  @override
+  String get touchScreenPrompt => 'Touch screen with multiple fingers';
+
+  @override
+  String get resetMaxCount => 'Reset Max Count';
+
+  @override
+  String get activeFingers => 'Active Fingers';
+
+  @override
+  String get maxDetected => 'Max Detected';
+
+  @override
+  String get securitySweepCompleted =>
+      'Security sweep completed! Use ##002# if any unauthorized divert is found.';
+
+  @override
+  String get markChecked => 'Mark Checked';
+
+  @override
+  String get dialQuery => 'Dial Query';
+
+  @override
+  String get commandCopied => 'Command copied to clipboard!';
+
+  @override
+  String get copyAdbCommand => 'Copy ADB Command';
+
+  @override
+  String get clear => 'Clear';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get pureRed => 'Pure Red';
+
+  @override
+  String get pureGreen => 'Pure Green';
+
+  @override
+  String get pureBlue => 'Pure Blue';
+
+  @override
+  String get pureWhite => 'Pure White';
+
+  @override
+  String get pureBlack => 'Pure Black';
+
+  @override
+  String get pureYellow => 'Pure Yellow';
+
+  @override
+  String get pureCyan => 'Pure Cyan';
+
+  @override
+  String get pureMagenta => 'Pure Magenta';
+
+  @override
+  String get neutralGray50 => '50% Neutral Gray';
+
+  @override
+  String get darkGray25 => '25% Dark Gray';
+
+  @override
+  String get lightGray75 => '75% Light Gray';
+
+  @override
+  String get gridPattern => 'Alignment Grid Pattern';
+
+  @override
+  String get checkerboardPattern => 'Contrast Checkerboard';
+
+  @override
+  String get gradientPattern => 'RGB Dynamic Gradients';
+
+  @override
+  String get colorBarsPattern => 'SMPTE Color Bars';
+
+  @override
+  String get previous => 'Previous';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get pauseAutoCycle => 'Pause Auto-Cycle';
+
+  @override
+  String get startAutoCycle => 'Start Auto-Cycle';
+
+  @override
+  String get togglePatterns => 'Toggle Patterns';
+
+  @override
+  String get tapAnywhereToStop => 'Tap anywhere to stop';
+
+  @override
+  String get startPixelRefreshSession => 'Start Pixel Refresh Session';
+
+  @override
+  String get selectSessionDuration => 'Select Session Duration';
+
+  @override
+  String get minuteShort => 'min';
+
+  @override
+  String get recommendedUsage => 'Recommended Usage';
+
+  @override
+  String get screenFixTip1 =>
+      'Set screen brightness to 80-100% during the session.';
+
+  @override
+  String get screenFixTip2 =>
+      'Keep phone in cool room temperature to avoid excessive thermal buildup.';
+
+  @override
+  String get screenFixTip3 =>
+      '100% safe and compatible with all iPhone & Android screens.';
+
+  @override
+  String get averageNetworkPing => 'Average Network Ping';
+
+  @override
+  String get pingEndpoints => 'Ping Target Endpoints';
+
+  @override
+  String get testLatencyAgain => 'Test Latency Again';
+
+  @override
+  String get pingOffline => 'Offline';
+
+  @override
+  String get pingUltraFast => 'Ultra Fast (Gaming) ⚡';
+
+  @override
+  String get pingGood => 'Good & Stable';
+
+  @override
+  String get pingModerate => 'Moderate';
+
+  @override
+  String get pingHigh => 'High Latency';
+
+  @override
+  String get antiSpyShort => 'Anti-Spy Audit';
+
+  @override
+  String get callDivertsShort => 'Call Diverts';
+
+  @override
+  String get networkPingShort => 'Network Ping';
+
+  @override
+  String get dnsLatencyShort => 'DNS & Latency';
+
+  @override
+  String get multiTouchDiagTitle => 'Multi-Touch Diagnostic';
+
+  @override
+  String get multiTouchDiagDesc =>
+      'Test multi-finger touch responsiveness, pointer accuracy, and max simultaneous touch count.';
+
+  @override
+  String get dangerZoneDesc =>
+      'Review high-risk factory format, modem dump and reset codes safely.';
+
+  @override
+  String get deviceCodes => 'Device Codes';
+
+  @override
+  String get hardwareSpecs => 'Device Specs';
 }

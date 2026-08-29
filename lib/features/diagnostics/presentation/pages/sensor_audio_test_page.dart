@@ -4,6 +4,7 @@ import 'package:vibration/vibration.dart';
 import 'package:audioplayers/audioplayers.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/widgets/banner_ad_widget.dart';
+import '../../../../core/services/ad_service.dart';
 
 class SensorAudioTestPage extends StatefulWidget {
   const SensorAudioTestPage({super.key});
@@ -24,6 +25,8 @@ class _SensorAudioTestPageState extends State<SensorAudioTestPage> {
   }
 
   void _testVibration() async {
+    AdService.incrementActionAndShowInterstitial(context, threshold: 3);
+    final l10n = AppLocalizations.of(context)!;
     final hasVibrator = await Vibration.hasVibrator();
     if (hasVibrator == true) {
       setState(() => _isVibrating = true);
@@ -35,7 +38,7 @@ class _SensorAudioTestPageState extends State<SensorAudioTestPage> {
     } else {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Vibrator not supported or available on this device')),
+          SnackBar(content: Text(l10n.vibratorNotSupported)),
         );
       }
     }
@@ -48,9 +51,9 @@ class _SensorAudioTestPageState extends State<SensorAudioTestPage> {
       return;
     }
 
+    AdService.incrementActionAndShowInterstitial(context, threshold: 3);
     try {
       setState(() => _isPlayingAudio = true);
-      // Play high-frequency beep tone using online or generated URL
       await _audioPlayer.play(
         UrlSource('https://actions.google.com/sounds/v1/alarms/beep_short.ogg'),
       );
@@ -127,7 +130,7 @@ class _SensorAudioTestPageState extends State<SensorAudioTestPage> {
                               ),
                               const SizedBox(height: 4),
                               Text(
-                                'Test motor pulse and haptic engine',
+                                l10n.testMotorPulse,
                                 style: TextStyle(
                                   fontSize: 12,
                                   color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
@@ -136,6 +139,7 @@ class _SensorAudioTestPageState extends State<SensorAudioTestPage> {
                             ],
                           ),
                         ),
+                        const SizedBox(width: 8),
                         ElevatedButton(
                           style: ElevatedButton.styleFrom(
                             backgroundColor: _isVibrating ? AppColors.warning : AppColors.primary,
@@ -143,7 +147,7 @@ class _SensorAudioTestPageState extends State<SensorAudioTestPage> {
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                           ),
                           onPressed: _testVibration,
-                          child: Text(_isVibrating ? 'Testing...' : 'Test'),
+                          child: Text(_isVibrating ? l10n.testing : l10n.test),
                         ),
                       ],
                     ),
@@ -193,7 +197,7 @@ class _SensorAudioTestPageState extends State<SensorAudioTestPage> {
                               ),
                               const SizedBox(height: 4),
                               Text(
-                                'Test stereo sound & frequency',
+                                l10n.testStereoSound,
                                 style: TextStyle(
                                   fontSize: 12,
                                   color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
@@ -202,6 +206,7 @@ class _SensorAudioTestPageState extends State<SensorAudioTestPage> {
                             ],
                           ),
                         ),
+                        const SizedBox(width: 8),
                         ElevatedButton(
                           style: ElevatedButton.styleFrom(
                             backgroundColor: _isPlayingAudio ? AppColors.error : AppColors.success,
@@ -209,7 +214,7 @@ class _SensorAudioTestPageState extends State<SensorAudioTestPage> {
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                           ),
                           onPressed: _testAudioTone,
-                          child: Text(_isPlayingAudio ? 'Stop' : 'Play Tone'),
+                          child: Text(_isPlayingAudio ? l10n.stop : l10n.playTone),
                         ),
                       ],
                     ),
@@ -227,4 +232,3 @@ class _SensorAudioTestPageState extends State<SensorAudioTestPage> {
     );
   }
 }
-

@@ -410,10 +410,28 @@ abstract class AppLocalizations {
   /// **'Huawei / Honor'**
   String get brandHuawei;
 
+  /// No description provided for @brandOppo.
+  ///
+  /// In en, this message translates to:
+  /// **'Oppo'**
+  String get brandOppo;
+
+  /// No description provided for @brandVivo.
+  ///
+  /// In en, this message translates to:
+  /// **'Vivo'**
+  String get brandVivo;
+
+  /// No description provided for @brandRealme.
+  ///
+  /// In en, this message translates to:
+  /// **'Realme'**
+  String get brandRealme;
+
   /// No description provided for @brandBbk.
   ///
   /// In en, this message translates to:
-  /// **'Oppo / Realme / Vivo'**
+  /// **'OnePlus / BBK'**
   String get brandBbk;
 
   /// No description provided for @brandApple.
@@ -497,19 +515,19 @@ abstract class AppLocalizations {
   /// No description provided for @riskSafe.
   ///
   /// In en, this message translates to:
-  /// **'Safe (Read-only)'**
+  /// **'Safe'**
   String get riskSafe;
 
   /// No description provided for @riskMedium.
   ///
   /// In en, this message translates to:
-  /// **'Medium (Settings/Diagnostics)'**
+  /// **'Moderate'**
   String get riskMedium;
 
   /// No description provided for @riskCritical.
   ///
   /// In en, this message translates to:
-  /// **'Critical (Data Wipe/Firmware)'**
+  /// **'Critical Risk'**
   String get riskCritical;
 
   /// No description provided for @callCode.
@@ -871,6 +889,402 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'My Phone Codes'**
   String get myPhoneCodes;
+
+  /// No description provided for @coresCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} Cores'**
+  String coresCount(int count);
+
+  /// No description provided for @percentLost.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% lost'**
+  String percentLost(String percent);
+
+  /// No description provided for @inputTelemetryValues.
+  ///
+  /// In en, this message translates to:
+  /// **'Input Telemetry Values'**
+  String get inputTelemetryValues;
+
+  /// No description provided for @vibratorNotSupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibrator not supported or available on this device'**
+  String get vibratorNotSupported;
+
+  /// No description provided for @testMotorPulse.
+  ///
+  /// In en, this message translates to:
+  /// **'Test motor pulse and haptic engine'**
+  String get testMotorPulse;
+
+  /// No description provided for @test.
+  ///
+  /// In en, this message translates to:
+  /// **'Test'**
+  String get test;
+
+  /// No description provided for @testing.
+  ///
+  /// In en, this message translates to:
+  /// **'Testing...'**
+  String get testing;
+
+  /// No description provided for @testStereoSound.
+  ///
+  /// In en, this message translates to:
+  /// **'Test stereo sound & frequency'**
+  String get testStereoSound;
+
+  /// No description provided for @playTone.
+  ///
+  /// In en, this message translates to:
+  /// **'Play Tone'**
+  String get playTone;
+
+  /// No description provided for @stop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get stop;
+
+  /// No description provided for @touchScreenPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Touch screen with multiple fingers'**
+  String get touchScreenPrompt;
+
+  /// No description provided for @resetMaxCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Max Count'**
+  String get resetMaxCount;
+
+  /// No description provided for @activeFingers.
+  ///
+  /// In en, this message translates to:
+  /// **'Active Fingers'**
+  String get activeFingers;
+
+  /// No description provided for @maxDetected.
+  ///
+  /// In en, this message translates to:
+  /// **'Max Detected'**
+  String get maxDetected;
+
+  /// No description provided for @securitySweepCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Security sweep completed! Use ##002# if any unauthorized divert is found.'**
+  String get securitySweepCompleted;
+
+  /// No description provided for @markChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark Checked'**
+  String get markChecked;
+
+  /// No description provided for @dialQuery.
+  ///
+  /// In en, this message translates to:
+  /// **'Dial Query'**
+  String get dialQuery;
+
+  /// No description provided for @commandCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Command copied to clipboard!'**
+  String get commandCopied;
+
+  /// No description provided for @copyAdbCommand.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy ADB Command'**
+  String get copyAdbCommand;
+
+  /// No description provided for @clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clear;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @pureRed.
+  ///
+  /// In en, this message translates to:
+  /// **'Pure Red'**
+  String get pureRed;
+
+  /// No description provided for @pureGreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Pure Green'**
+  String get pureGreen;
+
+  /// No description provided for @pureBlue.
+  ///
+  /// In en, this message translates to:
+  /// **'Pure Blue'**
+  String get pureBlue;
+
+  /// No description provided for @pureWhite.
+  ///
+  /// In en, this message translates to:
+  /// **'Pure White'**
+  String get pureWhite;
+
+  /// No description provided for @pureBlack.
+  ///
+  /// In en, this message translates to:
+  /// **'Pure Black'**
+  String get pureBlack;
+
+  /// No description provided for @pureYellow.
+  ///
+  /// In en, this message translates to:
+  /// **'Pure Yellow'**
+  String get pureYellow;
+
+  /// No description provided for @pureCyan.
+  ///
+  /// In en, this message translates to:
+  /// **'Pure Cyan'**
+  String get pureCyan;
+
+  /// No description provided for @pureMagenta.
+  ///
+  /// In en, this message translates to:
+  /// **'Pure Magenta'**
+  String get pureMagenta;
+
+  /// No description provided for @neutralGray50.
+  ///
+  /// In en, this message translates to:
+  /// **'50% Neutral Gray'**
+  String get neutralGray50;
+
+  /// No description provided for @darkGray25.
+  ///
+  /// In en, this message translates to:
+  /// **'25% Dark Gray'**
+  String get darkGray25;
+
+  /// No description provided for @lightGray75.
+  ///
+  /// In en, this message translates to:
+  /// **'75% Light Gray'**
+  String get lightGray75;
+
+  /// No description provided for @gridPattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Alignment Grid Pattern'**
+  String get gridPattern;
+
+  /// No description provided for @checkerboardPattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Contrast Checkerboard'**
+  String get checkerboardPattern;
+
+  /// No description provided for @gradientPattern.
+  ///
+  /// In en, this message translates to:
+  /// **'RGB Dynamic Gradients'**
+  String get gradientPattern;
+
+  /// No description provided for @colorBarsPattern.
+  ///
+  /// In en, this message translates to:
+  /// **'SMPTE Color Bars'**
+  String get colorBarsPattern;
+
+  /// No description provided for @previous.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get previous;
+
+  /// No description provided for @next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get next;
+
+  /// No description provided for @pauseAutoCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause Auto-Cycle'**
+  String get pauseAutoCycle;
+
+  /// No description provided for @startAutoCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Auto-Cycle'**
+  String get startAutoCycle;
+
+  /// No description provided for @togglePatterns.
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle Patterns'**
+  String get togglePatterns;
+
+  /// No description provided for @tapAnywhereToStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap anywhere to stop'**
+  String get tapAnywhereToStop;
+
+  /// No description provided for @startPixelRefreshSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Pixel Refresh Session'**
+  String get startPixelRefreshSession;
+
+  /// No description provided for @selectSessionDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Session Duration'**
+  String get selectSessionDuration;
+
+  /// No description provided for @minuteShort.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get minuteShort;
+
+  /// No description provided for @recommendedUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended Usage'**
+  String get recommendedUsage;
+
+  /// No description provided for @screenFixTip1.
+  ///
+  /// In en, this message translates to:
+  /// **'Set screen brightness to 80-100% during the session.'**
+  String get screenFixTip1;
+
+  /// No description provided for @screenFixTip2.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep phone in cool room temperature to avoid excessive thermal buildup.'**
+  String get screenFixTip2;
+
+  /// No description provided for @screenFixTip3.
+  ///
+  /// In en, this message translates to:
+  /// **'100% safe and compatible with all iPhone & Android screens.'**
+  String get screenFixTip3;
+
+  /// No description provided for @averageNetworkPing.
+  ///
+  /// In en, this message translates to:
+  /// **'Average Network Ping'**
+  String get averageNetworkPing;
+
+  /// No description provided for @pingEndpoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Ping Target Endpoints'**
+  String get pingEndpoints;
+
+  /// No description provided for @testLatencyAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Test Latency Again'**
+  String get testLatencyAgain;
+
+  /// No description provided for @pingOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get pingOffline;
+
+  /// No description provided for @pingUltraFast.
+  ///
+  /// In en, this message translates to:
+  /// **'Ultra Fast (Gaming) ⚡'**
+  String get pingUltraFast;
+
+  /// No description provided for @pingGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good & Stable'**
+  String get pingGood;
+
+  /// No description provided for @pingModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate'**
+  String get pingModerate;
+
+  /// No description provided for @pingHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High Latency'**
+  String get pingHigh;
+
+  /// No description provided for @antiSpyShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Anti-Spy Audit'**
+  String get antiSpyShort;
+
+  /// No description provided for @callDivertsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Call Diverts'**
+  String get callDivertsShort;
+
+  /// No description provided for @networkPingShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Network Ping'**
+  String get networkPingShort;
+
+  /// No description provided for @dnsLatencyShort.
+  ///
+  /// In en, this message translates to:
+  /// **'DNS & Latency'**
+  String get dnsLatencyShort;
+
+  /// No description provided for @multiTouchDiagTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Multi-Touch Diagnostic'**
+  String get multiTouchDiagTitle;
+
+  /// No description provided for @multiTouchDiagDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Test multi-finger touch responsiveness, pointer accuracy, and max simultaneous touch count.'**
+  String get multiTouchDiagDesc;
+
+  /// No description provided for @dangerZoneDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Review high-risk factory format, modem dump and reset codes safely.'**
+  String get dangerZoneDesc;
+
+  /// No description provided for @deviceCodes.
+  ///
+  /// In en, this message translates to:
+  /// **'Device Codes'**
+  String get deviceCodes;
+
+  /// No description provided for @hardwareSpecs.
+  ///
+  /// In en, this message translates to:
+  /// **'Device Specs'**
+  String get hardwareSpecs;
 }
 
 class _AppLocalizationsDelegate

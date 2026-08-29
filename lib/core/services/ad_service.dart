@@ -77,21 +77,26 @@ class AdService {
     if (_useAdMob) {
       final completer = Completer<void>();
       // 3. Request UMP Consent for GDPR Compliance
-      final params = ConsentRequestParameters();
+      final params = ConsentRequestParameters(
+        tagForUnderAgeOfConsent: AdConfig.tagForChildDirectedTreatment,
+      );
       ConsentInformation.instance.requestConsentInfoUpdate(
         params,
-        () {
-          _loadAndShowConsentForm(completer);
+        () async {
+          ConsentForm.loadAndShowConsentFormIfRequired((FormError? formError) async {
+            if (formError != null) {
+              debugPrint('Consent form error: ${formError.message}');
+            }
+            await _initializeMobileAds();
+            if (!completer.isCompleted) completer.complete();
+          });
         },
         (FormError error) async {
           debugPrint(
             'Consent request update failed: ${error.message}. Initializing anyway.',
           );
-          final canShow = await ConsentInformation.instance.canRequestAds();
-          if (canShow) {
-            await _initializeMobileAds();
-          }
-          completer.complete();
+          await _initializeMobileAds();
+          if (!completer.isCompleted) completer.complete();
         },
       );
       await completer.future;
@@ -107,33 +112,6 @@ class AdService {
     }
 
     _initialized = true;
-  }
-
-  static void _loadAndShowConsentForm(Completer<void> completer) {
-    ConsentForm.loadConsentForm((ConsentForm consentForm) async {
-      final status = await ConsentInformation.instance.getConsentStatus();
-      if (status == ConsentStatus.required) {
-        consentForm.show((FormError? formError) {
-          if (formError != null) {
-            debugPrint('Consent form error: ${formError.message}');
-          }
-          _loadAndShowConsentForm(completer);
-        });
-      } else {
-        final canShow = await ConsentInformation.instance.canRequestAds();
-        if (canShow) {
-          await _initializeMobileAds();
-        }
-        completer.complete();
-      }
-    }, (FormError formError) async {
-      debugPrint('Consent form load failed: ${formError.message}');
-      final canShow = await ConsentInformation.instance.canRequestAds();
-      if (canShow) {
-        await _initializeMobileAds();
-      }
-      completer.complete();
-    });
   }
 
   /// Check if privacy settings form options are required for the user
@@ -208,11 +186,13 @@ class AdService {
       case 'MA':
         return MaxAdContentRating.ma;
       default:
-        return '';
+        return MaxAdContentRating.ma;
     }
   }
 
   // ── AdMob Interstitial ──
+  static DateTime? _lastInterstitialShowTime;
+
   static void _loadAdMobInterstitial() async {
     if (await isPremiumUser()) return;
     if (_isInterstitialLoading || _admobInterstitial != null) return;
@@ -226,6 +206,8 @@ class AdService {
           _admobInterstitial = ad;
           _isInterstitialLoading = false;
           _interstitialRetryDelay = 2;
+          final source = ad.responseInfo?.loadedAdapterResponseInfo?.adSourceName ?? 'AdMob Direct';
+          debugPrint('AdMob Interstitial loaded successfully via [$source]');
         },
         onAdFailedToLoad: (error) {
           _isInterstitialLoading = false;
@@ -417,6 +399,14 @@ class AdService {
       return;
     }
 
+    if (_lastInterstitialShowTime != null) {
+      final elapsed = DateTime.now().difference(_lastInterstitialShowTime!);
+      if (elapsed.inSeconds < 15) {
+        if (onClosed != null) onClosed();
+        return;
+      }
+    }
+
     if (_useAdMob) {
       if (_admobInterstitial != null) {
         _isAdShowing = true;
@@ -426,6 +416,7 @@ class AdService {
             ad.dispose();
             _admobInterstitial = null;
             _isAdShowing = false;
+            _lastInterstitialShowTime = DateTime.now();
             _loadAdMobInterstitial();
             if (onClosed != null) onClosed();
           },
@@ -449,6 +440,7 @@ class AdService {
         final adToShow = _hmsInterstitial!;
         adToShow.show();
         _isAdShowing = false;
+        _lastInterstitialShowTime = DateTime.now();
         _hmsInterstitial = null;
         _loadHMSInterstitial();
         if (onClosed != null) onClosed();

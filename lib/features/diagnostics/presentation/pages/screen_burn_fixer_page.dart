@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:secret_codes_device_info/l10n/generated/app_localizations.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/widgets/banner_ad_widget.dart';
+import '../../../../core/services/ad_service.dart';
 
 class ScreenBurnFixerPage extends StatefulWidget {
   const ScreenBurnFixerPage({super.key});
@@ -82,6 +84,102 @@ class _ScreenBurnFixerPageState extends State<ScreenBurnFixerPage> {
     }
   }
 
+  void _handleStartSession() async {
+    // 1m and 5m sessions are standard free sessions
+    if (_selectedMinutes <= 5) {
+      _startFixer();
+      return;
+    }
+
+    // Check if premium
+    final isPremium = await AdService.isPremiumUser();
+    if (isPremium) {
+      _startFixer();
+      return;
+    }
+
+    _showDeepRepairRewardPrompt();
+  }
+
+  void _showDeepRepairRewardPrompt() {
+    final l10n = AppLocalizations.of(context)!;
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        title: Row(
+          children: [
+            const Icon(Icons.auto_fix_high_rounded, color: AppColors.accent, size: 26),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                isArabic ? 'فتح جلسة المعالجة العميقة' : 'Unlock Deep Repair Session',
+                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              ),
+            ),
+          ],
+        ),
+        content: Text(
+          isArabic
+              ? 'جلسة المعالجة الممتدة ($_selectedMinutes دقيقة) تقوم بتنشيط ملايين البيكسلات لمعالجة التطبيع بدقة. هل ترغب في مشاهدة فيديو قصير لبدء الجلسة مجاناً؟'
+              : 'The extended session ($_selectedMinutes min) exercises millions of subpixels to cure ghosting. Would you like to watch a short video to start this session for free?',
+          style: const TextStyle(fontSize: 13, height: 1.5),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(l10n.cancel),
+          ),
+          ElevatedButton.icon(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.accent,
+              foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            ),
+            onPressed: () {
+              Navigator.pop(ctx);
+              _launchRewardedForDeepSession();
+            },
+            icon: const Icon(Icons.play_circle_fill_rounded, size: 18),
+            label: Text(
+              isArabic ? 'مشاهدة وبدء الجلسة' : 'Watch & Start Session',
+              style: const TextStyle(fontWeight: FontWeight.bold),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _launchRewardedForDeepSession() {
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+
+    AdService.showRewarded(
+      onReward: () {
+        if (mounted) {
+          _startFixer();
+        }
+      },
+      onFailed: () {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                isArabic
+                    ? 'تعذر تحميل إعلان المكافأة حالياً، جاري بدء الجلسة مباشرة.'
+                    : 'Reward video unavailable, starting session directly.',
+              ),
+              behavior: SnackBarBehavior.floating,
+            ),
+          );
+          _startFixer();
+        }
+      },
+    );
+  }
+
   String _formatTime(int totalSecs) {
     final mins = totalSecs ~/ 60;
     final secs = totalSecs % 60;
@@ -90,6 +188,7 @@ class _ScreenBurnFixerPageState extends State<ScreenBurnFixerPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final isArabic = Localizations.localeOf(context).languageCode == 'ar';
 
@@ -119,7 +218,7 @@ class _ScreenBurnFixerPageState extends State<ScreenBurnFixerPage> {
                       border: Border.all(color: Colors.white24),
                     ),
                     child: Text(
-                      '${_formatTime(_remainingSeconds)} • ${isArabic ? "المس الشاشة في أي مكان للإيقاف" : "Tap anywhere to stop"}',
+                      '${_formatTime(_remainingSeconds)} • ${l10n.tapAnywhereToStop}',
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 13,
@@ -138,7 +237,7 @@ class _ScreenBurnFixerPageState extends State<ScreenBurnFixerPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          isArabic ? 'إنعاش الشاشة ومعالجة البيكسلات' : 'Screen Burn-in & Pixel Restorer',
+          l10n.screenBurnFixerTitle,
           style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 17),
         ),
       ),
@@ -207,9 +306,7 @@ class _ScreenBurnFixerPageState extends State<ScreenBurnFixerPage> {
                         ),
                         const SizedBox(height: 14),
                         Text(
-                          isArabic
-                              ? 'تقوم هذه الأداة بتمرير ومضات سريعة من الألوان الطيفية الأساسية (RGB) والتباين العالي لتحفيز وإعادة تنشيط بلورات البيكسلات العالقة (Stuck Pixels) والتخفيف من تطبيع الشاشة الناتج عن ثبات الأيقونات.'
-                              : 'This utility cycles high-contrast primary RGB spectrum frequencies rapidly across the display panel to wake stuck subpixels and mitigate image ghosting / burn-in on OLED, AMOLED, and IPS displays.',
+                          l10n.screenBurnFixerDesc,
                           style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.85),
                             fontSize: 13,
@@ -223,7 +320,7 @@ class _ScreenBurnFixerPageState extends State<ScreenBurnFixerPage> {
 
                   // Duration selection
                   Text(
-                    isArabic ? 'حدد مدة جلسة الإنعاش' : 'Select Session Duration',
+                    l10n.selectSessionDuration,
                     style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.bold,
@@ -274,7 +371,7 @@ class _ScreenBurnFixerPageState extends State<ScreenBurnFixerPage> {
                                   ),
                                   const SizedBox(height: 2),
                                   Text(
-                                    isArabic ? 'دقيقة' : 'min',
+                                    l10n.minuteShort,
                                     style: TextStyle(
                                       fontSize: 11,
                                       color: isSelected
@@ -310,24 +407,24 @@ class _ScreenBurnFixerPageState extends State<ScreenBurnFixerPage> {
                             const Icon(Icons.info_outline_rounded, color: AppColors.primary, size: 20),
                             const SizedBox(width: 8),
                             Text(
-                              isArabic ? 'إرشادات لأفضل نتيجة' : 'Recommended Usage',
+                              l10n.recommendedUsage,
                               style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
                             ),
                           ],
                         ),
                         const SizedBox(height: 10),
                         _buildBullet(
-                          isArabic ? 'ارفع سطوع الشاشة إلى 80-100% أثناء تشغيل الأداة.' : 'Set screen brightness to 80-100% during the session.',
+                          l10n.screenFixTip1,
                           isDark,
                         ),
                         const SizedBox(height: 6),
                         _buildBullet(
-                          isArabic ? 'اترك الهاتف في بيئة معتدلة وتجنب الشحن السريع أثناء الفحص لمنع الحرارة.' : 'Keep phone in cool room temperature to avoid excessive thermal buildup.',
+                          l10n.screenFixTip2,
                           isDark,
                         ),
                         const SizedBox(height: 6),
                         _buildBullet(
-                          isArabic ? 'متوافق وآمن 100% مع جميع شاشات آيفون وأندرويد.' : '100% safe and compatible with all iPhone & Android screens.',
+                          l10n.screenFixTip3,
                           isDark,
                         ),
                       ],
@@ -344,12 +441,19 @@ class _ScreenBurnFixerPageState extends State<ScreenBurnFixerPage> {
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                       elevation: 4,
                     ),
-                    icon: const Icon(Icons.play_arrow_rounded, size: 26),
+                    icon: Icon(
+                      _selectedMinutes > 5 ? Icons.card_giftcard_rounded : Icons.play_arrow_rounded,
+                      size: 24,
+                    ),
                     label: Text(
-                      isArabic ? 'بدء جلسة الإنعاش الآن' : 'Start Pixel Refresh Session',
+                      _selectedMinutes > 5
+                          ? (isArabic
+                              ? 'بدء المعالجة العميقة ($_selectedMinutes دقيقة) 🎁'
+                              : 'Start Deep Repair Session ($_selectedMinutes min) 🎁')
+                          : l10n.startPixelRefreshSession,
                       style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
                     ),
-                    onPressed: _startFixer,
+                    onPressed: _handleStartSession,
                   ),
                   const SizedBox(height: 20),
                 ],

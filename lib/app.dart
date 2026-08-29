@@ -17,6 +17,10 @@ import 'features/diagnostics/presentation/pages/screen_test_page.dart';
 import 'features/diagnostics/presentation/pages/multi_touch_test_page.dart';
 import 'features/diagnostics/presentation/pages/sensor_audio_test_page.dart';
 import 'features/diagnostics/presentation/pages/danger_zone_page.dart';
+import 'features/diagnostics/presentation/pages/anti_spy_audit_page.dart';
+import 'features/diagnostics/presentation/pages/screen_burn_fixer_page.dart';
+import 'features/diagnostics/presentation/pages/network_ping_page.dart';
+import 'features/diagnostics/presentation/pages/system_shortcuts_page.dart';
 import 'features/settings/presentation/pages/settings_page.dart';
 import 'features/settings/presentation/providers/settings_provider.dart';
 
@@ -69,6 +73,22 @@ final _router = GoRouter(
     GoRoute(
       path: AppRoutes.dangerZone,
       builder: (context, state) => const DangerZonePage(),
+    ),
+    GoRoute(
+      path: AppRoutes.antiSpy,
+      builder: (context, state) => const AntiSpyAuditPage(),
+    ),
+    GoRoute(
+      path: AppRoutes.screenFixer,
+      builder: (context, state) => const ScreenBurnFixerPage(),
+    ),
+    GoRoute(
+      path: AppRoutes.networkPing,
+      builder: (context, state) => const NetworkPingPage(),
+    ),
+    GoRoute(
+      path: AppRoutes.systemShortcuts,
+      builder: (context, state) => const SystemShortcutsPage(),
     ),
     GoRoute(
       path: AppRoutes.settings,

@@ -147,5 +147,20 @@
   "pressBackAgainToExit": "اضغط مرة أخرى للخروج من التطبيق",
   "shareSubject": "تطبيق أكواد الهواتف ومعلومات الجهاز",
   "shareText": "اكتشف الأكواد السرية، أدوات التشخيص الذكية، ومواصفات العتاد الحية لهواتف أندرويد وآيفون وهواوي: https://play.google.com/store/apps/details?id=com.roidnet.secretcodes.deviceinfo",
-  "iqraAcademy": "أكاديمية اقرأ"
+  "iqraAcademy": "أكاديمية اقرأ",
+  "antiSpyAuditTitle": "فاحص أمان المكالمات والتجسس",
+  "antiSpyAuditDesc": "فحص سجلات تحويل المكالمات والرسائل والبيانات على شريحتك وإلغاء أي تحويلات غير مصرح بها.",
+  "screenBurnFixerTitle": "إنعاش الشاشة ومعالجة البيكسلات",
+  "screenBurnFixerDesc": "معالجة تطبيع شاشات OLED و LCD وتنشيط البيكسلات العالقة عبر ترددات لونية وضوضاء بصرية سريعة.",
+  "networkPingTitle": "فاحص سرعة الاستجابة والشبكة (Ping)",
+  "networkPingDesc": "قياس زمن الاستجابة الفوري (Ping) وخوادم DNS العالمية (Cloudflare / Google) وسيرفرات الألعاب.",
+  "systemShortcutsTitle": "الإعدادات المخفية وأسرار النظام",
+  "systemShortcutsDesc": "مشغل فوري للقوائم الخفية، خيارات المطورين، وأقوى حيل وأوامر النظام بدون روت لأندرويد وآيفون.",
+  "cancelAllDiverts": "إلغاء جميع التحويلات فوراً (##002#)",
+  "runSweep": "بدء الفحص الشامل",
+  "startRestoration": "بدء عملية الإنعاش",
+  "stopRestoration": "إيقاف الإنعاش",
+  "pingNow": "قياس سرعة الاتصال الآن",
+  "androidSpecific": "ميزة أندرويد",
+  "iosSpecific": "ميزة آيفون"
 }

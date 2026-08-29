@@ -147,5 +147,20 @@
   "pressBackAgainToExit": "Press back again to exit",
   "shareSubject": "Secret Codes & Phone Diagnostics App",
   "shareText": "Explore secret codes, diagnostic tools, and live hardware details for Android, iPhone, and Huawei phones: https://play.google.com/store/apps/details?id=com.roidnet.secretcodes.deviceinfo",
-  "iqraAcademy": "Iqra Academy"
+  "iqraAcademy": "Iqra Academy",
+  "antiSpyAuditTitle": "Anti-Spy & Call Security Audit",
+  "antiSpyAuditDesc": "Check active call, SMS, and data forwarding numbers on your SIM and cancel unauthorized redirects.",
+  "screenBurnFixerTitle": "Screen Burn-in & Pixel Restorer",
+  "screenBurnFixerDesc": "High-frequency RGB and dynamic noise cycling to revitalize stuck pixels and alleviate OLED/LCD burn-in.",
+  "networkPingTitle": "Gaming & DNS Latency Ping",
+  "networkPingDesc": "Real-time latency and packet jitter testing for Cloudflare, Google DNS, and gaming servers.",
+  "systemShortcutsTitle": "Hidden Settings & Power Hacks",
+  "systemShortcutsDesc": "Direct shortcuts to hidden OS menus, developer tools, and platform power hacks for Android and iOS.",
+  "cancelAllDiverts": "Cancel All Forwardings (##002#)",
+  "runSweep": "Run Security Sweep",
+  "startRestoration": "Start Pixel Refresh",
+  "stopRestoration": "Stop Refresh",
+  "pingNow": "Test Ping Latency",
+  "androidSpecific": "Android Feature",
+  "iosSpecific": "iOS Feature"
 }

@@ -362,4 +362,53 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get iqraAcademy => 'Iqra Academy';
+
+  @override
+  String get antiSpyAuditTitle => 'Anti-Spy & Call Security Audit';
+
+  @override
+  String get antiSpyAuditDesc =>
+      'Check active call, SMS, and data forwarding numbers on your SIM and cancel unauthorized redirects.';
+
+  @override
+  String get screenBurnFixerTitle => 'Screen Burn-in & Pixel Restorer';
+
+  @override
+  String get screenBurnFixerDesc =>
+      'High-frequency RGB and dynamic noise cycling to revitalize stuck pixels and alleviate OLED/LCD burn-in.';
+
+  @override
+  String get networkPingTitle => 'Gaming & DNS Latency Ping';
+
+  @override
+  String get networkPingDesc =>
+      'Real-time latency and packet jitter testing for Cloudflare, Google DNS, and gaming servers.';
+
+  @override
+  String get systemShortcutsTitle => 'Hidden Settings & Power Hacks';
+
+  @override
+  String get systemShortcutsDesc =>
+      'Direct shortcuts to hidden OS menus, developer tools, and platform power hacks for Android and iOS.';
+
+  @override
+  String get cancelAllDiverts => 'Cancel All Forwardings (##002#)';
+
+  @override
+  String get runSweep => 'Run Security Sweep';
+
+  @override
+  String get startRestoration => 'Start Pixel Refresh';
+
+  @override
+  String get stopRestoration => 'Stop Refresh';
+
+  @override
+  String get pingNow => 'Test Ping Latency';
+
+  @override
+  String get androidSpecific => 'Android Feature';
+
+  @override
+  String get iosSpecific => 'iOS Feature';
 }

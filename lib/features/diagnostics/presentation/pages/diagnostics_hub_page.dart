@@ -15,11 +15,44 @@ class DiagnosticsHubPage extends StatelessWidget {
 
     final tools = [
       {
+        'title': l10n.antiSpyAuditTitle,
+        'desc': l10n.antiSpyAuditDesc,
+        'icon': Icons.shield_rounded,
+        'color': AppColors.primary,
+        'route': AppRoutes.antiSpy,
+        'badge': 'NEW',
+      },
+      {
+        'title': l10n.screenBurnFixerTitle,
+        'desc': l10n.screenBurnFixerDesc,
+        'icon': Icons.auto_fix_high_rounded,
+        'color': AppColors.accent,
+        'route': AppRoutes.screenFixer,
+        'badge': 'OLED/LCD',
+      },
+      {
+        'title': l10n.networkPingTitle,
+        'desc': l10n.networkPingDesc,
+        'icon': Icons.speed_rounded,
+        'color': Colors.teal,
+        'route': AppRoutes.networkPing,
+        'badge': 'DNS/Ping',
+      },
+      {
+        'title': l10n.systemShortcutsTitle,
+        'desc': l10n.systemShortcutsDesc,
+        'icon': Icons.tune_rounded,
+        'color': const Color(0xFF8B5CF6),
+        'route': AppRoutes.systemShortcuts,
+        'badge': 'HACKS',
+      },
+      {
         'title': l10n.screenTestTitle,
-        'desc': 'Solid RGB colors, dead pixel checker, crosshatch alignment, and dynamic gradients.',
+        'desc': l10n.screenTestDesc,
         'icon': Icons.palette_rounded,
         'color': AppColors.accent,
         'route': AppRoutes.screenTest,
+        'badge': null,
       },
       {
         'title': 'Multi-Touch Diagnostic',
@@ -27,6 +60,7 @@ class DiagnosticsHubPage extends StatelessWidget {
         'icon': Icons.touch_app_rounded,
         'color': const Color(0xFF6366F1),
         'route': AppRoutes.multiTouchTest,
+        'badge': null,
       },
       {
         'title': l10n.batteryCalculatorTitle,
@@ -34,13 +68,15 @@ class DiagnosticsHubPage extends StatelessWidget {
         'icon': Icons.battery_charging_full_rounded,
         'color': AppColors.success,
         'route': AppRoutes.batteryCalculator,
+        'badge': null,
       },
       {
         'title': l10n.hardwareTestTitle,
-        'desc': 'Test vibration pulse patterns, haptic feedback, and audio speaker frequencies.',
-        'icon': Icons.tune_rounded,
+        'desc': l10n.hardwareTestDesc,
+        'icon': Icons.speaker_phone_rounded,
         'color': AppColors.secondary,
         'route': AppRoutes.hardwareTest,
+        'badge': null,
       },
       {
         'title': l10n.catDestructive,
@@ -48,6 +84,7 @@ class DiagnosticsHubPage extends StatelessWidget {
         'icon': Icons.warning_amber_rounded,
         'color': AppColors.error,
         'route': AppRoutes.dangerZone,
+        'badge': 'CRITICAL',
       },
     ];
 
@@ -71,6 +108,7 @@ class DiagnosticsHubPage extends StatelessWidget {
                 itemBuilder: (context, index) {
                   final tool = tools[index];
                   final color = tool['color'] as Color;
+                  final badge = tool['badge'] as String?;
 
                   return Material(
                     color: Colors.transparent,
@@ -78,7 +116,7 @@ class DiagnosticsHubPage extends StatelessWidget {
                       borderRadius: BorderRadius.circular(18),
                       onTap: () => context.push(tool['route'] as String),
                       child: Container(
-                        padding: const EdgeInsets.all(18),
+                        padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
                           color: isDark ? AppColors.surfaceDark : Colors.white,
                           borderRadius: BorderRadius.circular(18),
@@ -113,13 +151,38 @@ class DiagnosticsHubPage extends StatelessWidget {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(
-                                    tool['title'] as String,
-                                    style: TextStyle(
-                                      fontSize: 15,
-                                      fontWeight: FontWeight.bold,
-                                      color: isDark ? Colors.white : Colors.black87,
-                                    ),
+                                  Row(
+                                    children: [
+                                      Expanded(
+                                        child: Text(
+                                          tool['title'] as String,
+                                          style: TextStyle(
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.bold,
+                                            color: isDark ? Colors.white : Colors.black87,
+                                          ),
+                                        ),
+                                      ),
+                                      if (badge != null) ...[
+                                        const SizedBox(width: 8),
+                                        Container(
+                                          padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                                          decoration: BoxDecoration(
+                                            color: color.withValues(alpha: isDark ? 0.25 : 0.15),
+                                            borderRadius: BorderRadius.circular(6),
+                                            border: Border.all(color: color.withValues(alpha: 0.4)),
+                                          ),
+                                          child: Text(
+                                            badge,
+                                            style: TextStyle(
+                                              fontSize: 10,
+                                              fontWeight: FontWeight.bold,
+                                              color: color,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ],
                                   ),
                                   const SizedBox(height: 4),
                                   Text(
@@ -133,6 +196,7 @@ class DiagnosticsHubPage extends StatelessWidget {
                                 ],
                               ),
                             ),
+                            const SizedBox(width: 8),
                             const Icon(Icons.chevron_right_rounded, color: Colors.grey, size: 22),
                           ],
                         ),

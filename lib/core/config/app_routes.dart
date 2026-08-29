@@ -10,5 +10,9 @@ class AppRoutes {
   static const String multiTouchTest = '/multi-touch-test';
   static const String hardwareTest = '/hardware-test';
   static const String dangerZone = '/danger-zone';
+  static const String antiSpy = '/anti-spy';
+  static const String screenFixer = '/screen-fixer';
+  static const String networkPing = '/network-ping';
+  static const String systemShortcuts = '/system-shortcuts';
   static const String settings = '/settings';
 }

@@ -363,4 +363,53 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get iqraAcademy => 'أكاديمية اقرأ';
+
+  @override
+  String get antiSpyAuditTitle => 'فاحص أمان المكالمات والتجسس';
+
+  @override
+  String get antiSpyAuditDesc =>
+      'فحص سجلات تحويل المكالمات والرسائل والبيانات على شريحتك وإلغاء أي تحويلات غير مصرح بها.';
+
+  @override
+  String get screenBurnFixerTitle => 'إنعاش الشاشة ومعالجة البيكسلات';
+
+  @override
+  String get screenBurnFixerDesc =>
+      'معالجة تطبيع شاشات OLED و LCD وتنشيط البيكسلات العالقة عبر ترددات لونية وضوضاء بصرية سريعة.';
+
+  @override
+  String get networkPingTitle => 'فاحص سرعة الاستجابة والشبكة (Ping)';
+
+  @override
+  String get networkPingDesc =>
+      'قياس زمن الاستجابة الفوري (Ping) وخوادم DNS العالمية (Cloudflare / Google) وسيرفرات الألعاب.';
+
+  @override
+  String get systemShortcutsTitle => 'الإعدادات المخفية وأسرار النظام';
+
+  @override
+  String get systemShortcutsDesc =>
+      'مشغل فوري للقوائم الخفية، خيارات المطورين، وأقوى حيل وأوامر النظام بدون روت لأندرويد وآيفون.';
+
+  @override
+  String get cancelAllDiverts => 'إلغاء جميع التحويلات فوراً (##002#)';
+
+  @override
+  String get runSweep => 'بدء الفحص الشامل';
+
+  @override
+  String get startRestoration => 'بدء عملية الإنعاش';
+
+  @override
+  String get stopRestoration => 'إيقاف الإنعاش';
+
+  @override
+  String get pingNow => 'قياس سرعة الاتصال الآن';
+
+  @override
+  String get androidSpecific => 'ميزة أندرويد';
+
+  @override
+  String get iosSpecific => 'ميزة آيفون';
 }

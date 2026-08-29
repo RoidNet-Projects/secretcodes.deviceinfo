@@ -757,6 +757,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Iqra Academy'**
   String get iqraAcademy;
+
+  /// No description provided for @antiSpyAuditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Anti-Spy & Call Security Audit'**
+  String get antiSpyAuditTitle;
+
+  /// No description provided for @antiSpyAuditDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Check active call, SMS, and data forwarding numbers on your SIM and cancel unauthorized redirects.'**
+  String get antiSpyAuditDesc;
+
+  /// No description provided for @screenBurnFixerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Screen Burn-in & Pixel Restorer'**
+  String get screenBurnFixerTitle;
+
+  /// No description provided for @screenBurnFixerDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'High-frequency RGB and dynamic noise cycling to revitalize stuck pixels and alleviate OLED/LCD burn-in.'**
+  String get screenBurnFixerDesc;
+
+  /// No description provided for @networkPingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Gaming & DNS Latency Ping'**
+  String get networkPingTitle;
+
+  /// No description provided for @networkPingDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Real-time latency and packet jitter testing for Cloudflare, Google DNS, and gaming servers.'**
+  String get networkPingDesc;
+
+  /// No description provided for @systemShortcutsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden Settings & Power Hacks'**
+  String get systemShortcutsTitle;
+
+  /// No description provided for @systemShortcutsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct shortcuts to hidden OS menus, developer tools, and platform power hacks for Android and iOS.'**
+  String get systemShortcutsDesc;
+
+  /// No description provided for @cancelAllDiverts.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel All Forwardings (##002#)'**
+  String get cancelAllDiverts;
+
+  /// No description provided for @runSweep.
+  ///
+  /// In en, this message translates to:
+  /// **'Run Security Sweep'**
+  String get runSweep;
+
+  /// No description provided for @startRestoration.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Pixel Refresh'**
+  String get startRestoration;
+
+  /// No description provided for @stopRestoration.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop Refresh'**
+  String get stopRestoration;
+
+  /// No description provided for @pingNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Test Ping Latency'**
+  String get pingNow;
+
+  /// No description provided for @androidSpecific.
+  ///
+  /// In en, this message translates to:
+  /// **'Android Feature'**
+  String get androidSpecific;
+
+  /// No description provided for @iosSpecific.
+  ///
+  /// In en, this message translates to:
+  /// **'iOS Feature'**
+  String get iosSpecific;
 }
 
 class _AppLocalizationsDelegate

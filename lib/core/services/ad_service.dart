@@ -87,15 +87,23 @@ class AdService {
             if (formError != null) {
               debugPrint('Consent form error: ${formError.message}');
             }
-            await _initializeMobileAds();
+            final canRequest = await ConsentInformation.instance.canRequestAds();
+            if (canRequest) {
+              await _initializeMobileAds();
+            } else {
+              debugPrint('AdMob consent not granted. Skipping MobileAds init.');
+            }
             if (!completer.isCompleted) completer.complete();
           });
         },
         (FormError error) async {
           debugPrint(
-            'Consent request update failed: ${error.message}. Initializing anyway.',
+            'Consent request update failed: ${error.message}. Checking canRequestAds.',
           );
-          await _initializeMobileAds();
+          final canRequest = await ConsentInformation.instance.canRequestAds();
+          if (canRequest) {
+            await _initializeMobileAds();
+          }
           if (!completer.isCompleted) completer.complete();
         },
       );

@@ -20,7 +20,8 @@ class ShareUtils {
   static Future<void> shareCode(BuildContext context, String codeTitle, String codeString, GlobalKey? shareKey) async {
     final box = shareKey?.currentContext?.findRenderObject() as RenderBox? ??
         context.findRenderObject() as RenderBox?;
-    final text = '$codeTitle\n$codeString\n\nShared via Secret Codes & Mobile Hacks app';
+    final l10n = AppLocalizations.of(context)!;
+    final text = '$codeTitle\n$codeString\n\n${l10n.sharedViaApp}';
 
     await Share.share(
       text,

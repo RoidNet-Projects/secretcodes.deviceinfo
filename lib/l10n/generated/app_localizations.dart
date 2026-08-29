@@ -1285,6 +1285,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Device Specs'**
   String get hardwareSpecs;
+
+  /// No description provided for @sharedViaApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared via Secret Codes & Mobile Hacks app'**
+  String get sharedViaApp;
+
+  /// No description provided for @unlockDangerZoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock Danger Zone Codes'**
+  String get unlockDangerZoneTitle;
+
+  /// No description provided for @unlockDangerZoneDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Would you like to watch a short video ad to unlock and view all critical Danger Zone codes for free in this session?'**
+  String get unlockDangerZoneDesc;
+
+  /// No description provided for @watchVideoNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch Video Now'**
+  String get watchVideoNow;
 }
 
 class _AppLocalizationsDelegate

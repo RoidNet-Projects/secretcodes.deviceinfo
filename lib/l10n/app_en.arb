@@ -249,5 +249,9 @@
   "multiTouchDiagDesc": "Test multi-finger touch responsiveness, pointer accuracy, and max simultaneous touch count.",
   "dangerZoneDesc": "Review high-risk factory format, modem dump and reset codes safely.",
   "deviceCodes": "Device Codes",
-  "hardwareSpecs": "Device Specs"
+  "hardwareSpecs": "Device Specs",
+  "sharedViaApp": "Shared via Secret Codes & Mobile Hacks app",
+  "unlockDangerZoneTitle": "Unlock Danger Zone Codes",
+  "unlockDangerZoneDesc": "Would you like to watch a short video ad to unlock and view all critical Danger Zone codes for free in this session?",
+  "watchVideoNow": "Watch Video Now"
 }

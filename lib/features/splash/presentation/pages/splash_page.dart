@@ -60,7 +60,7 @@ class _SplashPageState extends State<SplashPage> {
       // 2. iOS App Tracking Transparency (ATT)
       if (Platform.isIOS) {
         try {
-          await Future.delayed(const Duration(milliseconds: 1000));
+          await Future.delayed(const Duration(milliseconds: 1400));
           await AppTrackingTransparency.requestTrackingAuthorization();
         } catch (e) {
           debugPrint('ATT request failed: $e');

@@ -1,0 +1,4 @@
+/* Arabic InfoPlist.strings */
+"CFBundleDisplayName" = "اكواد الهواتف و معلومات الجهاز";
+"CFBundleName" = "اكواد الهواتف و معلومات الجهاز";
+"NSUserTrackingUsageDescription" = "يُستخدم هذا المعرّف لتقديم أكواد مخصصة وبيانات تشخيص وإعلانات ملائمة لتحسين تجربة صيانة وفحص جهازك.";

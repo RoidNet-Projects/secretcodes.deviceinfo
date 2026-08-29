@@ -640,4 +640,18 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get hardwareSpecs => 'مواصفات العتاد';
+
+  @override
+  String get sharedViaApp =>
+      'تمت المشاركة عبر تطبيق أكواد الهواتف ومعلومات الجهاز';
+
+  @override
+  String get unlockDangerZoneTitle => 'فتح الأكواد الخطرة والحساسة';
+
+  @override
+  String get unlockDangerZoneDesc =>
+      'هل ترغب في مشاهدة إعلان فيديو قصير لفتح واستعراض الأكواد الحساسة والخطرة بالكامل مجاناً لهذه الجلسة؟';
+
+  @override
+  String get watchVideoNow => 'مشاهدة الفيديو الآن';
 }

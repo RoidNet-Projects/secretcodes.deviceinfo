@@ -641,4 +641,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hardwareSpecs => 'Device Specs';
+
+  @override
+  String get sharedViaApp => 'Shared via Secret Codes & Mobile Hacks app';
+
+  @override
+  String get unlockDangerZoneTitle => 'Unlock Danger Zone Codes';
+
+  @override
+  String get unlockDangerZoneDesc =>
+      'Would you like to watch a short video ad to unlock and view all critical Danger Zone codes for free in this session?';
+
+  @override
+  String get watchVideoNow => 'Watch Video Now';
 }

@@ -280,7 +280,7 @@ class _AntiSpyAuditPageState extends State<AntiSpyAuditPage> {
                       TextButton.icon(
                         icon: const Icon(Icons.playlist_add_check_rounded, size: 18),
                         label: Text(
-                          isArabic ? 'تشغيل فحص شامل 🎁' : '${l10n.runSweep} 🎁',
+                          '${l10n.runSweep} 🎁',
                           style: const TextStyle(fontWeight: FontWeight.bold),
                         ),
                         onPressed: _requestFullSweep,

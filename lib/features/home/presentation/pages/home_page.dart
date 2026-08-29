@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:in_app_review/in_app_review.dart';
 import 'package:secret_codes_device_info/l10n/generated/app_localizations.dart';
 import '../../../../core/services/device_detection_service.dart';
 import '../../../../core/services/storage_service.dart';
@@ -33,6 +34,7 @@ class _HomePageState extends State<HomePage> {
     _loadData();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _checkDisclaimerAndUpdates();
+      _handleSmartInAppReview();
     });
   }
 
@@ -45,6 +47,25 @@ class _HomePageState extends State<HomePage> {
         _healthStats = stats;
         _isLoading = false;
       });
+    }
+  }
+
+  Future<void> _handleSmartInAppReview() async {
+    final launchCount = await StorageService.instance.incrementAndGetLaunchCount();
+    final hasPrompted = await StorageService.instance.hasPromptedForReview();
+    if (launchCount >= 2 && !hasPrompted) {
+      await Future.delayed(const Duration(seconds: 3));
+      if (mounted) {
+        try {
+          final inAppReview = InAppReview.instance;
+          if (await inAppReview.isAvailable()) {
+            await inAppReview.requestReview();
+            await StorageService.instance.setPromptedForReview();
+          }
+        } catch (e) {
+          debugPrint('Smart In-App Review notice: $e');
+        }
+      }
     }
   }
 

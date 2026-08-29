@@ -41,7 +41,6 @@ class _DangerZonePageState extends State<DangerZonePage> {
 
   void _requestUnlockWithReward() {
     final l10n = AppLocalizations.of(context)!;
-    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
 
     showDialog(
       context: context,
@@ -53,16 +52,14 @@ class _DangerZonePageState extends State<DangerZonePage> {
             const SizedBox(width: 10),
             Expanded(
               child: Text(
-                isArabic ? 'فتح الأكواد الخطرة والحساسة' : 'Unlock Danger Zone Codes',
+                l10n.unlockDangerZoneTitle,
                 style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
             ),
           ],
         ),
         content: Text(
-          isArabic
-              ? 'هل ترغب في مشاهدة إعلان فيديو قصير لفتح واستعراض الأكواد الحساسة والخطرة بالكامل مجاناً لهذه الجلسة؟'
-              : 'Would you like to watch a short video ad to unlock and view all critical Danger Zone codes for free in this session?',
+          l10n.unlockDangerZoneDesc,
           style: const TextStyle(fontSize: 13, height: 1.5),
         ),
         actions: [
@@ -82,7 +79,7 @@ class _DangerZonePageState extends State<DangerZonePage> {
             },
             icon: const Icon(Icons.play_circle_fill_rounded, size: 18),
             label: Text(
-              isArabic ? 'مشاهدة الفيديو الآن' : 'Watch Video Now',
+              l10n.watchVideoNow,
               style: const TextStyle(fontWeight: FontWeight.bold),
             ),
           ),

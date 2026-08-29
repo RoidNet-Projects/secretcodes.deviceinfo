@@ -52,4 +52,23 @@ class StorageService {
     final p = await prefs;
     await p.setBool(AppConstants.keyDisclaimerAgreed, true);
   }
+
+  // ── App Launch & In-App Review ──
+  Future<int> incrementAndGetLaunchCount() async {
+    final p = await prefs;
+    final current = p.getInt(AppConstants.keyLaunchCount) ?? 0;
+    final updated = current + 1;
+    await p.setInt(AppConstants.keyLaunchCount, updated);
+    return updated;
+  }
+
+  Future<bool> hasPromptedForReview() async {
+    final p = await prefs;
+    return p.getBool(AppConstants.keyHasPromptedReview) ?? false;
+  }
+
+  Future<void> setPromptedForReview() async {
+    final p = await prefs;
+    await p.setBool(AppConstants.keyHasPromptedReview, true);
+  }
 }

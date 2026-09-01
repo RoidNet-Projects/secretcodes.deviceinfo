@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:secret_codes_device_info/l10n/generated/app_localizations.dart';
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/services/device_detection_service.dart';
+import '../../../../core/utils/url_utils.dart';
 import '../../../../core/widgets/banner_ad_widget.dart';
 
 class BatteryCalculatorPage extends StatefulWidget {
@@ -11,35 +13,60 @@ class BatteryCalculatorPage extends StatefulWidget {
 }
 
 class _BatteryCalculatorPageState extends State<BatteryCalculatorPage> {
-  final TextEditingController _mf05Controller = TextEditingController(text: '4200');
-  final TextEditingController _mf06Controller = TextEditingController(text: '5000');
-  final TextEditingController _mf02Controller = TextEditingController(text: '380');
+  final TextEditingController _currentCapacityController = TextEditingController();
+  final TextEditingController _designCapacityController = TextEditingController();
+  final TextEditingController _cycleCountController = TextEditingController();
 
-  double _soh = 84.0;
+  LiveHealthStats? _liveStats;
+  double? _soh;
+  bool _isCalculatedFromCycles = false;
 
   @override
   void initState() {
     super.initState();
-    _recalculate();
+    _loadLiveSpecs();
+  }
+
+  Future<void> _loadLiveSpecs() async {
+    final stats = await DeviceDetectionService.instance.getLiveHealthStats();
+    if (mounted) {
+      setState(() {
+        _liveStats = stats;
+      });
+    }
   }
 
   void _recalculate() {
-    final current = double.tryParse(_mf05Controller.text.trim()) ?? 0;
-    final design = double.tryParse(_mf06Controller.text.trim()) ?? 1;
+    final current = double.tryParse(_currentCapacityController.text.trim());
+    final design = double.tryParse(_designCapacityController.text.trim());
+    final cycles = int.tryParse(_cycleCountController.text.trim());
 
-    if (design > 0) {
-      final val = ((current / design) * 100).clamp(0.0, 100.0);
+    if (current != null && design != null && design > 0 && current > 0) {
+      final val = ((current / design) * 100).clamp(10.0, 100.0);
       setState(() {
         _soh = val;
+        _isCalculatedFromCycles = false;
+      });
+    } else if (cycles != null && cycles > 0) {
+      // Standard Li-ion degradation model: ~0.035% capacity loss per cycle
+      final estimated = (100.0 - (cycles * 0.035)).clamp(50.0, 100.0);
+      setState(() {
+        _soh = estimated;
+        _isCalculatedFromCycles = true;
+      });
+    } else {
+      setState(() {
+        _soh = null;
+        _isCalculatedFromCycles = false;
       });
     }
   }
 
   @override
   void dispose() {
-    _mf05Controller.dispose();
-    _mf06Controller.dispose();
-    _mf02Controller.dispose();
+    _currentCapacityController.dispose();
+    _designCapacityController.dispose();
+    _cycleCountController.dispose();
     super.dispose();
   }
 
@@ -49,12 +76,15 @@ class _BatteryCalculatorPageState extends State<BatteryCalculatorPage> {
     final isArabic = Localizations.localeOf(context).languageCode == 'ar';
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
+    final sohVal = _soh ?? (_liveStats?.batteryLevel.toDouble() ?? 100.0);
+    final hasCustomInput = _soh != null;
+
     Color badgeColor;
     String badgeText;
-    if (_soh >= 80) {
+    if (sohVal >= 80) {
       badgeColor = AppColors.success;
       badgeText = l10n.sohExcellent;
-    } else if (_soh >= 70) {
+    } else if (sohVal >= 70) {
       badgeColor = AppColors.warning;
       badgeText = l10n.sohGood;
     } else {
@@ -82,59 +112,7 @@ class _BatteryCalculatorPageState extends State<BatteryCalculatorPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Educational Banner
-                    Container(
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: isDark ? const Color(0xFF1E293B) : const Color(0xFFEFF6FF),
-                        borderRadius: BorderRadius.circular(18),
-                        border: Border.all(
-                          color: isDark ? const Color(0xFF3B82F6).withValues(alpha: 0.3) : const Color(0xFF93C5FD),
-                          width: 1.2,
-                        ),
-                      ),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.all(8),
-                            decoration: BoxDecoration(
-                              color: AppColors.primary.withValues(alpha: 0.15),
-                              shape: BoxShape.circle,
-                            ),
-                            child: const Icon(Icons.info_outline_rounded, color: AppColors.primary, size: 22),
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  l10n.batteryCalculatorTitle,
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.bold,
-                                    color: isDark ? Colors.white : const Color(0xFF1E3A8A),
-                                  ),
-                                ),
-                                const SizedBox(height: 4),
-                                Text(
-                                  l10n.batteryCalculatorDesc,
-                                  style: TextStyle(
-                                    fontSize: 12.5,
-                                    height: 1.45,
-                                    color: isDark ? const Color(0xFFCBD5E1) : const Color(0xFF334155),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-
-                    // Calculated Result Card (Gauge Visualizer)
+                    // ── 1. Result Gauge Card ──
                     Container(
                       width: double.infinity,
                       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 22),
@@ -162,7 +140,11 @@ class _BatteryCalculatorPageState extends State<BatteryCalculatorPage> {
                       child: Column(
                         children: [
                           Text(
-                            l10n.calculatedSoH,
+                            hasCustomInput
+                                ? (_isCalculatedFromCycles
+                                    ? (isArabic ? 'تقدير الصحة حسب دورات الشحن' : 'Estimated Health from Cycles')
+                                    : l10n.calculatedSoH)
+                                : (isArabic ? 'مستوى الشحن الحي للجهاز' : 'Live Device Battery Level'),
                             style: TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.bold,
@@ -177,7 +159,7 @@ class _BatteryCalculatorPageState extends State<BatteryCalculatorPage> {
                                 width: 136,
                                 height: 136,
                                 child: CircularProgressIndicator(
-                                  value: _soh / 100,
+                                  value: (sohVal / 100).clamp(0.0, 1.0),
                                   strokeWidth: 11,
                                   backgroundColor: isDark ? Colors.white10 : Colors.black12,
                                   color: badgeColor,
@@ -188,7 +170,7 @@ class _BatteryCalculatorPageState extends State<BatteryCalculatorPage> {
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                                   Text(
-                                    '${_soh.toStringAsFixed(1)}%',
+                                    '${sohVal.toStringAsFixed(1)}%',
                                     style: TextStyle(
                                       fontSize: 30,
                                       fontWeight: FontWeight.w900,
@@ -198,7 +180,9 @@ class _BatteryCalculatorPageState extends State<BatteryCalculatorPage> {
                                   ),
                                   const SizedBox(height: 2),
                                   Text(
-                                    l10n.percentLost((100 - _soh).toStringAsFixed(1)),
+                                    hasCustomInput
+                                        ? l10n.percentLost((100 - sohVal).toStringAsFixed(1))
+                                        : (isArabic ? 'حالة الشحن المباشرة' : 'Live Charge'),
                                     style: TextStyle(
                                       fontSize: 11.5,
                                       fontWeight: FontWeight.w600,
@@ -231,7 +215,7 @@ class _BatteryCalculatorPageState extends State<BatteryCalculatorPage> {
                     ),
                     const SizedBox(height: 22),
 
-                    // Input Parameters Section Header
+                    // ── 2. Input Telemetry Section ──
                     Text(
                       l10n.inputTelemetryValues,
                       style: TextStyle(
@@ -240,13 +224,23 @@ class _BatteryCalculatorPageState extends State<BatteryCalculatorPage> {
                         color: isDark ? Colors.white : Colors.black87,
                       ),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 4),
+                    Text(
+                      isArabic
+                          ? 'أدخل السعة الحالية والتصميمية أو عدد دورات الشحن لحساب صحة الخلية الدقيقة:'
+                          : 'Enter actual and design capacities or charge cycles to calculate battery health:',
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
+                      ),
+                    ),
+                    const SizedBox(height: 14),
 
                     // Current Capacity Input
                     _buildInputField(
-                      controller: _mf05Controller,
+                      controller: _currentCapacityController,
                       label: l10n.currentCapacity,
-                      hint: '4200',
+                      hint: isArabic ? 'مثال: 4200 (MF_05)' : 'e.g. 4200 (MF_05)',
                       unit: 'mAh',
                       icon: Icons.battery_5_bar_rounded,
                       isDark: isDark,
@@ -256,9 +250,9 @@ class _BatteryCalculatorPageState extends State<BatteryCalculatorPage> {
 
                     // Design Capacity Input
                     _buildInputField(
-                      controller: _mf06Controller,
+                      controller: _designCapacityController,
                       label: l10n.designCapacity,
-                      hint: '5000',
+                      hint: isArabic ? 'مثال: 5000 (MF_06)' : 'e.g. 5000 (MF_06)',
                       unit: 'mAh',
                       icon: Icons.battery_full_rounded,
                       isDark: isDark,
@@ -268,14 +262,95 @@ class _BatteryCalculatorPageState extends State<BatteryCalculatorPage> {
 
                     // Cycle Count Input
                     _buildInputField(
-                      controller: _mf02Controller,
+                      controller: _cycleCountController,
                       label: l10n.cycleCount,
-                      hint: '380',
+                      hint: isArabic ? 'مثال: 180 (MF_02)' : 'e.g. 180 (MF_02)',
                       unit: isArabic ? 'دورة' : 'Cycles',
                       icon: Icons.sync_rounded,
                       isDark: isDark,
+                      onChanged: (_) => _recalculate(),
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 22),
+
+                    // ── 3. Step-by-Step OEM Guide Card ──
+                    Container(
+                      padding: const EdgeInsets.all(18),
+                      decoration: BoxDecoration(
+                        color: isDark ? AppColors.surfaceDark : Colors.white,
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(
+                          color: isDark ? AppColors.borderDark : AppColors.borderLight,
+                          width: 1.2,
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: isDark ? 0.2 : 0.03),
+                            blurRadius: 10,
+                            offset: const Offset(0, 4),
+                          ),
+                        ],
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              const Icon(Icons.help_outline_rounded, color: AppColors.primary, size: 22),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Text(
+                                  isArabic ? 'كيفية معرفة بيانات بطارية هاتفك:' : 'How to Read Your Battery Data:',
+                                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 14),
+
+                          // Tip A: Xiaomi / Redmi / Poco
+                          _buildBrandTip(
+                            brand: isArabic ? 'شاومي / ريدمي / بوكو' : 'Xiaomi / Redmi / POCO',
+                            code: '*#*#6485#*#*',
+                            desc: isArabic
+                                ? 'اطلب الكود ثم ابحث عن السطور: MF_05 (السعة الحالية)، MF_06 (السعة المصنعية)، MF_02 (عدد دورات الشحن).'
+                                : 'Dial code and look for: MF_05 (current mAh), MF_06 (design mAh), MF_02 (charge cycles).',
+                            isDark: isDark,
+                            context: context,
+                          ),
+                          const Divider(height: 24),
+
+                          // Tip B: Samsung
+                          _buildBrandTip(
+                            brand: isArabic ? 'سامسونج جلاكسي' : 'Samsung Galaxy',
+                            code: '*#0228#',
+                            desc: isArabic
+                                ? 'اطلب الكود لعرض شاشة BatteryStatus وقراءة الفولتية ونسبة الشحن المباشرة.'
+                                : 'Dial code to open BatteryStatus diagnostic page and read live voltage and level.',
+                            isDark: isDark,
+                            context: context,
+                          ),
+                          const Divider(height: 24),
+
+                          // Tip C: Apple & Other Phones
+                          Text(
+                            isArabic ? 'أجهزة آبل وآيفون (Apple iOS):' : 'Apple iPhone (iOS):',
+                            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            isArabic
+                                ? 'الإعدادات > البطارية > صحة البطارية والشحن لقراءة النسبة المئوية وعدد الدورات مباشرة.'
+                                : 'Go to Settings > Battery > Battery Health & Charging to view Maximum Capacity and Cycle Count.',
+                            style: TextStyle(
+                              fontSize: 12,
+                              height: 1.45,
+                              color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 24),
                   ],
                 ),
               ),
@@ -286,6 +361,75 @@ class _BatteryCalculatorPageState extends State<BatteryCalculatorPage> {
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildBrandTip({
+    required String brand,
+    required String code,
+    required String desc,
+    required bool isDark,
+    required BuildContext context,
+  }) {
+    final l10n = AppLocalizations.of(context)!;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Expanded(
+              child: Text(
+                brand,
+                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+              ),
+            ),
+            Directionality(
+              textDirection: TextDirection.ltr,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                decoration: BoxDecoration(
+                  color: AppColors.primary.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Text(
+                  code,
+                  style: const TextStyle(
+                    fontFamily: 'monospace',
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.primaryLight,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 6),
+        Text(
+          desc,
+          style: TextStyle(
+            fontSize: 12,
+            height: 1.45,
+            color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
+          ),
+        ),
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+          style: OutlinedButton.styleFrom(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+            side: BorderSide(color: isDark ? AppColors.borderDark : AppColors.borderLight),
+          ),
+          onPressed: () => UrlUtils.dialCode(context, code),
+          icon: const Icon(Icons.phone_forwarded_rounded, size: 14),
+          label: Text(
+            l10n.callCode,
+            style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
+          ),
+        ),
+      ],
     );
   }
 
@@ -319,6 +463,11 @@ class _BatteryCalculatorPageState extends State<BatteryCalculatorPage> {
           style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
           decoration: InputDecoration(
             hintText: hint,
+            hintStyle: TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.normal,
+              color: isDark ? Colors.grey[600] : Colors.grey[400],
+            ),
             prefixIcon: Icon(icon, color: AppColors.primary, size: 22),
             suffixIcon: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),

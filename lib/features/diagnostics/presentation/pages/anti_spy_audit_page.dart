@@ -156,13 +156,11 @@ class _AntiSpyAuditPageState extends State<AntiSpyAuditPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: FittedBox(
-          fit: BoxFit.scaleDown,
-          alignment: AlignmentDirectional.centerStart,
-          child: Text(
-            l10n.antiSpyAuditTitle,
-            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 17),
-          ),
+        title: Text(
+          l10n.antiSpyAuditTitle,
+          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 17),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
         ),
       ),
       body: SafeArea(
@@ -271,14 +269,15 @@ class _AntiSpyAuditPageState extends State<AntiSpyAuditPage> {
 
                   // Header and Full Sweep Button
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        isArabic ? 'قائمة الفحوصات الأمنية' : 'Audit Checkpoints',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                          color: isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight,
+                      Expanded(
+                        child: Text(
+                          isArabic ? 'قائمة الفحوصات الأمنية' : 'Audit Checkpoints',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            color: isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight,
+                          ),
                         ),
                       ),
                       TextButton.icon(
@@ -365,39 +364,46 @@ class _AntiSpyAuditPageState extends State<AntiSpyAuditPage> {
                             ),
                             const SizedBox(height: 12),
                             Row(
-                              mainAxisAlignment: MainAxisAlignment.end,
                               children: [
-                                OutlinedButton.icon(
-                                  style: OutlinedButton.styleFrom(
-                                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                                    side: BorderSide(
-                                      color: isDark ? AppColors.borderDark : AppColors.borderLight,
+                                Expanded(
+                                  child: OutlinedButton.icon(
+                                    style: OutlinedButton.styleFrom(
+                                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                                      side: BorderSide(
+                                        color: isDark ? AppColors.borderDark : AppColors.borderLight,
+                                      ),
                                     ),
-                                  ),
-                                  onPressed: () => UrlUtils.copyToClipboard(context, code),
-                                  icon: const Icon(Icons.copy_rounded, size: 14),
-                                  label: Text(
-                                    l10n.copyCode,
-                                    style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
+                                    onPressed: () => UrlUtils.copyToClipboard(context, code),
+                                    icon: const Icon(Icons.copy_rounded, size: 14),
+                                    label: Text(
+                                      l10n.copyCode,
+                                      style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
                                   ),
                                 ),
                                 const SizedBox(width: 8),
-                                ElevatedButton.icon(
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor: AppColors.primary,
-                                    foregroundColor: Colors.white,
-                                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                                  ),
-                                  onPressed: () {
-                                    setState(() => item['checked'] = true);
-                                    UrlUtils.dialCode(context, code);
-                                  },
-                                  icon: const Icon(Icons.call_rounded, size: 14),
-                                  label: Text(
-                                    l10n.dialQuery,
-                                    style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
+                                Expanded(
+                                  child: ElevatedButton.icon(
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: AppColors.primary,
+                                      foregroundColor: Colors.white,
+                                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                                    ),
+                                    onPressed: () {
+                                      setState(() => item['checked'] = true);
+                                      UrlUtils.dialCode(context, code);
+                                    },
+                                    icon: const Icon(Icons.call_rounded, size: 14),
+                                    label: Text(
+                                      l10n.dialQuery,
+                                      style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
                                   ),
                                 ),
                               ],

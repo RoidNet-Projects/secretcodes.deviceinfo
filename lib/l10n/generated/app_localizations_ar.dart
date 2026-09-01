@@ -40,6 +40,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appLanguage => 'لغة التطبيق';
 
   @override
+  String get themeMode => 'مظهر التطبيق';
+
+  @override
+  String get themeModeSystem => 'تلقائي (حسب النظام)';
+
+  @override
+  String get themeModeLight => 'الوضع الفاتح (نهاري)';
+
+  @override
+  String get themeModeDark => 'الوضع الداكن (ليلي)';
+
+  @override
+  String get chooseTheme => 'اختر مظهر التطبيق';
+
+  @override
   String get supportAndInteraction => 'الدعم والتفاعل';
 
   @override
@@ -285,25 +300,23 @@ class AppLocalizationsAr extends AppLocalizations {
   String get agreeAndContinue => 'قرأت وموافق على المتابعة';
 
   @override
-  String get batteryCalculatorTitle => 'حاسبة صحة البطارية (SoH)';
+  String get batteryCalculatorTitle => 'حاسبة صحة البطارية';
 
   @override
   String get batteryCalculatorDesc =>
-      'حساب كفاءة وحالة الخلية الكيميائية للبطارية باستخدام قيم سجلات النظام (MF_05 و MF_06) المستخرجة من أكواد التشخيص.';
+      'حساب كفاءة وصحة الخلية الكيميائية للبطارية (State of Health) بمقارنة السعة الفعلية الحالية بالسعة الأصلية للمصنع وعدد دورات الشحن.';
 
   @override
-  String get currentCapacity =>
-      'السعة التخزينية الحالية الفعلية (MF_05 بالميلي أمبير)';
+  String get currentCapacity => 'السعة الفعلية الحالية (ميلي أمبير - mAh)';
 
   @override
-  String get designCapacity =>
-      'السعة التصميمية الأصلية للمصنع (MF_06 بالميلي أمبير)';
+  String get designCapacity => 'السعة التصميمية للمصنع (ميلي أمبير - mAh)';
 
   @override
-  String get cycleCount => 'عدد دورات الشحن الكاملة (MF_02)';
+  String get cycleCount => 'عدد دورات الشحن الكاملة (Charge Cycles)';
 
   @override
-  String get calculatedSoH => 'صحة البطارية المحسوبة (State of Health)';
+  String get calculatedSoH => 'نسبة صحة البطارية (State of Health)';
 
   @override
   String get sohExcellent => 'حالة ممتازة جداً';

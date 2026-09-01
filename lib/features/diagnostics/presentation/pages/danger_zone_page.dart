@@ -88,13 +88,11 @@ class _DangerZonePageState extends State<DangerZonePage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: FittedBox(
-          fit: BoxFit.scaleDown,
-          alignment: AlignmentDirectional.centerStart,
-          child: Text(
-            l10n.catDestructive,
-            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 17),
-          ),
+        title: Text(
+          l10n.catDestructive,
+          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 17),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
         ),
         backgroundColor: isDark ? const Color(0xFF450A0A) : const Color(0xFFFEE2E2),
         foregroundColor: isDark ? Colors.white : const Color(0xFF991B1B),

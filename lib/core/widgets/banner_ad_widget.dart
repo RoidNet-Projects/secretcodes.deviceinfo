@@ -86,8 +86,9 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
       }
     } else {
       if (!mounted || _isBannerLoaded || _admobBanner != null) return;
+      final orientation = MediaQuery.of(context).orientation;
       final width = MediaQuery.of(context).size.width.truncate();
-      final adSize = await AdSize.getLargeAnchoredAdaptiveBannerAdSize(width) ?? AdSize.banner;
+      final adSize = await AdSize.getLargeAnchoredAdaptiveBannerAdSizeWithOrientation(orientation, width) ?? AdSize.banner;
 
       _admobBanner = BannerAd(
         adUnitId: AdConfig.bannerAdUnitId,
@@ -95,7 +96,7 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
         request: const AdRequest(),
         listener: BannerAdListener(
           onAdLoaded: (ad) {
-            _admobRetryDelay = 15;
+            _admobRetryDelay = 2;
             if (mounted) {
               setState(() {
                 _isBannerLoaded = true;
@@ -125,7 +126,7 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
         _initBanner();
       }
     });
-    _admobRetryDelay = (_admobRetryDelay * 2).clamp(15, 120);
+    _admobRetryDelay = (_admobRetryDelay * 2).clamp(2, 64);
   }
 
   void _scheduleHmsRetry() {
@@ -154,18 +155,10 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
       return const SizedBox.shrink();
     } else {
       if (_admobBanner != null) {
-        return SafeArea(
-          top: false,
-          child: Container(
-            alignment: Alignment.center,
-            width: double.infinity,
-            height: _admobBanner!.size.height.toDouble(),
-            child: SizedBox(
-              width: _admobBanner!.size.width.toDouble(),
-              height: _admobBanner!.size.height.toDouble(),
-              child: AdWidget(ad: _admobBanner!),
-            ),
-          ),
+        return SizedBox(
+          width: _admobBanner!.size.width.toDouble(),
+          height: _admobBanner!.size.height.toDouble(),
+          child: AdWidget(ad: _admobBanner!),
         );
       }
     }

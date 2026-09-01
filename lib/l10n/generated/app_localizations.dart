@@ -158,6 +158,36 @@ abstract class AppLocalizations {
   /// **'App Language'**
   String get appLanguage;
 
+  /// No description provided for @themeMode.
+  ///
+  /// In en, this message translates to:
+  /// **'App Theme'**
+  String get themeMode;
+
+  /// No description provided for @themeModeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System Default'**
+  String get themeModeSystem;
+
+  /// No description provided for @themeModeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light Mode'**
+  String get themeModeLight;
+
+  /// No description provided for @themeModeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark Mode'**
+  String get themeModeDark;
+
+  /// No description provided for @chooseTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose App Theme'**
+  String get chooseTheme;
+
   /// No description provided for @supportAndInteraction.
   ///
   /// In en, this message translates to:
@@ -623,37 +653,37 @@ abstract class AppLocalizations {
   /// No description provided for @batteryCalculatorTitle.
   ///
   /// In en, this message translates to:
-  /// **'Battery Health (SoH) Calculator'**
+  /// **'Battery Health Calculator'**
   String get batteryCalculatorTitle;
 
   /// No description provided for @batteryCalculatorDesc.
   ///
   /// In en, this message translates to:
-  /// **'Calculate battery chemistry State of Health using telemetry values (MF_05 & MF_06) extracted from diagnostic codes.'**
+  /// **'Calculate battery chemistry State of Health (SoH) by comparing actual capacity to factory design capacity and total charge cycles.'**
   String get batteryCalculatorDesc;
 
   /// No description provided for @currentCapacity.
   ///
   /// In en, this message translates to:
-  /// **'Actual Current Capacity (MF_05 in mAh)'**
+  /// **'Actual Current Capacity (mAh)'**
   String get currentCapacity;
 
   /// No description provided for @designCapacity.
   ///
   /// In en, this message translates to:
-  /// **'Original Design Capacity (MF_06 in mAh)'**
+  /// **'Original Design Capacity (mAh)'**
   String get designCapacity;
 
   /// No description provided for @cycleCount.
   ///
   /// In en, this message translates to:
-  /// **'Full Charge Cycles (MF_02)'**
+  /// **'Full Charge Cycles'**
   String get cycleCount;
 
   /// No description provided for @calculatedSoH.
   ///
   /// In en, this message translates to:
-  /// **'Calculated State of Health (SoH)'**
+  /// **'Battery State of Health (SoH)'**
   String get calculatedSoH;
 
   /// No description provided for @sohExcellent.

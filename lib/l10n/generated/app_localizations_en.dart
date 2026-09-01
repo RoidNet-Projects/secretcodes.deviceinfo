@@ -40,6 +40,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appLanguage => 'App Language';
 
   @override
+  String get themeMode => 'App Theme';
+
+  @override
+  String get themeModeSystem => 'System Default';
+
+  @override
+  String get themeModeLight => 'Light Mode';
+
+  @override
+  String get themeModeDark => 'Dark Mode';
+
+  @override
+  String get chooseTheme => 'Choose App Theme';
+
+  @override
   String get supportAndInteraction => 'Support & Interaction';
 
   @override
@@ -286,23 +301,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agreeAndContinue => 'I Understand & Agree';
 
   @override
-  String get batteryCalculatorTitle => 'Battery Health (SoH) Calculator';
+  String get batteryCalculatorTitle => 'Battery Health Calculator';
 
   @override
   String get batteryCalculatorDesc =>
-      'Calculate battery chemistry State of Health using telemetry values (MF_05 & MF_06) extracted from diagnostic codes.';
+      'Calculate battery chemistry State of Health (SoH) by comparing actual capacity to factory design capacity and total charge cycles.';
 
   @override
-  String get currentCapacity => 'Actual Current Capacity (MF_05 in mAh)';
+  String get currentCapacity => 'Actual Current Capacity (mAh)';
 
   @override
-  String get designCapacity => 'Original Design Capacity (MF_06 in mAh)';
+  String get designCapacity => 'Original Design Capacity (mAh)';
 
   @override
-  String get cycleCount => 'Full Charge Cycles (MF_02)';
+  String get cycleCount => 'Full Charge Cycles';
 
   @override
-  String get calculatedSoH => 'Calculated State of Health (SoH)';
+  String get calculatedSoH => 'Battery State of Health (SoH)';
 
   @override
   String get sohExcellent => 'Excellent Condition';

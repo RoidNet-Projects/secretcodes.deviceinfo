@@ -333,16 +333,95 @@ class SettingsPage extends ConsumerWidget {
     );
   }
 
+  void _showThemePicker(
+    BuildContext context,
+    WidgetRef ref,
+    AppLocalizations l10n,
+  ) {
+    final notifier = ref.read(themeModeStateProvider.notifier);
+    final currentThemeMode = ref.read(themeModeStateProvider);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: isDark ? const Color(0xFF1E293B) : Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (context) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const SizedBox(height: 12),
+            Container(
+              width: 40,
+              height: 4,
+              decoration: BoxDecoration(
+                color: Colors.grey[400],
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+            const SizedBox(height: 16),
+            Text(
+              l10n.chooseTheme,
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 12),
+            _LanguageOption(
+              label: l10n.themeModeSystem,
+              isSelected: currentThemeMode == ThemeMode.system,
+              onTap: () {
+                notifier.setThemeMode(ThemeMode.system);
+                Navigator.pop(context);
+              },
+            ),
+            _LanguageOption(
+              label: l10n.themeModeLight,
+              isSelected: currentThemeMode == ThemeMode.light,
+              onTap: () {
+                notifier.setThemeMode(ThemeMode.light);
+                Navigator.pop(context);
+              },
+            ),
+            _LanguageOption(
+              label: l10n.themeModeDark,
+              isSelected: currentThemeMode == ThemeMode.dark,
+              onTap: () {
+                notifier.setThemeMode(ThemeMode.dark);
+                Navigator.pop(context);
+              },
+            ),
+            const SizedBox(height: 16),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final currentLocale = ref.watch(localeStateProvider);
+    final themeMode = ref.watch(themeModeStateProvider);
 
     final languageDisplay = currentLocale?.languageCode == 'ar'
         ? 'العربية'
         : 'English';
+
+    String themeDisplay;
+    switch (themeMode) {
+      case ThemeMode.light:
+        themeDisplay = l10n.themeModeLight;
+        break;
+      case ThemeMode.dark:
+        themeDisplay = l10n.themeModeDark;
+        break;
+      case ThemeMode.system:
+        themeDisplay = l10n.themeModeSystem;
+        break;
+    }
 
     return Scaffold(
       appBar: AppBar(
@@ -378,6 +457,26 @@ class SettingsPage extends ConsumerWidget {
                     ),
                   ),
                   onTap: () => _showLanguagePicker(context, ref, l10n),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: Icon(
+                    themeMode == ThemeMode.dark
+                        ? Icons.dark_mode_outlined
+                        : (themeMode == ThemeMode.light
+                            ? Icons.light_mode_outlined
+                            : Icons.brightness_auto_outlined),
+                    color: Colors.amber[700] ?? Colors.amber,
+                  ),
+                  title: Text(l10n.themeMode),
+                  trailing: Text(
+                    themeDisplay,
+                    style: TextStyle(
+                      color: theme.colorScheme.primary,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  onTap: () => _showThemePicker(context, ref, l10n),
                 ),
               ],
               isDark: isDark,

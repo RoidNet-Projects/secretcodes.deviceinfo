@@ -87,7 +87,7 @@ class AppTheme {
         foregroundColor: AppColors.textPrimaryLight,
         elevation: 0,
         scrolledUnderElevation: 1,
-        centerTitle: true,
+        centerTitle: false,
       ),
       cardTheme: CardThemeData(
         color: AppColors.cardLight,
@@ -148,7 +148,7 @@ class AppTheme {
         foregroundColor: AppColors.textPrimaryDark,
         elevation: 0,
         scrolledUnderElevation: 1,
-        centerTitle: true,
+        centerTitle: false,
       ),
       cardTheme: CardThemeData(
         color: AppColors.cardDark,

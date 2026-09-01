@@ -88,7 +88,8 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
       if (!mounted || _isBannerLoaded || _admobBanner != null) return;
       final orientation = MediaQuery.of(context).orientation;
       final width = MediaQuery.of(context).size.width.truncate();
-      final adSize = await AdSize.getLargeAnchoredAdaptiveBannerAdSizeWithOrientation(orientation, width) ?? AdSize.banner;
+      // ignore: deprecated_member_use
+      final adSize = await AdSize.getAnchoredAdaptiveBannerAdSize(orientation, width) ?? AdSize.banner;
 
       _admobBanner = BannerAd(
         adUnitId: AdConfig.bannerAdUnitId,

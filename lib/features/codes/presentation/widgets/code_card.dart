@@ -66,7 +66,7 @@ class _CodeCardState extends State<CodeCard> {
     if (widget.code.risk > 0) {
       _showRiskWarningDialog(isCall);
     } else {
-      AdService.incrementActionAndShowInterstitial(context, threshold: 3);
+      AdService.incrementActionAndShowInterstitial(context, threshold: 2);
       if (isCall) {
         UrlUtils.dialCode(context, widget.code.code);
       } else {
@@ -136,7 +136,7 @@ class _CodeCardState extends State<CodeCard> {
             ),
             onPressed: () {
               Navigator.pop(ctx);
-              AdService.incrementActionAndShowInterstitial(context, threshold: 3);
+              AdService.incrementActionAndShowInterstitial(context, threshold: 2);
               if (isCall) {
                 UrlUtils.dialCode(context, widget.code.code);
               } else {

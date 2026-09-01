@@ -153,7 +153,9 @@ class _HomePageState extends State<HomePage> {
         appBar: AppBar(
           title: Text(
             l10n.appName,
-            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
           ),
           actions: [
             IconButton(

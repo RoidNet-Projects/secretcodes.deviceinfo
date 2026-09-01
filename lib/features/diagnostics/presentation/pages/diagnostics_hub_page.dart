@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:secret_codes_device_info/l10n/generated/app_localizations.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/config/app_routes.dart';
+import '../../../../core/services/ad_service.dart';
 import '../../../../core/widgets/banner_ad_widget.dart';
 import '../../../../core/widgets/native_ad_widget.dart';
 
@@ -116,7 +117,17 @@ class DiagnosticsHubPage extends StatelessWidget {
                       color: Colors.transparent,
                       child: InkWell(
                         borderRadius: BorderRadius.circular(18),
-                        onTap: () => context.push(tool['route'] as String),
+                        onTap: () {
+                          AdService.incrementActionAndShowInterstitial(
+                            context,
+                            threshold: 2,
+                            onClosed: () {
+                              if (context.mounted) {
+                                context.push(tool['route'] as String);
+                              }
+                            },
+                          );
+                        },
                         child: Container(
                           padding: const EdgeInsets.all(16),
                           decoration: BoxDecoration(

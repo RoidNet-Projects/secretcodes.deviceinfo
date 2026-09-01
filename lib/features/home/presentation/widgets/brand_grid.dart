@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/config/app_routes.dart';
+import '../../../../core/services/ad_service.dart';
 
 class BrandGrid extends StatelessWidget {
   const BrandGrid({super.key});
@@ -132,7 +133,15 @@ class BrandGrid extends StatelessWidget {
           child: InkWell(
             borderRadius: BorderRadius.circular(18),
             onTap: () {
-              context.push('${AppRoutes.codes}?oem=${b['key']}');
+              AdService.incrementActionAndShowInterstitial(
+                context,
+                threshold: 2,
+                onClosed: () {
+                  if (context.mounted) {
+                    context.push('${AppRoutes.codes}?oem=${b['key']}');
+                  }
+                },
+              );
             },
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),

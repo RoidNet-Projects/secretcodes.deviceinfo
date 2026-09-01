@@ -9,7 +9,7 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get appName => 'اكواد الهواتف و معلومات الجهاز';
+  String get appName => 'أكواد ومعلومات الهاتف';
 
   @override
   String get appTagline =>
@@ -328,7 +328,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sohDegraded => 'يوصى بصيانة الخلية';
 
   @override
-  String get screenTestTitle => 'فحص الشاشة والبكسلات المعطوبة';
+  String get screenTestTitle => 'فحص الشاشة والبيكسلات';
 
   @override
   String get screenTestDesc =>
@@ -339,7 +339,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'المس الشاشة للتبديل بين الألوان. اضغط مطولاً للخروج.';
 
   @override
-  String get hardwareTestTitle => 'اختبار حساسات وعتاد الهاتف';
+  String get hardwareTestTitle => 'فحص حساسات وعتاد الهاتف';
 
   @override
   String get hardwareTestDesc =>
@@ -355,7 +355,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get testTouch => 'فحص استجابة اللمس المتعدد';
 
   @override
-  String get protocolsGuideTitle => 'دليل المعمارية والبروتوكولات';
+  String get protocolsGuideTitle => 'دليل بروتوكولات الأكواد';
 
   @override
   String get protoMmiDesc =>
@@ -387,28 +387,28 @@ class AppLocalizationsAr extends AppLocalizations {
   String get iqraAcademy => 'أكاديمية اقرأ';
 
   @override
-  String get antiSpyAuditTitle => 'فاحص أمان المكالمات والتجسس';
+  String get antiSpyAuditTitle => 'فاحص أمان المكالمات';
 
   @override
   String get antiSpyAuditDesc =>
       'فحص سجلات تحويل المكالمات والرسائل والبيانات على شريحتك وإلغاء أي تحويلات غير مصرح بها.';
 
   @override
-  String get screenBurnFixerTitle => 'إنعاش الشاشة ومعالجة البيكسلات';
+  String get screenBurnFixerTitle => 'معالج بيكسلات الشاشة';
 
   @override
   String get screenBurnFixerDesc =>
       'معالجة تطبيع شاشات OLED و LCD وتنشيط البيكسلات العالقة عبر ترددات لونية وضوضاء بصرية سريعة.';
 
   @override
-  String get networkPingTitle => 'فاحص سرعة الاستجابة والشبكة (Ping)';
+  String get networkPingTitle => 'فاحص سرعة الاستجابة (Ping)';
 
   @override
   String get networkPingDesc =>
       'قياس زمن الاستجابة الفوري (Ping) وخوادم DNS العالمية (Cloudflare / Google) وسيرفرات الألعاب.';
 
   @override
-  String get systemShortcutsTitle => 'الإعدادات المخفية وأسرار النظام';
+  String get systemShortcutsTitle => 'الإعدادات المخفية للنظام';
 
   @override
   String get systemShortcutsDesc =>

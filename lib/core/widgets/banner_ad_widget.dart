@@ -13,15 +13,18 @@ class BannerAdWidget extends StatefulWidget {
   State<BannerAdWidget> createState() => _BannerAdWidgetState();
 }
 
-class _BannerAdWidgetState extends State<BannerAdWidget> {
+class _BannerAdWidgetState extends State<BannerAdWidget> with AutomaticKeepAliveClientMixin {
   BannerAd? _admobBanner;
   hms.BannerAd? _hmsBanner;
   bool _isBannerLoaded = false;
   bool _useHms = false;
   bool _isPremium = false;
 
-  int _admobRetryDelay = 2;
-  int _hmsRetryDelay = 2;
+  int _admobRetryDelay = 3;
+  int _hmsRetryDelay = 3;
+
+  @override
+  bool get wantKeepAlive => true;
 
   @override
   void initState() {
@@ -45,7 +48,9 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
       }
       return;
     }
-    _initBanner();
+    if (mounted) {
+      _initBanner();
+    }
   }
 
   Future<void> _initBanner() async {
@@ -61,7 +66,7 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
           adParam: hms.AdParam(),
           listener: (hms.AdEvent event, {int? errorCode}) {
             if (event == hms.AdEvent.loaded) {
-              _hmsRetryDelay = 2;
+              _hmsRetryDelay = 3;
               if (mounted) {
                 setState(() {
                   _isBannerLoaded = true;
@@ -87,7 +92,8 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
     } else {
       if (!mounted || _isBannerLoaded || _admobBanner != null) return;
       final orientation = MediaQuery.of(context).orientation;
-      final width = MediaQuery.of(context).size.width.truncate();
+      final rawWidth = MediaQuery.sizeOf(context).width;
+      final width = rawWidth > 0 ? rawWidth.truncate() : 320;
       // ignore: deprecated_member_use
       final adSize = await AdSize.getAnchoredAdaptiveBannerAdSize(orientation, width) ?? AdSize.banner;
 
@@ -97,7 +103,9 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
         request: const AdRequest(),
         listener: BannerAdListener(
           onAdLoaded: (ad) {
-            _admobRetryDelay = 2;
+            _admobRetryDelay = 3;
+            final source = ad.responseInfo?.loadedAdapterResponseInfo?.adSourceName ?? 'AdMob Direct';
+            debugPrint('BannerAd loaded successfully via [$source]');
             if (mounted) {
               setState(() {
                 _isBannerLoaded = true;
@@ -127,7 +135,7 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
         _initBanner();
       }
     });
-    _admobRetryDelay = (_admobRetryDelay * 2).clamp(2, 64);
+    _admobRetryDelay = (_admobRetryDelay * 2).clamp(3, 64);
   }
 
   void _scheduleHmsRetry() {
@@ -136,7 +144,7 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
         _initBanner();
       }
     });
-    _hmsRetryDelay = (_hmsRetryDelay * 2).clamp(2, 64);
+    _hmsRetryDelay = (_hmsRetryDelay * 2).clamp(3, 64);
   }
 
   @override
@@ -148,6 +156,7 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     if (_isPremium || !_isBannerLoaded) {
       return const SizedBox.shrink();
     }

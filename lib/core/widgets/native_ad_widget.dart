@@ -33,11 +33,14 @@ class NativeAdWidget extends StatefulWidget {
   State<NativeAdWidget> createState() => _NativeAdWidgetState();
 }
 
-class _NativeAdWidgetState extends State<NativeAdWidget> {
+class _NativeAdWidgetState extends State<NativeAdWidget> with AutomaticKeepAliveClientMixin {
   NativeAd? _nativeAd;
   bool _isAdLoaded = false;
   bool _isPremium = false;
-  int _retryDelay = 2;
+  int _retryDelay = 15;
+
+  @override
+  bool get wantKeepAlive => true;
 
   @override
   void initState() {
@@ -149,6 +152,7 @@ class _NativeAdWidgetState extends State<NativeAdWidget> {
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     // Strict zero-space reservation policy when loading, failed, or user is premium
     if (_isPremium || !_isAdLoaded || _nativeAd == null) {
       return const SizedBox.shrink();

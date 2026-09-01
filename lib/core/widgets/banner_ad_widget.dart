@@ -91,11 +91,10 @@ class _BannerAdWidgetState extends State<BannerAdWidget> with AutomaticKeepAlive
       }
     } else {
       if (!mounted || _isBannerLoaded || _admobBanner != null) return;
-      final orientation = MediaQuery.of(context).orientation;
       final rawWidth = MediaQuery.sizeOf(context).width;
       final width = rawWidth > 0 ? rawWidth.truncate() : 320;
       // ignore: deprecated_member_use
-      final adSize = await AdSize.getAnchoredAdaptiveBannerAdSize(orientation, width) ?? AdSize.banner;
+      final adSize = await AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(width) ?? AdSize.banner;
 
       _admobBanner = BannerAd(
         adUnitId: AdConfig.bannerAdUnitId,
@@ -104,8 +103,6 @@ class _BannerAdWidgetState extends State<BannerAdWidget> with AutomaticKeepAlive
         listener: BannerAdListener(
           onAdLoaded: (ad) {
             _admobRetryDelay = 3;
-            final source = ad.responseInfo?.loadedAdapterResponseInfo?.adSourceName ?? 'AdMob Direct';
-            debugPrint('BannerAd loaded successfully via [$source]');
             if (mounted) {
               setState(() {
                 _isBannerLoaded = true;
@@ -147,6 +144,11 @@ class _BannerAdWidgetState extends State<BannerAdWidget> with AutomaticKeepAlive
     _hmsRetryDelay = (_hmsRetryDelay * 2).clamp(3, 64);
   }
 
+  double _getHmsBannerHeight() {
+    final width = MediaQuery.sizeOf(context).width;
+    return width >= 728 ? 90.0 : 50.0;
+  }
+
   @override
   void dispose() {
     _admobBanner?.dispose();
@@ -162,7 +164,15 @@ class _BannerAdWidgetState extends State<BannerAdWidget> with AutomaticKeepAlive
     }
 
     if (_useHms) {
-      return const SizedBox.shrink();
+      return SizedBox(
+        width: double.infinity,
+        height: _getHmsBannerHeight(),
+        child: hms.BannerView(
+          adSlotId: AdConfig.bannerHuawei,
+          size: hms.BannerAdSize.sSmart,
+          adParam: hms.AdParam(),
+        ),
+      );
     } else {
       if (_admobBanner != null) {
         return SizedBox(

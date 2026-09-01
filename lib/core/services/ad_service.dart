@@ -214,8 +214,6 @@ class AdService {
           _admobInterstitial = ad;
           _isInterstitialLoading = false;
           _interstitialRetryDelay = 2;
-          final source = ad.responseInfo?.loadedAdapterResponseInfo?.adSourceName ?? 'AdMob Direct';
-          debugPrint('AdMob Interstitial loaded successfully via [$source]');
         },
         onAdFailedToLoad: (error) {
           _isInterstitialLoading = false;

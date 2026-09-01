@@ -1,16 +1,16 @@
+import 'dart:async';
 import 'dart:math' as math;
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
 import 'package:secret_codes_device_info/l10n/generated/app_localizations.dart';
 import 'package:vibration/vibration.dart';
 import 'package:audioplayers/audioplayers.dart';
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/config/app_routes.dart';
 import '../../../../core/widgets/banner_ad_widget.dart';
 import '../../../../core/services/ad_service.dart';
-import 'multi_touch_test_page.dart';
-import 'screen_burn_fixer_page.dart';
-import 'battery_calculator_page.dart';
 
 class SensorAudioTestPage extends StatefulWidget {
   const SensorAudioTestPage({super.key});
@@ -21,13 +21,25 @@ class SensorAudioTestPage extends StatefulWidget {
 
 class _SensorAudioTestPageState extends State<SensorAudioTestPage> {
   final AudioPlayer _audioPlayer = AudioPlayer();
+  StreamSubscription<void>? _playerCompleteSubscription;
   String? _currentlyPlayingTone;
   String? _activeVibeType;
   int _volumeUpCount = 0;
   int _volumeDownCount = 0;
 
   @override
+  void initState() {
+    super.initState();
+    _playerCompleteSubscription = _audioPlayer.onPlayerComplete.listen((_) {
+      if (mounted && _currentlyPlayingTone != null) {
+        setState(() => _currentlyPlayingTone = null);
+      }
+    });
+  }
+
+  @override
   void dispose() {
+    _playerCompleteSubscription?.cancel();
     _audioPlayer.dispose();
     super.dispose();
   }
@@ -120,11 +132,6 @@ class _SensorAudioTestPageState extends State<SensorAudioTestPage> {
       );
 
       await _audioPlayer.play(BytesSource(wavBytes));
-      _audioPlayer.onPlayerComplete.listen((_) {
-        if (mounted && _currentlyPlayingTone == toneId) {
-          setState(() => _currentlyPlayingTone = null);
-        }
-      });
     } catch (e) {
       debugPrint('Audio synthesis playback error: $e');
       if (mounted) setState(() => _currentlyPlayingTone = null);
@@ -472,7 +479,7 @@ class _SensorAudioTestPageState extends State<SensorAudioTestPage> {
                       color: const Color(0xFF3B82F6),
                       title: isArabic ? 'فحص نقاط اللمس المتعدد (Multi-Touch 10)' : 'Multi-Touch 10-Point Radar',
                       desc: isArabic ? 'فحص سرعة استجابة الشاشة واكتشاف النقاط العمياء' : 'Test screen response and detect dead touch zones',
-                      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const MultiTouchTestPage())),
+                      onTap: () => context.push(AppRoutes.multiTouchTest),
                       isDark: isDark,
                       isArabic: isArabic,
                     ),
@@ -482,7 +489,7 @@ class _SensorAudioTestPageState extends State<SensorAudioTestPage> {
                       color: const Color(0xFFEC4899),
                       title: isArabic ? 'معالج تطبيع واحتراق الشاشة (AMOLED Fixer)' : 'AMOLED Screen Burn-in & Ghosting Cure',
                       desc: isArabic ? 'تنشيط البيكسلات الخاملة ومعالجة البقع' : 'Reactivate subpixels and clear shadow artifacts',
-                      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ScreenBurnFixerPage())),
+                      onTap: () => context.push(AppRoutes.screenFixer),
                       isDark: isDark,
                       isArabic: isArabic,
                     ),
@@ -492,7 +499,7 @@ class _SensorAudioTestPageState extends State<SensorAudioTestPage> {
                       color: const Color(0xFF10B981),
                       title: isArabic ? 'حاسبة صحة العتاد والبطارية (Battery Health)' : 'Battery Health & SOH Calculator',
                       desc: isArabic ? 'فحص نسبة تآكل البطارية ودورات الشحن الفعلية' : 'Calculate wear level, capacity loss, and cycles',
-                      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const BatteryCalculatorPage())),
+                      onTap: () => context.push(AppRoutes.batteryCalculator),
                       isDark: isDark,
                       isArabic: isArabic,
                     ),

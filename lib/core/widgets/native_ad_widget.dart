@@ -111,8 +111,6 @@ class _NativeAdWidgetState extends State<NativeAdWidget> with AutomaticKeepAlive
       listener: NativeAdListener(
         onAdLoaded: (ad) {
           _retryDelay = 15;
-          final source = ad.responseInfo?.loadedAdapterResponseInfo?.adSourceName ?? 'AdMob Direct';
-          debugPrint('NativeAd loaded successfully via [$source]');
           if (mounted) {
             setState(() {
               _isAdLoaded = true;

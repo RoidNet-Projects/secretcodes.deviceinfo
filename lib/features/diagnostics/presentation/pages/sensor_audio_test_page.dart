@@ -10,7 +10,6 @@ import 'package:audioplayers/audioplayers.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/config/app_routes.dart';
 import '../../../../core/widgets/banner_ad_widget.dart';
-import '../../../../core/services/ad_service.dart';
 
 class SensorAudioTestPage extends StatefulWidget {
   const SensorAudioTestPage({super.key});
@@ -119,7 +118,6 @@ class _SensorAudioTestPageState extends State<SensorAudioTestPage> {
       return;
     }
 
-    AdService.incrementActionAndShowInterstitial(context, threshold: 2);
     try {
       await _audioPlayer.stop();
       setState(() => _currentlyPlayingTone = toneId);
@@ -139,7 +137,6 @@ class _SensorAudioTestPageState extends State<SensorAudioTestPage> {
   }
 
   void _testVibrationPattern(String type) async {
-    AdService.incrementActionAndShowInterstitial(context, threshold: 2);
     final l10n = AppLocalizations.of(context)!;
     final hasVibrator = await Vibration.hasVibrator();
     if (hasVibrator != true) {

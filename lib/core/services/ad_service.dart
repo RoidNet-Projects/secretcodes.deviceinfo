@@ -331,10 +331,10 @@ class AdService {
   static void showAppOpenAd() async {
     if (await isPremiumUser() || _isAdShowing) return;
 
-    // Suppress App Open ad if a fullscreen ad was recently dismissed within 20s
+    // Suppress App Open ad if a fullscreen ad was recently dismissed within 30s
     if (_lastFullScreenAdDismissedTime != null) {
       final elapsedSinceAd = DateTime.now().difference(_lastFullScreenAdDismissedTime!);
-      if (elapsedSinceAd.inSeconds < 20) {
+      if (elapsedSinceAd.inSeconds < 30) {
         debugPrint('App Open Ad suppressed: fullscreen ad dismissed ${elapsedSinceAd.inSeconds}s ago.');
         return;
       }
@@ -378,21 +378,21 @@ class AdService {
   static void showAppOpenAdOnResume() {
     if (_isAdShowing) return;
 
-    // Guard against showing App Open right after dismissed interstitial/rewarded
+    // Guard against showing App Open right after dismissed interstitial/rewarded (30s minimum)
     if (_lastFullScreenAdDismissedTime != null) {
       final elapsedSinceAd = DateTime.now().difference(_lastFullScreenAdDismissedTime!);
-      if (elapsedSinceAd.inSeconds < 20) {
+      if (elapsedSinceAd.inSeconds < 30) {
         return;
       }
     }
 
+    // Only show on genuine background resume (paused for >= 30s), never on null _pausedTime
     if (_pausedTime != null) {
       final elapsed = DateTime.now().difference(_pausedTime!);
-      if (elapsed.inSeconds > 15) {
+      _pausedTime = null;
+      if (elapsed.inSeconds >= 30) {
         showAppOpenAd();
       }
-    } else {
-      showAppOpenAd();
     }
   }
 
@@ -401,7 +401,7 @@ class AdService {
   /// Increment action count and show Interstitial ad when threshold is reached
   static void incrementActionAndShowInterstitial(
     BuildContext context, {
-    int threshold = 2,
+    int threshold = 3,
     VoidCallback? onClosed,
   }) {
     _actionCounter++;
@@ -428,9 +428,10 @@ class AdService {
       return;
     }
 
+    // Enforce a minimum 120-second (2-minute) cooldown between interstitial ads
     if (_lastInterstitialShowTime != null) {
       final elapsed = DateTime.now().difference(_lastInterstitialShowTime!);
-      if (elapsed.inSeconds < 8) {
+      if (elapsed.inSeconds < 120) {
         if (onClosed != null) onClosed();
         return;
       }

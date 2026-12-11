@@ -5,8 +5,6 @@ import '../../data/repositories/codes_repository.dart';
 import '../widgets/code_card.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/widgets/banner_ad_widget.dart';
-import '../../../../core/widgets/native_ad_widget.dart';
-import '../../../../core/services/ad_service.dart';
 
 class CodesListPage extends StatefulWidget {
   final String? initialOem;
@@ -223,7 +221,6 @@ class _CodesListPageState extends State<CodesListPage> {
                                 if (val != null) {
                                   setState(() => _selectedOem = val);
                                   _loadCodes();
-                                  AdService.incrementActionAndShowInterstitial(context, threshold: 2);
                                 }
                               },
                             ),
@@ -272,7 +269,6 @@ class _CodesListPageState extends State<CodesListPage> {
                                 if (val != null) {
                                   setState(() => _selectedCategory = val);
                                   _loadCodes();
-                                  AdService.incrementActionAndShowInterstitial(context, threshold: 2);
                                 }
                               },
                             ),
@@ -343,21 +339,10 @@ class _CodesListPageState extends State<CodesListPage> {
                           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
                           itemCount: _codes.length,
                           itemBuilder: (context, index) {
-                            final codeWidget = CodeCard(
+                            return CodeCard(
                               code: _codes[index],
                               onFavoriteChanged: _onlyFavorites ? _loadCodes : null,
                             );
-
-                            if (index > 0 && index % 6 == 0) {
-                              return Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  codeWidget,
-                                  const NativeAdWidget.small(),
-                                ],
-                              );
-                            }
-                            return codeWidget;
                           },
                         ),
             ),

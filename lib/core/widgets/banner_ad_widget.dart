@@ -163,8 +163,12 @@ class _BannerAdWidgetState extends State<BannerAdWidget> with AutomaticKeepAlive
       return const SizedBox.shrink();
     }
 
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final dividerColor = isDark ? Colors.white.withValues(alpha: 0.12) : Colors.black.withValues(alpha: 0.08);
+
+    Widget? adContent;
     if (_useHms) {
-      return SizedBox(
+      adContent = SizedBox(
         width: double.infinity,
         height: _getHmsBannerHeight(),
         child: hms.BannerView(
@@ -173,16 +177,28 @@ class _BannerAdWidgetState extends State<BannerAdWidget> with AutomaticKeepAlive
           adParam: hms.AdParam(),
         ),
       );
-    } else {
-      if (_admobBanner != null) {
-        return SizedBox(
-          width: _admobBanner!.size.width.toDouble(),
-          height: _admobBanner!.size.height.toDouble(),
-          child: AdWidget(ad: _admobBanner!),
-        );
-      }
+    } else if (_admobBanner != null) {
+      adContent = SizedBox(
+        width: _admobBanner!.size.width.toDouble(),
+        height: _admobBanner!.size.height.toDouble(),
+        child: AdWidget(ad: _admobBanner!),
+      );
     }
 
-    return const SizedBox.shrink();
+    if (adContent == null) {
+      return const SizedBox.shrink();
+    }
+
+    // Visual separation between scrollable content and anchored banner to prevent accidental clicks
+    return Container(
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: Theme.of(context).scaffoldBackgroundColor,
+        border: Border(top: BorderSide(color: dividerColor, width: 1)),
+      ),
+      padding: const EdgeInsets.only(top: 4),
+      alignment: Alignment.center,
+      child: adContent,
+    );
   }
 }

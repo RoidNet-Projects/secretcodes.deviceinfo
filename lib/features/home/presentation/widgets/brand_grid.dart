@@ -135,7 +135,6 @@ class BrandGrid extends StatelessWidget {
             onTap: () {
               AdService.incrementActionAndShowInterstitial(
                 context,
-                threshold: 2,
                 onClosed: () {
                   if (context.mounted) {
                     context.push('${AppRoutes.codes}?oem=${b['key']}');

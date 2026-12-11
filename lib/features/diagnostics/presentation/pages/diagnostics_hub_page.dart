@@ -5,7 +5,6 @@ import '../../../../core/constants/app_colors.dart';
 import '../../../../core/config/app_routes.dart';
 import '../../../../core/services/ad_service.dart';
 import '../../../../core/widgets/banner_ad_widget.dart';
-import '../../../../core/widgets/native_ad_widget.dart';
 
 class DiagnosticsHubPage extends StatelessWidget {
   const DiagnosticsHubPage({super.key});
@@ -120,7 +119,6 @@ class DiagnosticsHubPage extends StatelessWidget {
                         onTap: () {
                           AdService.incrementActionAndShowInterstitial(
                             context,
-                            threshold: 2,
                             onClosed: () {
                               if (context.mounted) {
                                 context.push(tool['route'] as String);
@@ -221,16 +219,6 @@ class DiagnosticsHubPage extends StatelessWidget {
                       ),
                     );
 
-                    if (index == 3) {
-                      return Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          toolCard,
-                          const SizedBox(height: 12),
-                          const NativeAdWidget.medium(),
-                        ],
-                      );
-                    }
                     return toolCard;
                 },
               ),

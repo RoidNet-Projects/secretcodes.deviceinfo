@@ -5,7 +5,6 @@ import '../../../../core/services/device_detection_service.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/utils/url_utils.dart';
 import '../../../../core/widgets/banner_ad_widget.dart';
-import '../../../../core/widgets/native_ad_widget.dart';
 
 class DeviceInfoPage extends StatefulWidget {
   const DeviceInfoPage({super.key});
@@ -316,11 +315,7 @@ class _DeviceInfoPageState extends State<DeviceInfoPage> {
                               ),
                             ],
                           ),
-                          const SizedBox(height: 16),
-
-                          // Native Ad Placement
-                          const NativeAdWidget.medium(),
-                          const SizedBox(height: 16),
+                          const SizedBox(height: 20),
 
                           // Section C: Display & Screen Quality
                           _buildSectionHeader(

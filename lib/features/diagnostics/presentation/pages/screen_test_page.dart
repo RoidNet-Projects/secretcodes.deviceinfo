@@ -231,7 +231,7 @@ class _ScreenTestPageState extends State<ScreenTestPage> {
                     IconButton(
                       icon: const Icon(Icons.close_rounded, color: Colors.white),
                       onPressed: () {
-                        AdService.incrementActionAndShowInterstitial(context, threshold: 2);
+                        AdService.incrementActionAndShowInterstitial(context);
                         Navigator.pop(context);
                       },
                     ),

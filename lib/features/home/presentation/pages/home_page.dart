@@ -9,7 +9,6 @@ import '../../../../core/constants/app_colors.dart';
 import '../../../../core/config/app_routes.dart';
 import '../../../../core/widgets/double_back_to_close.dart';
 import '../../../../core/widgets/banner_ad_widget.dart';
-import '../../../../core/widgets/native_ad_widget.dart';
 import '../widgets/hero_brand_card.dart';
 import '../widgets/quick_health_bar.dart';
 import '../widgets/brand_grid.dart';
@@ -425,10 +424,6 @@ class _HomePageState extends State<HomePage> {
                           // Brand Grid
                           const BrandGrid(),
                           const SizedBox(height: 20),
-
-                          // Native Ad Placement
-                          const NativeAdWidget.medium(),
-                          const SizedBox(height: 12),
 
                           // Protocol Guide
                           const ProtocolGuideCard(),

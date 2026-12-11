@@ -40,9 +40,9 @@ class AppConfig {
     return 'https://wa.me/${whatsappNumber.replaceAll('+', '').replaceAll(' ', '')}?text=${Uri.encodeComponent(message)}';
   }
 
-  static const String appStoreId = '6740000000';
+  static const String appStoreId = '6807771144';
   static String get appStoreUrl =>
-      'https://apps.apple.com/app/id$appStoreId';
+      'https://apps.apple.com/us/app/secret-codes-device-info/id$appStoreId';
   static String get playStoreUrl =>
       'https://play.google.com/store/apps/details?id=$packageName';
 }

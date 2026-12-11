@@ -157,30 +157,58 @@ class _NativeAdWidgetState extends State<NativeAdWidget> with AutomaticKeepAlive
     }
 
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final defaultHeight = widget.templateType == TemplateType.small ? 100.0 : 340.0;
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+    final defaultHeight = widget.templateType == TemplateType.small ? 110.0 : 350.0;
     final adHeight = widget.height ?? defaultHeight;
 
+    // Distinct container + explicit Sponsored label to clearly separate native ads from app content
     return Container(
       margin: widget.margin,
+      padding: const EdgeInsets.fromLTRB(8, 6, 8, 8),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1E293B) : Colors.white,
+        color: isDark ? const Color(0xFF0F172A) : const Color(0xFFF8FAFC),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: isDark ? AppColors.borderDark : AppColors.borderLight,
+          color: isDark ? Colors.amber.withValues(alpha: 0.35) : Colors.amber.shade700.withValues(alpha: 0.35),
           width: 1.2,
         ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: isDark ? 0.2 : 0.04),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(left: 4, right: 4, bottom: 6),
+            child: Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: Colors.amber.withValues(alpha: 0.18),
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  child: Text(
+                    isArabic ? 'إعلان ممول' : 'Sponsored Ad',
+                    style: TextStyle(
+                      fontSize: 10,
+                      fontWeight: FontWeight.w700,
+                      color: isDark ? Colors.amber.shade300 : Colors.amber.shade900,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(12),
+            child: SizedBox(
+              height: adHeight,
+              width: double.infinity,
+              child: AdWidget(ad: _nativeAd!),
+            ),
           ),
         ],
       ),
-      clipBehavior: Clip.antiAlias,
-      height: adHeight,
-      width: double.infinity,
-      child: AdWidget(ad: _nativeAd!),
     );
   }
 }

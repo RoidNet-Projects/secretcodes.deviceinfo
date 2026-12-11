@@ -3,7 +3,6 @@ allprojects {
         google()
         mavenCentral()
         maven { url = uri("https://android-sdk.is.com/") }
-        maven { url = uri("https://developer.huawei.com/repo/") }
     }
 }
 

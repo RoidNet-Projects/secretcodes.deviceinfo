@@ -41,17 +41,6 @@
 -dontwarn com.google.ads.mediation.unity.**
 
 # ==============================================================================
-# Huawei HMS (if AppConfig.supportsHuawei = true)
-# ==============================================================================
--keep class com.huawei.hms.** { *; }
--keep class com.huawei.agconnect.** { *; }
--keep class com.huawei.hianalytics.** { *; }
--keep class com.huawei.updatesdk.** { *; }
--keep class org.conscrypt.** { *; }
--dontwarn com.huawei.**
--dontwarn org.conscrypt.**
-
-# ==============================================================================
 # Generic Serialization / Models
 # ==============================================================================
 -keepclassmembers enum * { *; }

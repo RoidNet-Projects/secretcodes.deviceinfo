@@ -6,7 +6,7 @@ class AppConfig {
   static String get packageSuffix => packageName.replaceFirst('com.roidnet.', '');
 
   // Features flags
-  static const bool supportsHuawei = true;
+  static const bool supportsHuawei = false;
   static const bool isReligiousApp = false;
 
   // Firebase Firestore config

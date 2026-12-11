@@ -1,14 +1,10 @@
 import 'dart:async';
-import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
-import 'package:huawei_ads/huawei_ads.dart' as hms;
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../config/app_config.dart';
 import '../config/ad_config.dart';
 import '../config/iap_config.dart';
-import '../utils/platform_utils.dart';
 
 class AdService {
   static bool _useAdMob = true;
@@ -41,11 +37,7 @@ class AdService {
   static int _rewardedRetryDelay = 2;
   static int _appOpenRetryDelay = 2;
 
-  // ── HMS Ads Instances ──
-  static hms.InterstitialAd? _hmsInterstitial;
-  static hms.RewardAd? _hmsRewarded;
-
-  /// Initialize Ad SDKs depending on GMS/HMS availability and Premium status
+  /// Initialize AdMob SDK depending on UMP consent and Premium status
   static Future<void> init() {
     _initFuture ??= _doInit();
     return _initFuture!;
@@ -62,62 +54,40 @@ class AdService {
       return;
     }
 
-    // 2. Detect service provider
-    if (Platform.isAndroid) {
-      if (AppConfig.supportsHuawei) {
-        final hasGms = await PlatformService.hasGms();
-        _useAdMob = hasGms;
-      } else {
-        _useAdMob = true;
-      }
-    } else {
-      _useAdMob = true;
-    }
-
-    if (_useAdMob) {
-      final completer = Completer<void>();
-      // 3. Request UMP Consent for GDPR Compliance
-      final params = ConsentRequestParameters(
-        tagForUnderAgeOfConsent: AdConfig.tagForChildDirectedTreatment,
-      );
-      ConsentInformation.instance.requestConsentInfoUpdate(
-        params,
-        () async {
-          ConsentForm.loadAndShowConsentFormIfRequired((FormError? formError) async {
-            if (formError != null) {
-              debugPrint('Consent form error: ${formError.message}');
-            }
-            final canRequest = await ConsentInformation.instance.canRequestAds();
-            if (canRequest) {
-              await _initializeMobileAds();
-            } else {
-              debugPrint('AdMob consent not granted. Skipping MobileAds init.');
-            }
-            if (!completer.isCompleted) completer.complete();
-          });
-        },
-        (FormError error) async {
-          debugPrint(
-            'Consent request update failed: ${error.message}. Checking canRequestAds.',
-          );
+    // 2. Request UMP Consent for GDPR Compliance and initialize AdMob
+    _useAdMob = true;
+    final completer = Completer<void>();
+    final params = ConsentRequestParameters(
+      tagForUnderAgeOfConsent: AdConfig.tagForChildDirectedTreatment,
+    );
+    ConsentInformation.instance.requestConsentInfoUpdate(
+      params,
+      () async {
+        ConsentForm.loadAndShowConsentFormIfRequired((FormError? formError) async {
+          if (formError != null) {
+            debugPrint('Consent form error: ${formError.message}');
+          }
           final canRequest = await ConsentInformation.instance.canRequestAds();
           if (canRequest) {
             await _initializeMobileAds();
+          } else {
+            debugPrint('AdMob consent not granted. Skipping MobileAds init.');
           }
           if (!completer.isCompleted) completer.complete();
-        },
-      );
-      await completer.future;
-    } else {
-      // 4. Initialize HMS Ads
-      try {
-        await hms.HwAds.init();
-        _loadHMSInterstitial();
-        _loadHMSRewarded();
-      } catch (e) {
-        debugPrint('HMS Ads initialization error: $e');
-      }
-    }
+        });
+      },
+      (FormError error) async {
+        debugPrint(
+          'Consent request update failed: ${error.message}. Checking canRequestAds.',
+        );
+        final canRequest = await ConsentInformation.instance.canRequestAds();
+        if (canRequest) {
+          await _initializeMobileAds();
+        }
+        if (!completer.isCompleted) completer.complete();
+      },
+    );
+    await completer.future;
 
     _initialized = true;
   }
@@ -294,35 +264,6 @@ class AdService {
     );
   }
 
-  // ── HMS Interstitial ──
-  static void _loadHMSInterstitial() async {
-    if (await isPremiumUser()) return;
-    if (AdConfig.interstitialHuawei.isEmpty) return;
-
-    try {
-      _hmsInterstitial = hms.InterstitialAd(
-        adSlotId: AdConfig.interstitialHuawei,
-        adParam: hms.AdParam(),
-      );
-      _hmsInterstitial?.loadAd();
-    } catch (e) {
-      debugPrint('HMS Interstitial load error: $e');
-    }
-  }
-
-  // ── HMS Rewarded ──
-  static void _loadHMSRewarded() async {
-    if (await isPremiumUser()) return;
-    if (AdConfig.rewardedHuawei.isEmpty) return;
-
-    try {
-      _hmsRewarded = hms.RewardAd();
-      _hmsRewarded?.loadAd(adSlotId: AdConfig.rewardedHuawei, adParam: hms.AdParam());
-    } catch (e) {
-      debugPrint('HMS Rewarded load error: $e');
-    }
-  }
-
   static DateTime? _lastFullScreenAdDismissedTime;
 
   // ── Public Display API ──
@@ -437,50 +378,32 @@ class AdService {
       }
     }
 
-    if (_useAdMob) {
-      if (_admobInterstitial != null) {
-        _isAdShowing = true;
-        final adToShow = _admobInterstitial!;
-        adToShow.fullScreenContentCallback = FullScreenContentCallback(
-          onAdDismissedFullScreenContent: (ad) {
-            ad.dispose();
-            _admobInterstitial = null;
-            _isAdShowing = false;
-            _lastFullScreenAdDismissedTime = DateTime.now();
-            _lastInterstitialShowTime = DateTime.now();
-            _loadAdMobInterstitial();
-            if (onClosed != null) onClosed();
-          },
-          onAdFailedToShowFullScreenContent: (ad, error) {
-            ad.dispose();
-            _admobInterstitial = null;
-            _isAdShowing = false;
-            _lastFullScreenAdDismissedTime = DateTime.now();
-            _loadAdMobInterstitial();
-            if (onClosed != null) onClosed();
-          },
-        );
-        adToShow.show();
-      } else {
-        _loadAdMobInterstitial();
-        if (onClosed != null) onClosed();
-      }
+    if (_admobInterstitial != null) {
+      _isAdShowing = true;
+      final adToShow = _admobInterstitial!;
+      adToShow.fullScreenContentCallback = FullScreenContentCallback(
+        onAdDismissedFullScreenContent: (ad) {
+          ad.dispose();
+          _admobInterstitial = null;
+          _isAdShowing = false;
+          _lastFullScreenAdDismissedTime = DateTime.now();
+          _lastInterstitialShowTime = DateTime.now();
+          _loadAdMobInterstitial();
+          if (onClosed != null) onClosed();
+        },
+        onAdFailedToShowFullScreenContent: (ad, error) {
+          ad.dispose();
+          _admobInterstitial = null;
+          _isAdShowing = false;
+          _lastFullScreenAdDismissedTime = DateTime.now();
+          _loadAdMobInterstitial();
+          if (onClosed != null) onClosed();
+        },
+      );
+      adToShow.show();
     } else {
-      final isLoaded = (await _hmsInterstitial?.isLoaded()) ?? false;
-      if (_hmsInterstitial != null && isLoaded) {
-        _isAdShowing = true;
-        final adToShow = _hmsInterstitial!;
-        adToShow.show();
-        _isAdShowing = false;
-        _lastFullScreenAdDismissedTime = DateTime.now();
-        _lastInterstitialShowTime = DateTime.now();
-        _hmsInterstitial = null;
-        _loadHMSInterstitial();
-        if (onClosed != null) onClosed();
-      } else {
-        _loadHMSInterstitial();
-        if (onClosed != null) onClosed();
-      }
+      _loadAdMobInterstitial();
+      if (onClosed != null) onClosed();
     }
   }
 
@@ -500,53 +423,35 @@ class AdService {
       return;
     }
 
-    if (_useAdMob) {
-      if (_admobRewarded != null) {
-        _isAdShowing = true;
-        final adToShow = _admobRewarded!;
-        adToShow.fullScreenContentCallback = FullScreenContentCallback(
-          onAdDismissedFullScreenContent: (ad) {
-            ad.dispose();
-            _admobRewarded = null;
-            _isAdShowing = false;
-            _lastFullScreenAdDismissedTime = DateTime.now();
-            _loadAdMobRewarded();
-            if (onClosed != null) onClosed();
-          },
-          onAdFailedToShowFullScreenContent: (ad, error) {
-            ad.dispose();
-            _admobRewarded = null;
-            _isAdShowing = false;
-            _lastFullScreenAdDismissedTime = DateTime.now();
-            _loadAdMobRewarded();
-            if (onClosed != null) onClosed();
-          },
-        );
-        adToShow.show(
-          onUserEarnedReward: (ad, reward) {
-            onReward();
-          },
-        );
-      } else {
-        _loadAdMobRewarded();
-        if (onFailed != null) onFailed();
-      }
+    if (_admobRewarded != null) {
+      _isAdShowing = true;
+      final adToShow = _admobRewarded!;
+      adToShow.fullScreenContentCallback = FullScreenContentCallback(
+        onAdDismissedFullScreenContent: (ad) {
+          ad.dispose();
+          _admobRewarded = null;
+          _isAdShowing = false;
+          _lastFullScreenAdDismissedTime = DateTime.now();
+          _loadAdMobRewarded();
+          if (onClosed != null) onClosed();
+        },
+        onAdFailedToShowFullScreenContent: (ad, error) {
+          ad.dispose();
+          _admobRewarded = null;
+          _isAdShowing = false;
+          _lastFullScreenAdDismissedTime = DateTime.now();
+          _loadAdMobRewarded();
+          if (onClosed != null) onClosed();
+        },
+      );
+      adToShow.show(
+        onUserEarnedReward: (ad, reward) {
+          onReward();
+        },
+      );
     } else {
-      final isLoaded = (await _hmsRewarded?.isLoaded()) ?? false;
-      if (_hmsRewarded != null && isLoaded) {
-        _isAdShowing = true;
-        final adToShow = _hmsRewarded!;
-        adToShow.show();
-        onReward();
-        _isAdShowing = false;
-        _lastFullScreenAdDismissedTime = DateTime.now();
-        _hmsRewarded = null;
-        _loadHMSRewarded();
-        if (onClosed != null) onClosed();
-      } else {
-        _loadHMSRewarded();
-        if (onFailed != null) onFailed();
-      }
+      _loadAdMobRewarded();
+      if (onFailed != null) onFailed();
     }
   }
 

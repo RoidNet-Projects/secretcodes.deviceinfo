@@ -23,15 +23,6 @@ class AdConfig {
   static const String unityGameIdAndroid = '800363871';
   static const String unityGameIdIos = '800363873';
 
-  // ── Huawei Petal Ads Slots ──
-  static const String huaweiPublisherId = '30090000039784937';
-  static const String huaweiAppId = '118793613';
-  static const String splashHuawei = 't75szlo7h3';
-  static const String bannerHuawei = 'r7ug2hfvb8';
-  static const String nativeHuawei = 'k2aacfmwrr';
-  static const String interstitialHuawei = 'y2qahrtm7x';
-  static const String rewardedHuawei = 'x65wzrws1x';
-
   // ── Target Audience & Content Rating ──
   static const bool tagForChildDirectedTreatment = false;
   static const String maxAdContentRating = 'MA';

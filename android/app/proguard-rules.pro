@@ -22,7 +22,10 @@
 # ==============================================================================
 # HTTP & Coroutines (if used)
 # ==============================================================================
--keepattributes *Annotation*, Signature, InnerClasses, EnclosingMethod
+-keepattributes *Annotation*, Signature, InnerClasses, EnclosingMethod, RuntimeVisibleAnnotations, RuntimeVisibleParameterAnnotations, RuntimeVisibleTypeAnnotations
+-keep class kotlin.Metadata { *; }
+-keep class androidx.window.** { *; }
+-keep class androidx.startup.** { *; }
 -dontwarn okhttp3.**
 -dontwarn okio.**
 -keep class okhttp3.** { *; }

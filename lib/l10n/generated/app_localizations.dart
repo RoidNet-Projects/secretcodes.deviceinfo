@@ -101,13 +101,13 @@ abstract class AppLocalizations {
   /// No description provided for @appName.
   ///
   /// In en, this message translates to:
-  /// **'Secret Codes & Mobile Hacks'**
+  /// **'Secret Codes & Device Info'**
   String get appName;
 
   /// No description provided for @appTagline.
   ///
   /// In en, this message translates to:
-  /// **'Interactive Diagnostics & Engineering Codes Encyclopedia'**
+  /// **'Dialer codes reference and basic device information'**
   String get appTagline;
 
   /// No description provided for @home.
@@ -305,7 +305,7 @@ abstract class AppLocalizations {
   /// No description provided for @shareMessage.
   ///
   /// In en, this message translates to:
-  /// **'Explore secret codes, diagnostic tools, and live hardware details for Android, iPhone, and Huawei: {appName}\n{storeLink}'**
+  /// **'Browse dialer codes, simple device tests, and basic device information for Android, iPhone, and Huawei: {appName}\n{storeLink}'**
   String shareMessage(String appName, String storeLink);
 
   /// No description provided for @submitFeedback.
@@ -641,7 +641,7 @@ abstract class AppLocalizations {
   /// No description provided for @disclaimerBody.
   ///
   /// In en, this message translates to:
-  /// **'Secret codes (MMI/USSD/Broadcast) access internal device engineering menus. Some codes are manufacturer-specific and may behave differently across Android versions. Use caution with diagnostic and destructive commands. The developer is not responsible for any accidental changes or data loss.'**
+  /// **'This app is a reference list of dialer codes published by manufacturers and carriers, plus basic device information Android provides. Codes differ by brand, model, Android version and carrier, and some may not work on your device. The app does not unlock features, change system settings, or modify your phone. Use caution with high-risk codes that can erase data.'**
   String get disclaimerBody;
 
   /// No description provided for @agreeAndContinue.
@@ -653,13 +653,13 @@ abstract class AppLocalizations {
   /// No description provided for @batteryCalculatorTitle.
   ///
   /// In en, this message translates to:
-  /// **'Battery Health Calculator'**
+  /// **'Battery Capacity Calculator'**
   String get batteryCalculatorTitle;
 
   /// No description provided for @batteryCalculatorDesc.
   ///
   /// In en, this message translates to:
-  /// **'Calculate battery chemistry State of Health (SoH) by comparing actual capacity to factory design capacity and total charge cycles.'**
+  /// **'Estimate the capacity ratio by comparing the actual capacity you enter with the original design capacity. This is a manual calculation, not a measurement.'**
   String get batteryCalculatorDesc;
 
   /// No description provided for @currentCapacity.
@@ -779,7 +779,7 @@ abstract class AppLocalizations {
   /// No description provided for @protoCalcDesc.
   ///
   /// In en, this message translates to:
-  /// **'Codes typed into official OEM calculator apps to unlock hidden test modes.'**
+  /// **'Codes typed into some manufacturers' calculator apps to open built-in test screens on supported models.'**
   String get protoCalcDesc;
 
   /// No description provided for @pressBackAgainToExit.
@@ -797,7 +797,7 @@ abstract class AppLocalizations {
   /// No description provided for @shareText.
   ///
   /// In en, this message translates to:
-  /// **'Explore secret codes, diagnostic tools, and live hardware details for Android, iPhone, and Huawei phones: https://play.google.com/store/apps/details?id=com.roidnet.secretcodes.deviceinfo'**
+  /// **'Browse dialer codes, simple device tests, and basic device information for Android, iPhone, and Huawei phones: https://play.google.com/store/apps/details?id=com.roidnet.secretcodes.deviceinfo'**
   String get shareText;
 
   /// No description provided for @iqraAcademy.
@@ -809,25 +809,25 @@ abstract class AppLocalizations {
   /// No description provided for @antiSpyAuditTitle.
   ///
   /// In en, this message translates to:
-  /// **'Anti-Spy & Call Security Audit'**
+  /// **'Call Forwarding Check'**
   String get antiSpyAuditTitle;
 
   /// No description provided for @antiSpyAuditDesc.
   ///
   /// In en, this message translates to:
-  /// **'Check active call, SMS, and data forwarding numbers on your SIM and cancel unauthorized redirects.'**
+  /// **'Dial carrier codes to check call forwarding status on your SIM. Results come from your carrier.'**
   String get antiSpyAuditDesc;
 
   /// No description provided for @screenBurnFixerTitle.
   ///
   /// In en, this message translates to:
-  /// **'Screen Burn-in & Pixel Restorer'**
+  /// **'Screen Color Patterns'**
   String get screenBurnFixerTitle;
 
   /// No description provided for @screenBurnFixerDesc.
   ///
   /// In en, this message translates to:
-  /// **'High-frequency RGB and dynamic noise cycling to revitalize stuck pixels and alleviate OLED/LCD burn-in.'**
+  /// **'Full-screen color patterns you can view to inspect your display. This does not repair pixels or screen burn-in.'**
   String get screenBurnFixerDesc;
 
   /// No description provided for @networkPingTitle.
@@ -839,19 +839,19 @@ abstract class AppLocalizations {
   /// No description provided for @networkPingDesc.
   ///
   /// In en, this message translates to:
-  /// **'Real-time latency and packet jitter testing for Cloudflare, Google DNS, and gaming servers.'**
+  /// **'Measure response time to Cloudflare, Google DNS, and other servers.'**
   String get networkPingDesc;
 
   /// No description provided for @systemShortcutsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Hidden Settings & Power Hacks'**
+  /// **'System Settings Shortcuts'**
   String get systemShortcutsTitle;
 
   /// No description provided for @systemShortcutsDesc.
   ///
   /// In en, this message translates to:
-  /// **'Direct shortcuts to hidden OS menus, developer tools, and platform power hacks for Android and iOS.'**
+  /// **'Shortcuts to system settings screens and developer options on Android and iOS.'**
   String get systemShortcutsDesc;
 
   /// No description provided for @cancelAllDiverts.
@@ -863,7 +863,7 @@ abstract class AppLocalizations {
   /// No description provided for @runSweep.
   ///
   /// In en, this message translates to:
-  /// **'Run Security Sweep'**
+  /// **'Show Check Codes'**
   String get runSweep;
 
   /// No description provided for @startRestoration.
@@ -1007,7 +1007,7 @@ abstract class AppLocalizations {
   /// No description provided for @securitySweepCompleted.
   ///
   /// In en, this message translates to:
-  /// **'Security sweep completed! Use ##002# if any unauthorized divert is found.'**
+  /// **'Check codes shown. Dial them to see your carrier's forwarding status.'**
   String get securitySweepCompleted;
 
   /// No description provided for @markChecked.
@@ -1211,7 +1211,7 @@ abstract class AppLocalizations {
   /// No description provided for @screenFixTip3.
   ///
   /// In en, this message translates to:
-  /// **'100% safe and compatible with all iPhone & Android screens.'**
+  /// **'Stop if the device feels hot. Patterns only display colors; they do not repair the screen.'**
   String get screenFixTip3;
 
   /// No description provided for @averageNetworkPing.
@@ -1265,7 +1265,7 @@ abstract class AppLocalizations {
   /// No description provided for @antiSpyShort.
   ///
   /// In en, this message translates to:
-  /// **'Anti-Spy Audit'**
+  /// **'Forwarding Check'**
   String get antiSpyShort;
 
   /// No description provided for @callDivertsShort.
@@ -1319,19 +1319,19 @@ abstract class AppLocalizations {
   /// No description provided for @sharedViaApp.
   ///
   /// In en, this message translates to:
-  /// **'Shared via Secret Codes & Mobile Hacks app'**
+  /// **'Shared via Secret Codes & Device Info app'**
   String get sharedViaApp;
 
   /// No description provided for @unlockDangerZoneTitle.
   ///
   /// In en, this message translates to:
-  /// **'Unlock Danger Zone Codes'**
+  /// **'Show High-Risk Codes'**
   String get unlockDangerZoneTitle;
 
   /// No description provided for @unlockDangerZoneDesc.
   ///
   /// In en, this message translates to:
-  /// **'Would you like to watch a short video ad to unlock and view all critical Danger Zone codes for free in this session?'**
+  /// **'Would you like to watch a short video ad to view the high-risk codes in this session?'**
   String get unlockDangerZoneDesc;
 
   /// No description provided for @watchVideoNow.

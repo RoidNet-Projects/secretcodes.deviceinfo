@@ -294,7 +294,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get disclaimerBody =>
-      'تتيح الأكواد السرية (MMI/USSD/Broadcast) الوصول إلى القوائم الهندسية الداخلية للهاتف. بعض الأكواد مخصصة لموديلات معينة وقد تختلف استجابتها حسب إصدار نظام أندرويد. يُرجى توخي الحذر الشديد عند استخدام الأوامر التشخيصية والتهيئة. المطور غير مسؤول عن أي استخدام خاطئ أو فقدان بيانات.';
+      'هذا التطبيق مرجع لأكواد الاتصال التي تنشرها الشركات المصنعة وشركات الاتصال، مع معلومات أساسية عن الجهاز يوفرها أندرويد. تختلف الأكواد حسب الشركة والموديل وإصدار أندرويد وشركة الاتصال، وبعضها قد لا يعمل على جهازك. التطبيق لا يفتح مزايا ولا يغيّر إعدادات النظام ولا يعدّل هاتفك. انتبه للأكواد عالية الخطورة التي قد تمسح البيانات.';
 
   @override
   String get agreeAndContinue => 'قرأت وموافق على المتابعة';
@@ -387,11 +387,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get iqraAcademy => 'أكاديمية اقرأ';
 
   @override
-  String get antiSpyAuditTitle => 'فاحص أمان المكالمات';
+  String get antiSpyAuditTitle => 'فحص تحويل المكالمات';
 
   @override
   String get antiSpyAuditDesc =>
-      'فحص سجلات تحويل المكالمات والرسائل والبيانات على شريحتك وإلغاء أي تحويلات غير مصرح بها.';
+      'اتصل بأكواد شركة الاتصال لمعرفة حالة تحويل المكالمات على شريحتك. النتيجة تأتي من شركة الاتصال.';
 
   @override
   String get screenBurnFixerTitle => 'معالج بيكسلات الشاشة';
@@ -626,7 +626,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pingHigh => 'بطيء / تأخير مرتفع';
 
   @override
-  String get antiSpyShort => 'كشف التجسس';
+  String get antiSpyShort => 'تحويل المكالمات';
 
   @override
   String get callDivertsShort => 'تحويل المكالمات';
@@ -659,11 +659,11 @@ class AppLocalizationsAr extends AppLocalizations {
       'تمت المشاركة عبر تطبيق أكواد الهواتف ومعلومات الجهاز';
 
   @override
-  String get unlockDangerZoneTitle => 'فتح الأكواد الخطرة والحساسة';
+  String get unlockDangerZoneTitle => 'عرض الأكواد عالية الخطورة';
 
   @override
   String get unlockDangerZoneDesc =>
-      'هل ترغب في مشاهدة إعلان فيديو قصير لفتح واستعراض الأكواد الحساسة والخطرة بالكامل مجاناً لهذه الجلسة؟';
+      'هل ترغب في مشاهدة إعلان فيديو قصير لعرض الأكواد عالية الخطورة في هذه الجلسة؟';
 
   @override
   String get watchVideoNow => 'مشاهدة الفيديو الآن';

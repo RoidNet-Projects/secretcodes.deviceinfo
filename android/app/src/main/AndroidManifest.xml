@@ -15,7 +15,7 @@
     <uses-permission android:name="com.huawei.permission.sec.MDM.v2" tools:node="remove"/>
 
     <application
-        android:label="Secret Codes &amp; Mobile Hacks"
+        android:label="Secret Codes &amp; Device Info"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
 

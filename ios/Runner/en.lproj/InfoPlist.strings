@@ -1,4 +1,4 @@
 /* English InfoPlist.strings */
-"CFBundleDisplayName" = "Secret Codes & Mobile Hacks";
-"CFBundleName" = "Secret Codes & Mobile Hacks";
+"CFBundleDisplayName" = "Secret Codes & Device Info";
+"CFBundleName" = "Secret Codes & Device Info";
 "NSUserTrackingUsageDescription" = "We use this identifier to deliver personalized secret codes, diagnostics data, and relevant ads to improve your device maintenance experience.";

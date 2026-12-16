@@ -484,7 +484,7 @@ class _SensorAudioTestPageState extends State<SensorAudioTestPage> {
                     _buildToolShortcut(
                       icon: Icons.healing_rounded,
                       color: const Color(0xFFEC4899),
-                      title: isArabic ? 'معالج تطبيع واحتراق الشاشة (AMOLED Fixer)' : 'AMOLED Screen Burn-in & Ghosting Cure',
+                      title: isArabic ? 'أنماط ألوان الشاشة' : 'Screen Color Patterns',
                       desc: isArabic ? 'تنشيط البيكسلات الخاملة ومعالجة البقع' : 'Reactivate subpixels and clear shadow artifacts',
                       onTap: () => context.push(AppRoutes.screenFixer),
                       isDark: isDark,
@@ -494,7 +494,7 @@ class _SensorAudioTestPageState extends State<SensorAudioTestPage> {
                     _buildToolShortcut(
                       icon: Icons.battery_charging_full_rounded,
                       color: const Color(0xFF10B981),
-                      title: isArabic ? 'حاسبة صحة العتاد والبطارية (Battery Health)' : 'Battery Health & SOH Calculator',
+                      title: isArabic ? 'حاسبة سعة البطارية' : 'Battery Capacity Calculator',
                       desc: isArabic ? 'فحص نسبة تآكل البطارية ودورات الشحن الفعلية' : 'Calculate wear level, capacity loss, and cycles',
                       onTap: () => context.push(AppRoutes.batteryCalculator),
                       isDark: isDark,

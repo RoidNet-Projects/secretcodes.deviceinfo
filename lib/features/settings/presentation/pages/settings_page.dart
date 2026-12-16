@@ -758,34 +758,6 @@ class SettingsPage extends ConsumerWidget {
                   ],
                 ),
               ),
-              const SizedBox(width: 20),
-              InkWell(
-                onTap: () => _launchUrl(
-                  'tel:${AppConfig.contactPhone.replaceAll(' ', '')}',
-                ),
-                child: Row(
-                  children: [
-                    Icon(
-                      Icons.phone_android_outlined,
-                      size: 16,
-                      color: isDark
-                          ? Colors.cyanAccent
-                          : theme.colorScheme.primary,
-                    ),
-                    const SizedBox(width: 4),
-                    Directionality(
-                      textDirection: TextDirection.ltr,
-                      child: Text(
-                        AppConfig.contactPhone,
-                        style: const TextStyle(
-                          fontSize: 12,
-                          decoration: TextDecoration.underline,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
             ],
           ),
         ],

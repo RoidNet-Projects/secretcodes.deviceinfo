@@ -9,11 +9,11 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appName => 'Secret Codes & Mobile Hacks';
+  String get appName => 'Secret Codes & Device Info';
 
   @override
   String get appTagline =>
-      'Interactive Diagnostics & Engineering Codes Encyclopedia';
+      'Dialer codes reference and basic device information';
 
   @override
   String get home => 'Home';
@@ -117,7 +117,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String shareMessage(String appName, String storeLink) {
-    return 'Explore secret codes, diagnostic tools, and live hardware details for Android, iPhone, and Huawei: $appName\n$storeLink';
+    return 'Browse dialer codes, simple device tests, and basic device information for Android, iPhone, and Huawei: $appName\n$storeLink';
   }
 
   @override
@@ -295,17 +295,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get disclaimerBody =>
-      'Secret codes (MMI/USSD/Broadcast) access internal device engineering menus. Some codes are manufacturer-specific and may behave differently across Android versions. Use caution with diagnostic and destructive commands. The developer is not responsible for any accidental changes or data loss.';
+      'This app is a reference list of dialer codes published by manufacturers and carriers, plus basic device information Android provides. Codes differ by brand, model, Android version and carrier, and some may not work on your device. The app does not unlock features, change system settings, or modify your phone. Use caution with high-risk codes that can erase data.';
 
   @override
   String get agreeAndContinue => 'I Understand & Agree';
 
   @override
-  String get batteryCalculatorTitle => 'Battery Health Calculator';
+  String get batteryCalculatorTitle => 'Battery Capacity Calculator';
 
   @override
   String get batteryCalculatorDesc =>
-      'Calculate battery chemistry State of Health (SoH) by comparing actual capacity to factory design capacity and total charge cycles.';
+      'Estimate the capacity ratio by comparing the actual capacity you enter with the original design capacity. This is a manual calculation, not a measurement.';
 
   @override
   String get currentCapacity => 'Actual Current Capacity (mAh)';
@@ -372,7 +372,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get protoCalcDesc =>
-      'Codes typed into official OEM calculator apps to unlock hidden test modes.';
+      'Codes typed into some manufacturers' calculator apps to open built-in test screens on supported models.';
 
   @override
   String get pressBackAgainToExit => 'Press back again to exit';
@@ -382,44 +382,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shareText =>
-      'Explore secret codes, diagnostic tools, and live hardware details for Android, iPhone, and Huawei phones: https://play.google.com/store/apps/details?id=com.roidnet.secretcodes.deviceinfo';
+      'Browse dialer codes, simple device tests, and basic device information for Android, iPhone, and Huawei phones: https://play.google.com/store/apps/details?id=com.roidnet.secretcodes.deviceinfo';
 
   @override
   String get iqraAcademy => 'Iqra Academy';
 
   @override
-  String get antiSpyAuditTitle => 'Anti-Spy & Call Security Audit';
+  String get antiSpyAuditTitle => 'Call Forwarding Check';
 
   @override
   String get antiSpyAuditDesc =>
-      'Check active call, SMS, and data forwarding numbers on your SIM and cancel unauthorized redirects.';
+      'Dial carrier codes to check call forwarding status on your SIM. Results come from your carrier.';
 
   @override
-  String get screenBurnFixerTitle => 'Screen Burn-in & Pixel Restorer';
+  String get screenBurnFixerTitle => 'Screen Color Patterns';
 
   @override
   String get screenBurnFixerDesc =>
-      'High-frequency RGB and dynamic noise cycling to revitalize stuck pixels and alleviate OLED/LCD burn-in.';
+      'Full-screen color patterns you can view to inspect your display. This does not repair pixels or screen burn-in.';
 
   @override
   String get networkPingTitle => 'Gaming & DNS Latency Ping';
 
   @override
   String get networkPingDesc =>
-      'Real-time latency and packet jitter testing for Cloudflare, Google DNS, and gaming servers.';
+      'Measure response time to Cloudflare, Google DNS, and other servers.';
 
   @override
-  String get systemShortcutsTitle => 'Hidden Settings & Power Hacks';
+  String get systemShortcutsTitle => 'System Settings Shortcuts';
 
   @override
   String get systemShortcutsDesc =>
-      'Direct shortcuts to hidden OS menus, developer tools, and platform power hacks for Android and iOS.';
+      'Shortcuts to system settings screens and developer options on Android and iOS.';
 
   @override
   String get cancelAllDiverts => 'Cancel All Forwardings (##002#)';
 
   @override
-  String get runSweep => 'Run Security Sweep';
+  String get runSweep => 'Show Check Codes';
 
   @override
   String get startRestoration => 'Start Pixel Refresh';
@@ -497,7 +497,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get securitySweepCompleted =>
-      'Security sweep completed! Use ##002# if any unauthorized divert is found.';
+      'Check codes shown. Dial them to see your carrier's forwarding status.';
 
   @override
   String get markChecked => 'Mark Checked';
@@ -602,7 +602,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get screenFixTip3 =>
-      '100% safe and compatible with all iPhone & Android screens.';
+      'Stop if the device feels hot. Patterns only display colors; they do not repair the screen.';
 
   @override
   String get averageNetworkPing => 'Average Network Ping';
@@ -629,7 +629,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pingHigh => 'High Latency';
 
   @override
-  String get antiSpyShort => 'Anti-Spy Audit';
+  String get antiSpyShort => 'Forwarding Check';
 
   @override
   String get callDivertsShort => 'Call Diverts';
@@ -658,14 +658,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hardwareSpecs => 'Device Specs';
 
   @override
-  String get sharedViaApp => 'Shared via Secret Codes & Mobile Hacks app';
+  String get sharedViaApp => 'Shared via Secret Codes & Device Info app';
 
   @override
-  String get unlockDangerZoneTitle => 'Unlock Danger Zone Codes';
+  String get unlockDangerZoneTitle => 'Show High-Risk Codes';
 
   @override
   String get unlockDangerZoneDesc =>
-      'Would you like to watch a short video ad to unlock and view all critical Danger Zone codes for free in this session?';
+      'Would you like to watch a short video ad to view the high-risk codes in this session?';
 
   @override
   String get watchVideoNow => 'Watch Video Now';

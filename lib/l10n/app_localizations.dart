@@ -101,13 +101,13 @@ abstract class AppLocalizations {
   /// No description provided for @appName.
   ///
   /// In en, this message translates to:
-  /// **'Secret Codes & Mobile Hacks'**
+  /// **'Secret Codes & Device Info'**
   String get appName;
 
   /// No description provided for @appTagline.
   ///
   /// In en, this message translates to:
-  /// **'Interactive Diagnostics & Engineering Codes Encyclopedia'**
+  /// **'Dialer codes reference and basic device information'**
   String get appTagline;
 
   /// No description provided for @home.
@@ -275,7 +275,7 @@ abstract class AppLocalizations {
   /// No description provided for @shareMessage.
   ///
   /// In en, this message translates to:
-  /// **'Explore secret codes, diagnostic tools, and live hardware details for Android, iPhone, and Huawei: {appName}\n{storeLink}'**
+  /// **'Browse dialer codes, simple device tests, and basic device information for Android, iPhone, and Huawei: {appName}\n{storeLink}'**
   String shareMessage(String appName, String storeLink);
 
   /// No description provided for @submitFeedback.
@@ -593,7 +593,7 @@ abstract class AppLocalizations {
   /// No description provided for @disclaimerBody.
   ///
   /// In en, this message translates to:
-  /// **'Secret codes (MMI/USSD/Broadcast) access internal device engineering menus. Some codes are manufacturer-specific and may behave differently across Android versions. Use caution with diagnostic and destructive commands. The developer is not responsible for any accidental changes or data loss.'**
+  /// **'This app is a reference list of dialer codes published by manufacturers and carriers, plus basic device information Android provides. Codes differ by brand, model, Android version and carrier, and some may not work on your device. The app does not unlock features, change system settings, or modify your phone. Use caution with high-risk codes that can erase data.'**
   String get disclaimerBody;
 
   /// No description provided for @agreeAndContinue.
@@ -605,7 +605,7 @@ abstract class AppLocalizations {
   /// No description provided for @batteryCalculatorTitle.
   ///
   /// In en, this message translates to:
-  /// **'Battery Health (SoH) Calculator'**
+  /// **'Battery Capacity Calculator'**
   String get batteryCalculatorTitle;
 
   /// No description provided for @batteryCalculatorDesc.
@@ -731,7 +731,7 @@ abstract class AppLocalizations {
   /// No description provided for @protoCalcDesc.
   ///
   /// In en, this message translates to:
-  /// **'Codes typed into official OEM calculator apps to unlock hidden test modes.'**
+  /// **'Codes typed into some manufacturers' calculator apps to open built-in test screens on supported models.'**
   String get protoCalcDesc;
 
   /// No description provided for @pressBackAgainToExit.
@@ -749,7 +749,7 @@ abstract class AppLocalizations {
   /// No description provided for @shareText.
   ///
   /// In en, this message translates to:
-  /// **'Explore secret codes, diagnostic tools, and live hardware details for Android, iPhone, and Huawei phones: https://play.google.com/store/apps/details?id=com.roidnet.secretcodes.deviceinfo'**
+  /// **'Browse dialer codes, simple device tests, and basic device information for Android, iPhone, and Huawei phones: https://play.google.com/store/apps/details?id=com.roidnet.secretcodes.deviceinfo'**
   String get shareText;
 
   /// No description provided for @iqraAcademy.

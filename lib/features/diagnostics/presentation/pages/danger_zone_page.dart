@@ -55,7 +55,7 @@ class _DangerZonePageState extends State<DangerZonePage> {
               content: Text(
                 isArabic
                     ? 'تم فتح الأكواد الخطرة بنجاح! يرجى استخدامها بحذر.'
-                    : 'Danger Zone codes unlocked successfully! Use with caution.',
+                    : 'High-risk codes are now visible. Use with caution.',
               ),
               backgroundColor: AppColors.success,
               behavior: SnackBarBehavior.floating,
@@ -223,7 +223,7 @@ class _DangerZonePageState extends State<DangerZonePage> {
               Text(
                 isArabic
                     ? 'لحماية جهازك من تنفيذ أوامر مسح البيانات أو التنسيق بالخطأ، شاهد فيديو قصير لفتح الأكواد لهذا اليوم مجاناً.'
-                    : 'To protect your device from accidental data erasure or factory resets, watch a short video to unlock all codes for free today.',
+                    : 'To protect your device from accidental data erasure or factory resets, watch a short video to view these codes today.',
                 style: TextStyle(
                   fontSize: 13,
                   height: 1.45,
@@ -245,7 +245,7 @@ class _DangerZonePageState extends State<DangerZonePage> {
                   onPressed: _showRewardedAd,
                   icon: const Icon(Icons.play_circle_fill_rounded, size: 20),
                   label: Text(
-                    isArabic ? 'شاهد فيديو لفتح الأكواد مجاناً 🎁' : 'Watch Video to Unlock Free 🎁',
+                    isArabic ? 'شاهد فيديو لفتح الأكواد مجاناً 🎁' : 'Watch Video to View 🎁',
                     style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
                   ),
                 ),

@@ -80,7 +80,7 @@ class _SystemShortcutsPageState extends State<SystemShortcutsPage> with SingleTi
   final List<Map<String, dynamic>> _adbTricks = [
     {
       'titleAr': 'تسريع الهاتف عبر تقليل وقت الحركات (0.5x)',
-      'titleEn': 'Speed up Phone (0.5x Window Animations)',
+      'titleEn': 'Window Animation Scale (0.5x)',
       'descAr': 'أمر يجعل هاتفك فائق السرعة عبر تقليص مدة الانتقالات بين التطبيقات.',
       'descEn': 'Halves the window and transition animation duration for extreme responsiveness.',
       'command': 'adb shell settings put global window_animation_scale 0.5 && adb shell settings put global transition_animation_scale 0.5 && adb shell settings put global animator_duration_scale 0.5',
@@ -189,7 +189,7 @@ class _SystemShortcutsPageState extends State<SystemShortcutsPage> with SingleTi
                 Text(
                   isArabic
                       ? 'أوامر ADB تتيح لك تخصيص هاتفك ومسح تطبيقات النظام والتحكم بميزات سرية بدون روت (Root). يمكنك تطبيقها بإحدى 3 طرق سهلة:'
-                      : 'ADB commands allow you to customize your device, remove bloatware, and unlock hidden features without Root. Use any of the 3 easy methods:',
+                      : 'ADB commands are developer tools. They can change device settings, so use only commands you understand:',
                   style: TextStyle(
                     fontSize: 13,
                     height: 1.5,

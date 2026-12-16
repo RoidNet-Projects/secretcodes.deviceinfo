@@ -53,7 +53,7 @@ class _ProtocolGuideCardState extends State<ProtocolGuideCard> {
             : 'Typed directly inside the Calculator app',
         'desc': isArabic
             ? 'في بعض هواتف ASUS و Xiaomi، يتم الدخول لاختبارات المصنع بفتح تطبيق الحاسبة الافتراضي وكتابة معادلة خاصة.'
-            : 'On select ASUS & Xiaomi models, hardware testing is unlocked by opening the built-in Calculator and typing the test string.',
+            : 'On select ASUS & Xiaomi models, on supported models, a built-in test screen opens from the Calculator app by typing the test string.',
         'example': isArabic ? '.12345+= (فحص عتاد هواتف ASUS)' : '.12345+= (ASUS Hardware Diagnostic)',
       },
       {
@@ -66,8 +66,8 @@ class _ProtocolGuideCardState extends State<ProtocolGuideCard> {
             : 'How to distinguish safe codes from factory reset codes',
         'desc': isArabic
             ? 'جميع الأكواد الزرقاء والخضراء في التطبيق آمنة تماماً للمعاينة والمعلومات. تجنب فقط الأكواد المصنفة باللون الأحمر لأنها تقوم بمسح أو إعادة ضبط المصنع.'
-            : 'All blue and green codes are 100% safe for reading specs. Only use red codes if you explicitly want to factory reset.',
-        'example': isArabic ? 'الأكواد الزرقاء والخضراء = آمنة 100%' : 'Blue & Green Codes = 100% Safe',
+            : 'Blue and green codes only display information on supported devices. Red codes can erase data, so use them only if you explicitly want a factory reset.',
+        'example': isArabic ? 'الأكواد الزرقاء والخضراء = عرض معلومات فقط' : 'Blue & Green Codes = Information Only',
       },
     ];
 

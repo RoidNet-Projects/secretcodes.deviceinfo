@@ -257,7 +257,7 @@ class _NetworkPingPageState extends State<NetworkPingPage> {
                         Text(
                           isArabic
                               ? 'زمن انتقال حزم البيانات (Latency) المناسب لألعاب أونلاين وبث الفيديو.'
-                              : 'Real-time round-trip latency to edge network gateways.',
+                              : 'Round-trip response time to network servers.',
                           style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.7),
                             fontSize: 12,

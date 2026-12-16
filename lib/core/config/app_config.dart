@@ -1,5 +1,5 @@
 class AppConfig {
-  static const String appNameEn = 'Secret Codes & Mobile Hacks';
+  static const String appNameEn = 'Secret Codes & Device Info';
   static const String appNameAr = 'اكواد الهواتف و معلومات الجهاز';
   static const String packageName = 'com.roidnet.secretcodes.deviceinfo';
 
@@ -28,8 +28,9 @@ class AppConfig {
   static const String roidnetUrl = 'https://roidnet.com/';
   static const String supportEmail = 'info@roidnet.com';
   static const String developerName = 'RoidNet';
-  static const String whatsappNumber = '+905510185488';
-  static const String contactPhone = '+90 551 018 54 88';
+  // Syrian WhatsApp number: only inside the wa.me link behind the button,
+  // never displayed as text in the UI.
+  static const String whatsappNumber = '+963933025098';
 
   static String getWhatsappUrl(String languageCode) {
     final isArabic = languageCode == 'ar';

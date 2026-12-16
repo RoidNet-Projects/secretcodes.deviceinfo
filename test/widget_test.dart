@@ -4,6 +4,6 @@ import 'package:secret_codes_device_info/core/config/app_config.dart';
 void main() {
   test('AppConfig smoke test', () {
     expect(AppConfig.packageSuffix, 'secretcodes.deviceinfo');
-    expect(AppConfig.appNameEn, 'Secret Codes & Mobile Hacks');
+    expect(AppConfig.appNameEn, 'Secret Codes & Device Info');
   });
 }

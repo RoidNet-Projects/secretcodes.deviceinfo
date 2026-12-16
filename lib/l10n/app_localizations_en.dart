@@ -9,11 +9,11 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appName => 'Secret Codes & Mobile Hacks';
+  String get appName => 'Secret Codes & Device Info';
 
   @override
   String get appTagline =>
-      'Interactive Diagnostics & Engineering Codes Encyclopedia';
+      'Dialer codes reference and basic device information';
 
   @override
   String get home => 'Home';
@@ -102,7 +102,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String shareMessage(String appName, String storeLink) {
-    return 'Explore secret codes, diagnostic tools, and live hardware details for Android, iPhone, and Huawei: $appName\n$storeLink';
+    return 'Browse dialer codes, simple device tests, and basic device information for Android, iPhone, and Huawei: $appName\n$storeLink';
   }
 
   @override
@@ -271,13 +271,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get disclaimerBody =>
-      'Secret codes (MMI/USSD/Broadcast) access internal device engineering menus. Some codes are manufacturer-specific and may behave differently across Android versions. Use caution with diagnostic and destructive commands. The developer is not responsible for any accidental changes or data loss.';
+      'This app is a reference list of dialer codes published by manufacturers and carriers, plus basic device information Android provides. Codes differ by brand, model, Android version and carrier, and some may not work on your device. The app does not unlock features, change system settings, or modify your phone. Use caution with high-risk codes that can erase data.';
 
   @override
   String get agreeAndContinue => 'I Understand & Agree';
 
   @override
-  String get batteryCalculatorTitle => 'Battery Health (SoH) Calculator';
+  String get batteryCalculatorTitle => 'Battery Capacity Calculator';
 
   @override
   String get batteryCalculatorDesc =>
@@ -348,7 +348,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get protoCalcDesc =>
-      'Codes typed into official OEM calculator apps to unlock hidden test modes.';
+      'Codes typed into some manufacturers' calculator apps to open built-in test screens on supported models.';
 
   @override
   String get pressBackAgainToExit => 'Press back again to exit';
@@ -358,7 +358,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shareText =>
-      'Explore secret codes, diagnostic tools, and live hardware details for Android, iPhone, and Huawei phones: https://play.google.com/store/apps/details?id=com.roidnet.secretcodes.deviceinfo';
+      'Browse dialer codes, simple device tests, and basic device information for Android, iPhone, and Huawei phones: https://play.google.com/store/apps/details?id=com.roidnet.secretcodes.deviceinfo';
 
   @override
   String get iqraAcademy => 'Iqra Academy';

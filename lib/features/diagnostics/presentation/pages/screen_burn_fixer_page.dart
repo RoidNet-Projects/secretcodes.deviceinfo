@@ -115,7 +115,7 @@ class _ScreenBurnFixerPageState extends State<ScreenBurnFixerPage> {
             const SizedBox(width: 10),
             Expanded(
               child: Text(
-                isArabic ? 'فتح جلسة المعالجة العميقة' : 'Unlock Deep Repair Session',
+                isArabic ? 'فتح جلسة المعالجة العميقة' : 'Start Color Patterns',
                 style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
             ),

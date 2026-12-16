@@ -1,0 +1,21 @@
+Secret Codes & Device Info is a simple reference app.
+
+It contains a list of dialer codes published by phone manufacturers and carriers for opening built-in test and information screens, and a device information section that shows the details Android makes available to apps, such as model, Android version, screen size and storage.
+
+What you can do in the app:
+- Browse dialer codes by category and brand
+- Search for a code by name or number
+- Copy a code and paste it into your phone dialer
+- View basic information about your device
+- Use simple built-in tests, such as screen color patterns and touch test
+- Use the code list offline
+
+Please note:
+- Dialer codes are provided by manufacturers and carriers, not by this app.
+- Available codes differ by brand, model, Android version and carrier. Some codes may not work on your device.
+- This app does not unlock features, change system settings, speed up your phone, or modify your device in any way. It only lists codes and shows device information.
+- This app is not affiliated with Google, Samsung, or any phone manufacturer or carrier. Brand names are used only to identify which devices a code is intended for.
+
+For support and inquiries: info@roidnet.com
+Privacy Policy: https://roidnet.com/links/app-privacy.html
+Terms of Use (EULA): https://roidnet.com/links/app-terms.html

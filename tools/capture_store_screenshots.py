@@ -7,7 +7,7 @@ APK = "build/app/outputs/flutter-apk/app-release.apk"
 W, H = 1080, 1920
 
 def adb(*args, check=False):
-    r = subprocess.run(["adb", *args], capture_output=True, text=True)
+    r = subprocess.run(["adb", *args], capture_output=True, text=True, timeout=90)
     if check and r.returncode != 0:
         print("adb failed", args, r.stdout, r.stderr)
     return r
@@ -77,6 +77,7 @@ def sequence(lang, labels):
 
 def main():
     adb("wait-for-device")
+    adb("shell", "wm", "size", "1080x1920")
     print(adb("install", "-r", APK).stdout)
     adb("shell", "pm", "clear", PKG)
     launch()

@@ -372,7 +372,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get protoCalcDesc =>
-      'Codes typed into some manufacturers' calculator apps to open built-in test screens on supported models.';
+      'Codes typed into some manufacturers\' calculator apps to open built-in test screens on supported models.';
 
   @override
   String get pressBackAgainToExit => 'Press back again to exit';
@@ -497,7 +497,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get securitySweepCompleted =>
-      'Check codes shown. Dial them to see your carrier's forwarding status.';
+      'Check codes shown. Dial them to see your carrier\'s forwarding status.';
 
   @override
   String get markChecked => 'Mark Checked';

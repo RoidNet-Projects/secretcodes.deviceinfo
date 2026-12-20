@@ -348,7 +348,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get protoCalcDesc =>
-      'Codes typed into some manufacturers' calculator apps to open built-in test screens on supported models.';
+      'Codes typed into some manufacturers\' calculator apps to open built-in test screens on supported models.';
 
   @override
   String get pressBackAgainToExit => 'Press back again to exit';

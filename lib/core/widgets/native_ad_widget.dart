@@ -158,9 +158,6 @@ class _NativeAdWidgetState extends State<NativeAdWidget> with AutomaticKeepAlive
 
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final isArabic = Localizations.localeOf(context).languageCode == 'ar';
-    final defaultHeight = widget.templateType == TemplateType.small ? 110.0 : 350.0;
-    final adHeight = widget.height ?? defaultHeight;
-
     // Distinct container + explicit Sponsored label to clearly separate native ads from app content
     return Container(
       margin: widget.margin,
@@ -199,13 +196,12 @@ class _NativeAdWidgetState extends State<NativeAdWidget> with AutomaticKeepAlive
               ],
             ),
           ),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(12),
-            child: SizedBox(
-              height: adHeight,
-              width: double.infinity,
-              child: AdWidget(ad: _nativeAd!),
-            ),
+          // No fixed height and no clipping: the SDK sizes a native ad to its
+          // own template. Forcing it into a fixed, clipped frame is what AdMob
+          // reads as "modified ad code: resizing ad frames".
+          SizedBox(
+            width: double.infinity,
+            child: AdWidget(ad: _nativeAd!),
           ),
         ],
       ),

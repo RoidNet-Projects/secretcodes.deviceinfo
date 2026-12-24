@@ -17,6 +17,14 @@ class AdService {
   static bool _observerAdded = false;
 
   static bool get isGms => _useAdMob;
+
+  /// Ads may only be requested or shown while the app is actually visible.
+  /// Anything else (loading in the background, showing while another app is
+  /// in front) is what AdMob counts as modified ad behaviour / invalid traffic.
+  static bool get _isForeground {
+    final state = WidgetsBinding.instance.lifecycleState;
+    return state == null || state == AppLifecycleState.resumed;
+  }
   static bool get useAdMob => _useAdMob;
   static bool get initialized => _initialized;
   static bool get isAdShowing => _isAdShowing;
@@ -143,9 +151,9 @@ class AdService {
     await MobileAds.instance.updateRequestConfiguration(requestConfig);
 
     await MobileAds.instance.initialize();
-    _loadAdMobAppOpen();
-    _loadAdMobInterstitial();
-    _loadAdMobRewarded();
+    if (AdConfig.enableAppOpenAds) _loadAdMobAppOpen();
+    if (AdConfig.enableInterstitialAds) _loadAdMobInterstitial();
+    if (AdConfig.enableRewardedAds) _loadAdMobRewarded();
 
     if (!_observerAdded) {
       WidgetsBinding.instance.addObserver(_AdLifecycleObserver());
@@ -171,7 +179,10 @@ class AdService {
   // ── AdMob Interstitial ──
   static DateTime? _lastInterstitialShowTime;
 
+  static int _interstitialLoadFailures = 0;
+
   static void _loadAdMobInterstitial() async {
+    if (!AdConfig.enableInterstitialAds || !_isForeground) return;
     if (await isPremiumUser()) return;
     if (_isInterstitialLoading || _admobInterstitial != null) return;
     _isInterstitialLoading = true;
@@ -184,14 +195,14 @@ class AdService {
           _admobInterstitial = ad;
           _isInterstitialLoading = false;
           _interstitialRetryDelay = 2;
+          _interstitialLoadFailures = 0;
         },
         onAdFailedToLoad: (error) {
           _isInterstitialLoading = false;
           _admobInterstitial = null;
-          debugPrint(
-            'Interstitial failed to load: $error. Retrying in $_interstitialRetryDelay seconds...',
-          );
-
+          debugPrint('Interstitial failed to load: $error');
+          if (_interstitialLoadFailures >= AdConfig.maxLoadRetries) return;
+          _interstitialLoadFailures++;
           Future.delayed(Duration(seconds: _interstitialRetryDelay), () {
             _loadAdMobInterstitial();
           });
@@ -202,7 +213,10 @@ class AdService {
   }
 
   // ── AdMob Rewarded ──
+  static int _rewardedLoadFailures = 0;
+
   static void _loadAdMobRewarded() async {
+    if (!AdConfig.enableRewardedAds || !_isForeground) return;
     if (await isPremiumUser()) return;
     if (_isRewardedLoading || _admobRewarded != null) return;
     _isRewardedLoading = true;
@@ -215,14 +229,14 @@ class AdService {
           _admobRewarded = ad;
           _isRewardedLoading = false;
           _rewardedRetryDelay = 2;
+          _rewardedLoadFailures = 0;
         },
         onAdFailedToLoad: (error) {
           _isRewardedLoading = false;
           _admobRewarded = null;
-          debugPrint(
-            'Rewarded failed to load: $error. Retrying in $_rewardedRetryDelay seconds...',
-          );
-
+          debugPrint('Rewarded failed to load: $error');
+          if (_rewardedLoadFailures >= AdConfig.maxLoadRetries) return;
+          _rewardedLoadFailures++;
           Future.delayed(Duration(seconds: _rewardedRetryDelay), () {
             _loadAdMobRewarded();
           });
@@ -234,6 +248,7 @@ class AdService {
 
   // ── AdMob App Open ──
   static void _loadAdMobAppOpen() async {
+    if (!AdConfig.enableAppOpenAds || !_isForeground) return;
     if (await isPremiumUser()) return;
     if (_isAppOpenLoading || _admobAppOpen != null) return;
     _isAppOpenLoading = true;
@@ -270,6 +285,7 @@ class AdService {
 
   /// Show App Open Ad on app startup or resume
   static void showAppOpenAd() async {
+    if (!AdConfig.enableAppOpenAds || !_isForeground) return;
     if (await isPremiumUser() || _isAdShowing) return;
 
     // Suppress App Open ad if a fullscreen ad was recently dismissed within 30s
@@ -317,6 +333,7 @@ class AdService {
   }
 
   static void showAppOpenAdOnResume() {
+    if (!AdConfig.enableAppOpenAds) return;
     if (_isAdShowing) return;
 
     // Guard against showing App Open right after dismissed interstitial/rewarded (30s minimum)
@@ -359,6 +376,11 @@ class AdService {
     BuildContext context, {
     VoidCallback? onClosed,
   }) async {
+    // Never show a full-screen ad unless the app is in the foreground.
+    if (!AdConfig.enableInterstitialAds || !_isForeground) {
+      if (onClosed != null) onClosed();
+      return;
+    }
     if (await isPremiumUser()) {
       if (onClosed != null) onClosed();
       return;
@@ -413,6 +435,10 @@ class AdService {
     VoidCallback? onFailed,
     VoidCallback? onClosed,
   }) async {
+    if (!AdConfig.enableRewardedAds || !_isForeground) {
+      if (onFailed != null) onFailed();
+      return;
+    }
     if (await isPremiumUser()) {
       if (onFailed != null) onFailed();
       return;

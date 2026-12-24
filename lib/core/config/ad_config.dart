@@ -32,4 +32,15 @@ class AdConfig {
   static String get nativeAdUnitId => Platform.isAndroid ? nativeAndroid : nativeIos;
   static String get rewardedAdUnitId => Platform.isAndroid ? rewardedAndroid : rewardedIos;
   static String get appOpenAdUnitId => Platform.isAndroid ? appOpenAndroid : appOpenIos;
+
+  // ── Compliance toggles for the AdMob policy review ──
+  // AdMob restricted ad serving on this app on 10 Nov 2026 for
+  // "Modified ad behavior". The app must not drive its own ad cycle:
+  // no app-open ads on resume, no unbounded reload loops, and no ad shown
+  // unless the app is in the foreground.
+  static const bool enableBannerAds = true;
+  static const bool enableInterstitialAds = true;
+  static const bool enableRewardedAds = true;
+  static const bool enableAppOpenAds = false;
+  static const int maxLoadRetries = 3;
 }

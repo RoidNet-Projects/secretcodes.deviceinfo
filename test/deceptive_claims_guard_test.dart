@@ -18,9 +18,27 @@ void main() {
       'pixel restorer',
       'anti-spy',
     ];
+    // Only text is scanned. store/ also holds the screenshots, and reading a
+    // PNG as UTF-8 throws, which made this guard fail on its own assets rather
+    // than on a claim.
+    const textExtensions = {
+      '.txt', '.json', '.yaml', '.yml', '.md', '.html', '.xml', '.strings',
+      '.csv', '.dart', '.plist',
+    };
+    bool isText(File f) {
+      final path = f.path.toLowerCase();
+      return textExtensions.any(path.endsWith);
+    }
+
+    Iterable<File> textFilesIn(String dir) {
+      final d = Directory(dir);
+      if (!d.existsSync()) return const <File>[];
+      return d.listSync(recursive: true).whereType<File>().where(isText);
+    }
+
     final files = <File>[
-      ...Directory('lib/l10n').listSync(recursive: true).whereType<File>(),
-      ...Directory('store').listSync(recursive: true).whereType<File>(),
+      ...textFilesIn('lib/l10n'),
+      ...textFilesIn('store'),
       File('pubspec.yaml'),
       File('android/app/src/main/AndroidManifest.xml'),
     ];

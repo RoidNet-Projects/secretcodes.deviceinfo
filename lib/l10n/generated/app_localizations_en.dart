@@ -278,7 +278,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noCodesFound => 'No matching secret codes found';
 
   @override
-  String get dangerWarningTitle => 'High-Risk Code Warning ⚠️';
+  String get dangerWarningTitle => 'High-Risk Code Warning ';
 
   @override
   String get dangerWarningMessage =>

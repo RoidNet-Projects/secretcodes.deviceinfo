@@ -123,7 +123,7 @@
     }
   },
   "noCodesFound": "No matching secret codes found",
-  "dangerWarningTitle": "High-Risk Code Warning ⚠️",
+  "dangerWarningTitle": "High-Risk Code Warning ",
   "dangerWarningMessage": "This code may execute sensitive actions or erase data on your device. Do you want to proceed with copying or dialing this code?",
   "proceedAnyway": "Proceed Anyway",
   "ok": "OK",

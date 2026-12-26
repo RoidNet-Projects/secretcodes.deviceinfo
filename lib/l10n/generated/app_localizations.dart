@@ -611,7 +611,7 @@ abstract class AppLocalizations {
   /// No description provided for @dangerWarningTitle.
   ///
   /// In en, this message translates to:
-  /// **'High-Risk Code Warning ⚠️'**
+  /// **'High-Risk Code Warning '**
   String get dangerWarningTitle;
 
   /// No description provided for @dangerWarningMessage.

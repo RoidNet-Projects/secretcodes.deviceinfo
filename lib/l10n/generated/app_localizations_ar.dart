@@ -277,7 +277,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get noCodesFound => 'لم يتم العثور على أكواد مطابقة لبحثك';
 
   @override
-  String get dangerWarningTitle => 'تحذير: كود ذو خطورة عالية ⚠️';
+  String get dangerWarningTitle => 'تحذير: كود ذو خطورة عالية ';
 
   @override
   String get dangerWarningMessage =>

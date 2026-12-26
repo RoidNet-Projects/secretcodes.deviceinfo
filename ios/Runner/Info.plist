@@ -83,8 +83,6 @@
 	<string>ca-app-pub-1953373847953177~6009598435</string>
 
 	<!-- App Tracking Transparency -->
-	<key>NSUserTrackingUsageDescription</key>
-	<string>We use this identifier to deliver personalized secret codes, diagnostics data, and relevant ads to improve your device maintenance experience.</string>
 
 	<!-- Scheme queries for direct dialer and urls -->
 	<key>LSApplicationQueriesSchemes</key>

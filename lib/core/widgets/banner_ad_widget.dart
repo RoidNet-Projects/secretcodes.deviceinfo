@@ -58,7 +58,7 @@ class _BannerAdWidgetState extends State<BannerAdWidget> with AutomaticKeepAlive
     _admobBanner = BannerAd(
       adUnitId: AdConfig.bannerAdUnitId,
       size: adSize,
-      request: const AdRequest(),
+      request: const AdRequest(nonPersonalizedAds: true),
       listener: BannerAdListener(
         onAdLoaded: (ad) {
           _admobRetryDelay = 3;

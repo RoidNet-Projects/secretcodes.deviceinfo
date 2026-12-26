@@ -81,7 +81,7 @@ class _NativeAdWidgetState extends State<NativeAdWidget> with AutomaticKeepAlive
 
     _nativeAd = NativeAd(
       adUnitId: AdConfig.nativeAdUnitId,
-      request: const AdRequest(),
+      request: const AdRequest(nonPersonalizedAds: true),
       nativeTemplateStyle: NativeTemplateStyle(
         templateType: widget.templateType,
         mainBackgroundColor: bgColor,

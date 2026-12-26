@@ -4,12 +4,10 @@
 // or layouts. Keep all UI components exactly as-is to preserve brand identity.
 // ────────────────────────────────────────
 
-import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 
 import '../../../../core/config/app_config.dart';
 import '../../../../core/config/app_routes.dart';
@@ -58,14 +56,8 @@ class _SplashPageState extends State<SplashPage> {
       });
 
       // 2. iOS App Tracking Transparency (ATT)
-      if (Platform.isIOS) {
-        try {
-          await Future.delayed(const Duration(milliseconds: 1400));
-          await AppTrackingTransparency.requestTrackingAuthorization();
-        } catch (e) {
-          debugPrint('ATT request failed: $e');
-        }
-      }
+      // No App Tracking Transparency prompt: this app requests
+      // non-personalised ads only, so there is nothing to ask to track.
 
       // 3. Initialize Ads SDK (handles UMP Consent & SDK initialization)
       await AdService.init();

@@ -19,8 +19,15 @@ def adb(*args, timeout=90):
 
 def shot(name):
     path = f"proof/{name}.png"
-    with open(path, "wb") as f:
-        subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=f, check=True, timeout=60)
+    for attempt in range(3):
+        try:
+            with open(path, "wb") as f:
+                subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=f, check=True, timeout=60)
+            if os.path.getsize(path) > 0:
+                break
+        except Exception as e:
+            print("SHOT RETRY", name, attempt, e, flush=True)
+            time.sleep(5)
     print("SHOT", path, os.path.getsize(path), flush=True)
 
 def dump(name):

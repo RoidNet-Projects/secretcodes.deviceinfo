@@ -18,6 +18,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../core/config/app_config.dart';
 import '../../../../core/services/ad_service.dart';
+import '../../../../core/services/firebase_service.dart';
 import '../providers/settings_provider.dart';
 
 class SettingsPage extends ConsumerWidget {
@@ -33,6 +34,7 @@ class SettingsPage extends ConsumerWidget {
   // Feedback Submission to Firebase Firestore
   Future<void> _submitFeedbackToFirestore(String message) async {
     try {
+      await FirebaseService.ensureInitialized();
       final packageInfo = await PackageInfo.fromPlatform();
       await FirebaseFirestore.instance
           .collection(AppConfig.feedbackCollection)

@@ -5,33 +5,39 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 
 import 'app.dart';
+import 'core/services/firebase_service.dart';
 import 'core/services/storage_service.dart';
 
 void main() async {
   runZonedGuarded<Future<void>>(() async {
     WidgetsFlutterBinding.ensureInitialized();
 
-    // Initialize SharedPreferences early
+    // Only local storage is awaited before the first frame: settings and
+    // favorites need it immediately and it is fast and on-device.
     await StorageService.instance.init();
 
-    // Initialize Firebase
-    try {
-      await Firebase.initializeApp();
-      FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
-    } catch (e) {
-      debugPrint('Firebase/Crashlytics init error: $e');
-    }
-
+    // Firebase is deliberately NOT awaited here. Awaiting it before runApp
+    // delayed the first frame (ANR risk on slow devices); it now starts
+    // after the first frame, staggered, via FirebaseService.
     runApp(
       const ProviderScope(
         child: MyApp(),
       ),
     );
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      FirebaseService.scheduleDeferred();
+    });
   }, (error, stack) {
-    try {
-      FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
-    } catch (_) {
-      debugPrint('Crashlytics error recording failed: $error');
+    // Crashlytics only exists once deferred Firebase init has run.
+    if (Firebase.apps.isNotEmpty) {
+      try {
+        FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+        return;
+      } catch (_) {
+        // Fall through to debugPrint below.
+      }
     }
+    debugPrint('Uncaught error (Crashlytics not ready): $error');
   });
 }

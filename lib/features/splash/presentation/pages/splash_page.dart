@@ -6,7 +6,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../../../core/config/app_config.dart';
@@ -43,12 +42,9 @@ class _SplashPageState extends State<SplashPage> {
         _statusText = isAr ? 'تهيئة الخدمات الأساسية...' : 'Initializing core services...';
       });
 
-      // 1. Initialize Firebase
-      try {
-        await Firebase.initializeApp();
-      } catch (e) {
-        debugPrint('Firebase init notice: $e');
-      }
+      // 1. Firebase is initialized after the first frame, staggered, by
+      // FirebaseService (scheduled in main). Splash must not await it:
+      // blocking here delayed home and was an ANR risk.
 
       setState(() {
         _loadProgress = 0.50;

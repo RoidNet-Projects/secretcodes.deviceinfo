@@ -1,0 +1,49 @@
+name: Release emulator proof
+
+# Installs the exact signed release APK from a GitHub release on an
+# emulator: launch, home, banner above the bottom bar, no crash/ANR.
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'GitHub release tag holding app-release.apk (e.g. v1.0.2-6)'
+        required: true
+        default: 'v1.0.2-6'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-emulator-proof
+  cancel-in-progress: true
+
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download exact release APK
+        run: |
+          curl -fL "https://github.com/RoidNet-Projects/secretcodes.deviceinfo/releases/download/${{ github.event.inputs.release_tag }}/app-release.apk" -o app-release.apk
+          ls -la app-release.apk
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Emulator proof (launch/home/banner/no crash)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect
+          disable-animations: true
+          script: python3 tools/emulator_proof.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emulator-proof
+          path: proof/

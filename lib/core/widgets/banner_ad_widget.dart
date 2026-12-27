@@ -113,14 +113,20 @@ class _BannerAdWidgetState extends State<BannerAdWidget> with AutomaticKeepAlive
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final dividerColor = isDark ? Colors.white.withValues(alpha: 0.12) : Colors.black.withValues(alpha: 0.08);
 
-    // Visual separation between scrollable content and anchored banner to prevent accidental clicks
+    // The banner is always the last child of the page Column, below the
+    // Expanded content and above the bottom navigation bar (Scaffold
+    // bottomNavigationBar on Home, SafeArea bottom elsewhere), so it can
+    // never overlay content or the bottom bar. The 4dp separation above
+    // and below keeps it clear of both and prevents accidental clicks.
+    // While loading / no-fill / premium it collapses to SizedBox.shrink()
+    // above, leaving no empty placeholder.
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
         color: Theme.of(context).scaffoldBackgroundColor,
         border: Border(top: BorderSide(color: dividerColor, width: 1)),
       ),
-      padding: const EdgeInsets.only(top: 4),
+      padding: const EdgeInsets.only(top: 4, bottom: 4),
       alignment: Alignment.center,
       child: SizedBox(
         width: _admobBanner!.size.width.toDouble(),

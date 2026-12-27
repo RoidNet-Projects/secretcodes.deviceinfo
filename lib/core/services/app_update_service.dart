@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:in_app_update/in_app_update.dart';
 
 import '../config/app_config.dart';
+import 'firebase_service.dart';
 
 class AppUpdateService {
   AppUpdateService._();
@@ -13,6 +14,9 @@ class AppUpdateService {
 
   Future<void> checkForUpdates(BuildContext context, {bool isManualCheck = false}) async {
     try {
+      // Firebase starts deferred after the first frame; wait for that same
+      // scheduled init instead of touching Firestore before it exists.
+      await FirebaseService.ensureInitialized();
       final doc = await FirebaseFirestore.instance
           .collection('config')
           .doc('app_control')

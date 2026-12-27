@@ -2,7 +2,7 @@ name: secret_codes_device_info
 description: "Reference list of manufacturer and carrier dialer codes, plus basic device information."
 publish_to: 'none'
 
-version: 1.0.1+5
+version: 1.0.2+6
 
 environment:
   sdk: '>=3.2.0 <4.0.0'

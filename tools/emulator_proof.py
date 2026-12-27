@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Release-build emulator proof: launch, home, banner above bottom bar.
 
-Installs the exact release APK (downloaded from the GitHub release),
+Installs the signed release APK built from the merged release code
+(universal ABI for the x86_64 emulator; the GitHub-release APK is
+arm64-only and cannot run its native libs here),
 launches it, accepts the disclaimer, waits for the banner, screenshots
 home + codes, dumps the UI hierarchy, and fails on FATAL/ANR in logcat.
 Screenshots and logs go to proof/ for the workflow artifact.
@@ -9,11 +11,11 @@ Screenshots and logs go to proof/ for the workflow artifact.
 import os, subprocess, sys, time
 
 PKG = "com.roidnet.secretcodes.deviceinfo"
-APK = "app-release.apk"
+APK = "build/app/outputs/flutter-apk/app-release.apk"
 os.makedirs("proof", exist_ok=True)
 
 def adb(*args, timeout=90):
-    return subprocess.run(["adb", *args], capture_output=True, text=True, timeout=timeout)
+    return subprocess.run(["adb", *args], capture_output=True, text=True, errors="replace", timeout=timeout)
 
 def shot(name):
     path = f"proof/{name}.png"
@@ -40,7 +42,15 @@ def main():
     print(adb("shell", "am", "start", "-n", f"{PKG}/.MainActivity").stdout)
     time.sleep(12)
     shot("01-launch")
-    dump("01-launch")
+    xml = dump("01-launch")
+    print("FOREGROUND PKG PRESENT", PKG in xml, flush=True)
+    if PKG not in xml:
+        log = adb("logcat", "-d", timeout=120).stdout
+        open("proof/logcat.txt", "w", errors="replace").write(log)
+        for line in log.splitlines():
+            if PKG in line or "FATAL" in line or "AndroidRuntime" in line:
+                print("LOGCAT", line[:300])
+        print("FAIL app not in foreground after launch"); sys.exit(1)
     # Disclaimer dialog agree button (1080x1920, same as capture script).
     tap(664, 1285, wait=4)
     shot("02-home-early")

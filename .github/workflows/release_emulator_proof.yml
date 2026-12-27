@@ -1,6 +1,6 @@
 name: Release emulator proof
 
-# Installs the exact signed release APK from a GitHub release on an
+# Installs the signed release APK (merged release code) on an
 # emulator: launch, home, banner above the bottom bar, no crash/ANR.
 on:
   workflow_dispatch:
@@ -23,10 +23,29 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Download exact release APK
+      # The GitHub-release APK is arm64-only (--target-platform android-arm64)
+      # and its native libs cannot run on the x86_64 emulator, so build the
+      # same signed release code as a universal APK for the proof. Version
+      # comes from pubspec (1.0.2+6); the Play AAB is the release asset.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+      - name: Build signed release APK (universal, for emulator)
         run: |
-          curl -fL "https://github.com/RoidNet-Projects/secretcodes.deviceinfo/releases/download/${{ github.event.inputs.release_tag }}/app-release.apk" -o app-release.apk
-          ls -la app-release.apk
+          echo "storePassword=${{ secrets.KEYSTORE_STORE_PASSWORD }}" > android/key.properties
+          echo "keyPassword=${{ secrets.KEYSTORE_KEY_PASSWORD }}" >> android/key.properties
+          echo "keyAlias=${{ secrets.KEYSTORE_KEY_ALIAS }}" >> android/key.properties
+          echo "storeFile=upload-key.jks" >> android/key.properties
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > android/app/upload-key.jks
+          sed -i '/org.gradle.java.home/d' android/gradle.properties || true
+          flutter pub get
+          flutter build apk --release --no-pub
+          ls -la build/app/outputs/flutter-apk/app-release.apk
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
